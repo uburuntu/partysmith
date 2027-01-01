@@ -26,8 +26,8 @@ jobs:
       - name: The image starts
         run: |
           docker build --build-arg CLIPS="" -t partysmith:ci .
-          docker run -d --name p --network none -v "$PWD/examples/birthday:/event:ro" partysmith:ci
-          sleep 8; docker exec p wget -qO- http://127.0.0.1:8787/healthz
+          docker run -d --name party --network none -v "$PWD/examples/birthday:/event:ro" partysmith:ci
+          sleep 8; docker exec party wget -qO- http://127.0.0.1:8787/healthz
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 10
