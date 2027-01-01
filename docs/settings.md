@@ -19,7 +19,7 @@ Every field is optional. `event.ts` with `export default defineEvent({...})` doe
 | `moment` | `MOMENT_AT`, `MOMENT_SOON`, `MOMENT_TITLE` | Something the whole room stops for, see below |
 | `site` | `SITE_URL` | The public address, for link previews |
 | `badge` | `BADGE=0` | "Powered by Partysmith" on the first page |
-| `privacy` | `PRIVACY_URL` | A link on the first page. You need one if strangers may use your server |
+| `privacy` | `PRIVACY_URL` | A link to your rules and what happens to people's data. It stands where guests join, in the menu and on the evening page. You need one if strangers may use your server |
 | `id` | | Short latin name, separates the phones' memory of two parties on one address |
 
 The games: `punchline` Punchline, `broken-telephone` Broken Telephone, `charades` Charades, `bad-art` Bad Art, `fib` Fib, `top-answers` Top Answers, `which-one-of-us` Which One of Us?, `impostor` Impostor, `great-minds` Great Minds, `same-wavelength` Same Wavelength, `twelve-strikes` Twelve Strikes, `thumb-olympics` Thumb Olympics.

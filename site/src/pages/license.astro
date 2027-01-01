@@ -1,7 +1,7 @@
 ---
 import { readFileSync } from "node:fs";
-import Page from "../layouts/Page.astro";
+import Page from "../layouts/Page.astro"; import { MAIL } from "../data/contact.ts";
 const text = readFileSync("../LICENSE", "utf8");
 ---
 <Page plain title="License of Partysmith: Business Source License 1.1" about="The full license text. Free for private, community and in-house events with up to 100 people, commercial license for everything that earns money.">
-<article class="text"><h1>License</h1><p class="lede">Free for private, community and in-house events with up to 100 people. <a href="/guides/license-in-plain-words">In plain words, with examples</a></p><h2>A commercial license</h2><p>For DJs, planners, agencies, hosting and events with more than 100 players. Open an <a href="https://github.com/uburuntu/partysmith/issues">issue on GitHub</a> and say what you plan. There is no price list yet.</p><h2>The text</h2><pre style="white-space:pre-wrap"><code>{text}</code></pre></article></Page>
+<article class="text"><h1>License</h1><p class="lede">Free for private, community and in-house events with up to 100 people. <a href="/guides/license-in-plain-words">In plain words, with examples</a></p><h2>A commercial license</h2><p>For DJs, planners, agencies, hosting and events with more than 100 players. Write to <a href={`mailto:${MAIL}?subject=License`}>{MAIL}</a> and say what you plan. There is no price list yet.</p><h2>The text</h2><pre style="white-space:pre-wrap"><code>{text}</code></pre></article></Page>

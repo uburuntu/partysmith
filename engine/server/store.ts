@@ -23,7 +23,7 @@ export class Store {
     mkdirSync(dir, { recursive: true });
     const db = (this.db = new DatabaseSync(join(dir, "rooms.sqlite")));
     // WAL with NORMAL: a commit doesn't wait for the disk. A power cut may cost the last second, never the file.
-    db.exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 3000; PRAGMA journal_size_limit = 67108864;" + SCHEMA);
+    db.exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 3000; PRAGMA secure_delete = ON; PRAGMA journal_size_limit = 67108864;" + SCHEMA);
     this.q = {
       put: db.prepare("INSERT INTO rooms (code, touched, people, state) VALUES (?, ?, ?, ?) ON CONFLICT (code) DO UPDATE SET touched = excluded.touched, people = excluded.people, state = excluded.state"),
       get: db.prepare("SELECT state FROM rooms WHERE code = ?"), has: db.prepare("SELECT 1 FROM rooms WHERE code = ?"), count: db.prepare("SELECT count(*) n FROM rooms"),

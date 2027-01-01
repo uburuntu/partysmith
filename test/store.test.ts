@@ -66,3 +66,17 @@ test("a saved room whose game is gone opens in the lobby", () => {
   const r = new Room(st); r.view(null);
   assert.equal(r.st.screen, "lobby"); assert.equal(r.st.game, null); assert.equal(r.st.paused, null); assert.deepEqual(r.st.stars, stars);
 });
+
+test("server: a reported room is deleted at once, and only from this computer", async () => {
+  const d = dir(), DIST_DIR = join(d, "dist"), port = 18000 + Math.floor(Math.random() * 20000), U = `http://127.0.0.1:${port}`, env = { ...process.env, PORT: String(port), DATA_DIR: d, DIST_DIR }, sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+  execFileSync(process.execPath, ["bin/partysmith.js", "build"], { env, stdio: "ignore" });
+  const p = spawn(process.execPath, ["engine/server/index.ts"], { env, stdio: "ignore" }); for (let i = 0; i < 100; i++) { try { if ((await fetch(U + "/healthz")).ok) break; } catch { await sleep(100); } }
+  try {
+    const { code } = await (await fetch(U + "/api/rooms", { method: "POST" })).json() as any, me = await (await fetch(`${U}/api/rooms/${code}/join`, { method: "POST", body: JSON.stringify({ name: "Ann" }) })).json() as any;
+    const said: any[] = [], ws = new WebSocket(`ws://127.0.0.1:${port}/ws?room=${code}&token=${me.token}`); ws.on("message", (m) => said.push(JSON.parse(String(m)))); await new Promise((ok) => ws.on("open", ok));
+    const ask = (headers: Record<string, string>) => fetch(U + "/api/forget", { method: "POST", headers, body: JSON.stringify({ code }) });
+    assert.equal((await ask({})).status, 404); assert.equal((await ask({ "x-partysmith": "1", "x-forwarded-for": "1.1.1.1" })).status, 404); assert.equal((await fetch(`${U}/api/rooms/${code}`)).status, 200);
+    assert.match(execFileSync(process.execPath, ["bin/partysmith.js", "forget", `${code.slice(0, 3)} ${code.slice(3)}`], { env, encoding: "utf8" }), /are deleted/);
+    await sleep(1500); assert.equal((await fetch(`${U}/api/rooms/${code}`)).status, 404); assert.deepEqual(said.at(-1), { t: "gone", why: "noroom" });
+  } finally { p.kill("SIGTERM"); await new Promise((ok) => p.on("exit", ok)); rmSync(d, { recursive: true }); }
+});

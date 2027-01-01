@@ -1,0 +1,14 @@
+name: Something broke
+description: A game, a screen or a command did the wrong thing
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What you did, what you saw, what you expected. A photo of the TV helps, without people on it." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Where, description: "Phone, TV or browser, and its age if you know it", placeholder: "iPhone 12 with Safari, LG TV from 2021" }
+  - type: dropdown
+    attributes: { label: Which server, options: [play.partysmith.app, my laptop, my server with Docker, my server without Docker] }
+  - type: input
+    attributes: { label: Version, description: "npx partysmith --version", placeholder: "0.1.2" }
+  - type: markdown
+    attributes: { value: "Please leave out names, photos and the link of your evening page: this page is public. To report a room on the open server write to hello@partysmith.app." }

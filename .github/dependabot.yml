@@ -1,0 +1,6 @@
+# New versions wait a week before they are offered: a broken or hijacked one is usually found by then. Security fixes don't wait.
+version: 2
+updates:
+  - { package-ecosystem: npm, directory: /, schedule: { interval: weekly }, cooldown: { default-days: 7 }, groups: { all: { patterns: ["*"] } } }
+  - { package-ecosystem: npm, directory: /site, schedule: { interval: monthly }, cooldown: { default-days: 7 }, groups: { all: { patterns: ["*"] } } }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly }, cooldown: { default-days: 7 }, groups: { all: { patterns: ["*"] } } }

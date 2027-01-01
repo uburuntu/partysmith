@@ -68,9 +68,16 @@ export function asker(remote: string, forwarded: string | undefined, cloudflare?
   const last = forwarded && INSIDE.test(remote) ? forwarded.split(",").at(-1)!.trim() : remote, ip = last.replace(/^::ffff:/, "");
   return cloudflare && CLOUDFLARE.check(ip, isIPv6(ip) ? "ipv6" : "ipv4") ? cloudflare.trim() : last;
 }
+/** One home has one IPv4 address, but billions of IPv6 ones that share the first half. So a visitor is counted by that half. */
+export function household(ip: string): string {
+  if (!isIPv6(ip) || /^::ffff:\d+\./i.test(ip)) return ip;
+  const [head, tail] = ip.split("::"), a = head.split(":").filter(Boolean), b = (tail ?? "").split(":").filter(Boolean);
+  const all = tail === undefined ? a : [...a, ...Array<string>(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b];
+  return `${all.slice(0, 4).map((x) => parseInt(x, 16).toString(16)).join(":")}::/64`;
+}
+export const visitor = (req: IncomingMessage) => household(asker(req.socket.remoteAddress ?? "", req.headers["x-forwarded-for"]?.toString(), req.headers["cf-connecting-ip"]?.toString()));
 export function limited(req: IncomingMessage, what: keyof typeof LIMITS): boolean {
-  const [max, windowMs] = LIMITS[what], ip = asker(req.socket.remoteAddress ?? "", req.headers["x-forwarded-for"]?.toString(), req.headers["cf-connecting-ip"]?.toString());
-  const k = `${what} ${ip}`, now = Date.now(), h = hits.get(k);
+  const [max, windowMs] = LIMITS[what], k = `${what} ${visitor(req)}`, now = Date.now(), h = hits.get(k);
   if (!h || now > h.till) { hits.set(k, { n: 1, till: now + windowMs }); return false; }
   return ++h.n > max;
 }

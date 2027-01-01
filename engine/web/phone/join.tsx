@@ -9,6 +9,7 @@ import { Avatar, Icon, Specks, spaced } from "../ui/common.tsx";
 import { Btn, feel } from "./kit.tsx";
 import { toast } from "./toast.ts";
 import { store } from "./store.ts";
+import { setup } from "../setup.ts";
 
 export function AvatarGrid({ value, onPick }: { value: number | null; onPick: (n: number) => void }) {
   return <div className="avgrid">{Array.from({ length: AVATAR_COUNT }, (_, i) => <button type="button" key={i} aria-label={t("Character {n}", { n: i + 1 })} className={value === i ? "on" : ""} onClick={() => { feel("tick"); onPick(i); }}><img src={`/art/a${i}.webp`} alt="" loading="lazy" /></button>)}</div>;
@@ -117,7 +118,7 @@ export function JoinForm({ info, onIn, onOther }: { info: JoinInfo; onIn: (id: s
       <p className="join-or">{t("or pick a character")}</p>
       <AvatarGrid value={photo ? null : char} onPick={(n) => { setPhoto(null); setChar(n); }} />
       <div ref={bar} className="join-go"><Btn big disabled={busy} onClick={go}>{busy ? t("Coming in") : t("Join the game")}</Btn></div>
-      <p className="join-f">{t("Room {code}", { code: spaced(info.code) })}. <a href="#" onClick={(e) => { e.preventDefault(); onOther(); }}>{t("Another room")}</a></p>
+      <p className="join-f">{t("Room {code}", { code: spaced(info.code) })}. <a href="#" onClick={(e) => { e.preventDefault(); onOther(); }}>{t("Another room")}</a>{setup.privacy && <>. <a href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules and privacy")}</a></>}</p>
       {file && <Cropper file={file} onClose={() => setFile(null)} onDone={(b) => { setPhoto(b); setFile(null); }} />}
     </div>
   );

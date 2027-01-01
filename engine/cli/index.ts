@@ -14,6 +14,7 @@ const HELP = `partysmith <command>
                     --only punchline: one game, --limit 10: a few lines to try, --from <folder>: take clips from there
   schema            write JSON schemas, so that an editor helps with the texts
   clips <language>  download the ready voice pack
+  forget <room>     delete a room at once, by its code or the link of its evening page
   ready             check that the evening will work, also on a Wi-Fi without internet
 
 Options
@@ -43,6 +44,7 @@ try {
   else if (command === "start") { if (!process.env.NO_BUILD) await make(); await import("../server/index.ts"); }
   else if (command === "check") process.exitCode = (await (await import("./check.ts")).check()) ? 0 : 1;
   else if (command === "ready") process.exitCode = (await (await import("./ready.ts")).ready()) ? 0 : 1;
+  else if (command === "forget") process.exitCode = (await (await import("./forget.ts")).forget(need("which room: its code, or the link of its evening page"))) ? 0 : 1;
   else if (command === "schema") await (await import("./check.ts")).schemas();
   else if (command === "voice") await (await import("./voice.ts")).voice(need("a language, for example: partysmith voice en"), { spend: o.spend, only: o.only, from: o.from, limit: o.limit ? Number(o.limit) : undefined });
   else if (command === "clips") await (await import("./clips.ts")).download(need("a language, for example: partysmith clips en"));

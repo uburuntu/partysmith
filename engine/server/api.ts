@@ -7,10 +7,12 @@ import type { Evening } from "../shared/types.ts";
 import { addresses } from "./address.ts";
 import { KEEP_DAYS } from "./event.ts";
 import { DEFS } from "./games.ts";
-import { open, room, save, store } from "./hall.ts";
+import { erase, open, room, save, store } from "./hall.ts";
 import { body, json, limited } from "./http.ts";
 
 const JPEG = [0xff, 0xd8, 0xff];
+/** Asked on this very computer, not through a proxy. */
+const local = (req: IncomingMessage) => /^(localhost|127\.|\[::1\])/.test(req.headers.host ?? "") && /^(::1|(::ffff:)?127\.)/.test(req.socket.remoteAddress ?? "") && !req.headers["x-forwarded-for"];
 /** Answers an /api/ or /photo/ address. Returns false if it isn't one. */
 export async function api(req: IncomingMessage, res: ServerResponse, path: string): Promise<boolean> {
   const no = (code: number, err: ReturnType<typeof msg>) => { json(res, code, { err }); return true; }, yes = (x: unknown) => { json(res, 200, x); return true; };
@@ -25,7 +27,12 @@ export async function api(req: IncomingMessage, res: ServerResponse, path: strin
   }
   if (path === "/api/time") return yes({ now: Date.now() });
   // Only a screen opened on this very computer needs it; nobody else learns our inner address.
-  if (path === "/api/address") return yes({ list: /^(localhost|127\.|\[::1\])/.test(req.headers.host ?? "") && !req.headers["x-forwarded-for"] ? addresses() : [] });
+  if (path === "/api/address") return yes({ list: local(req) ? addresses() : [] });
+  // For `partysmith forget`. A web page open on this computer can't send the header without asking first, and is refused.
+  if (path === "/api/forget" && req.method === "POST" && local(req) && req.headers["x-partysmith"]) {
+    const b = await read(200), code = b.page ? store.pageOf(String(b.page)) : String(b.code);
+    return yes({ gone: !!code && erase(code) });
+  }
   if (path === "/api/rooms" && req.method === "POST") {
     if (limited(req, "create")) return no(429, msg("Too many new rooms. Wait a little"));
     const b = await read(200).catch(() => ({})), r = open(String(b.lang), /Headless|^$/.test(String(req.headers["user-agent"] ?? "")));

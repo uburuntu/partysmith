@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - { name: Report a room or a photo, url: "https://partysmith.app/rules#report", about: On the open server, not in public }
+  - { name: A security hole, url: "https://github.com/uburuntu/partysmith/security/advisories/new", about: Only the maintainer sees it }
+  - { name: A commercial license, url: "https://partysmith.app/license", about: For paid events and hosting }

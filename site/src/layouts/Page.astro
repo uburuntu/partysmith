@@ -1,6 +1,6 @@
 ---
 import "../styles/site.css";
-import { PLAY } from "../data/play.ts";
+import { PLAY } from "../data/play.ts"; import { MAIL } from "../data/contact.ts";
 interface Props { title: string; about: string; image?: string; data?: object[]; plain?: boolean; noindex?: boolean }
 const { title, about, image = "/img/og.jpg", data = [], plain = false, noindex = false } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site).href.replace(/(?<=app)\/$/, ""), here = Astro.url.pathname.split("/")[1]?.replace(/\.html$/, "");
@@ -28,7 +28,7 @@ const nav: [string, string, string?][] = [["games", "Games"], ["for", "Occasions
   <div><b>Partysmith</b><p>Party games about the people in the room. Made by Ramzan, who needed something for New Year's Eve.</p></div>
   <nav aria-label="Games"><b>Games</b><a href="/games/charades">Charades</a><a href="/games/punchline">Punchline</a><a href="/games/broken-telephone">Broken Telephone</a><a href="/games/impostor">Impostor</a><a href="/games">All twelve</a><a href="/lists">Questions to take</a></nav>
   <nav aria-label="Occasions"><b>For</b><a href="/for/birthday">Birthday</a><a href="/for/wedding">Wedding</a><a href="/for/team-party">Team party</a><a href="/for/family-evening">Family evening</a><a href="/for">All occasions</a></nav>
-  <nav aria-label="More"><b>More</b>{PLAY && <a href="/play">Play now</a>}<a href="/start">Make your own</a><a href="/guides">Guides</a><a href="/cost">What it costs</a><a href="/license">License</a><a href="/privacy">Privacy</a><a href="https://github.com/uburuntu/partysmith">GitHub</a></nav>
+  <nav aria-label="More"><b>More</b>{PLAY && <a href="/play">Play now</a>}<a href="/start">Make your own</a><a href="/guides">Guides</a><a href="/cost">What it costs</a><a href="/license">License</a><a href="/privacy">Privacy</a>{PLAY && <a href="/rules">Rules and reports</a>}<a href={`mailto:${MAIL}`}>Write to me</a><a href="https://github.com/uburuntu/partysmith">GitHub</a></nav>
 </footer>
 <script>
   import { boot } from "../lib/name.ts";

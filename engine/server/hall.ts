@@ -44,6 +44,12 @@ export function save(list: Room[], budget = Infinity) {
   } catch (e) { console.error("save failed", done.length, e); for (const [r] of done) r.savedAt = Date.now(); }
 }
 function forget(code: string) { const r = rooms.get(code); if (r && !empty(r)) return; rooms.delete(code); store.forget(code); }
+/** Deletes a room now, also one in use, with its photos and its evening page. For reports: see `partysmith forget`. */
+export function erase(code: string): boolean {
+  const had = store.has(code); rooms.get(code)?.shut(); rooms.delete(code);
+  if (had) store.batch(() => store.forget(code));
+  return had;
+}
 function sweep() {
   const now = Date.now();
   store.batch(() => {

@@ -28,7 +28,9 @@ Open `http://localhost:8787/tv` on the big screen and scan the code with a phone
 Nothing on a laptop. A server for a party is the smallest one you can rent for a month. Recording new host lines costs about half an ElevenLabs credit per letter, and the command shows the price before it spends. An agent costs whatever yours costs: texts are little work, a new game is a lot more.
 
 ## Documentation
-[Settings](docs/settings.md), [Hosting](docs/hosting.md), [Make a game](docs/games.md), [How the engine works](docs/engine.md), [Sounds and pictures](ASSETS.md)
+[Settings](docs/settings.md), [Hosting](docs/hosting.md), [Make a game](docs/games.md), [How the engine works](docs/engine.md), [Sounds and pictures](ASSETS.md), [What has changed](CHANGELOG.md)
+
+Something broke? [Tell us](https://github.com/uburuntu/partysmith/issues/new/choose). Want to help? [CONTRIBUTING.md](CONTRIBUTING.md). Found a security hole? [SECURITY.md](SECURITY.md)
 
 ## License
 [Business Source License 1.1](LICENSE): source available, not open source. Free for private, community and in-house events with up to 100 people. Selling it, hosting it for money, running it at other people's events for pay and bigger events need a commercial license: https://partysmith.app/license. Each version becomes Apache 2.0 after four years.

@@ -72,6 +72,14 @@ acme.sh --install-cert -d 203.0.113.195 --key-file /etc/nginx/party.key --fullch
 ```
 acme.sh adds its own daily cron job. Check the certificate on the morning of the party.
 
+## When strangers may use it
+An open server is a service to the public, and you are the one who runs it. Set `MAX_PLAYING`, `NEW_PER_HOUR` and `PRIVACY_URL`, and say on that page who you are and how to report something. To delete a room before its time, with its photos and its evening page:
+```sh
+partysmith forget 123456                                       # or the link of the evening page
+docker exec party node bin/partysmith.js forget 123456         # in Docker
+```
+Countries have their own laws about such services and about personal data. Look yours up before you share the address.
+
 ## Behind Cloudflare
 Nothing to set in Partysmith: if the proxy next to it reports an address of Cloudflare, the visitor is taken from `CF-Connecting-IP`. Without that a whole city would share one rate limit. Somebody who comes past Cloudflare and writes that header is not believed.
 

@@ -7,7 +7,7 @@ import type { Evening } from "../../shared/types.ts";
 import { Avatar, Drawing, Icon } from "../ui/common.tsx";
 import { guard } from "../ui/guard.tsx";
 import { guessLang, setLang } from "../i18n.ts";
-import { gameOf } from "../setup.ts";
+import { gameOf, setup } from "../setup.ts";
 import { film, give } from "./film.ts";
 import { drawings, filled, jokes, lies, person, pick, ranking, titleOf, useEvening } from "./parts.tsx";
 import type { Of } from "./parts.tsx";
@@ -39,7 +39,7 @@ function Page({ ev }: { ev: Evening }) {
     {ls.length > 0 && <section><h2>{t("People believed this")}</h2>{ls.map((l, i) => <blockquote key={i} className="is-lie"><b>{filled(l.q, l.a)}</b><p>{t("The truth: {truth}", { truth: l.truth })}</p><By ev={ev} id={l.pid}><em>{t("fooled {n}", { n: l.fooled })}</em></By></blockquote>)}</section>}
     {cs.length > 0 && <section><h2>{t("Which One of Us?")}</h2><div className="ev-who">{cs.map((c, i) => <div key={i}><p>{c.q}?</p>{c.pids.map((id) => <By key={id} ev={ev} id={id} />)}<em>{t("{n} of {of}", { n: c.votes, of: c.of })}</em></div>)}</div></section>}
     <section><h2>{t("What we played")}</h2><ol className="ev-games">{ev.history.map((h, i) => { const w = h.places[0]; return <li key={i}><span>{t(gameOf(h.game).title)}</span>{w && <By ev={ev} id={w.pid} />}</li>; })}</ol></section>
-    <footer className="no-save"><p>{t("This page and everything on it will be deleted on {day} at {time}. Play again and it stays longer. Only people with the link can see it.", { day: day(+until), time: until.toLocaleTimeString(lang(), { hour: "2-digit", minute: "2-digit" }) })}</p></footer>
+    <footer className="no-save"><p>{t("This page and everything on it will be deleted on {day} at {time}. Play again and it stays longer. Only people with the link can see it.", { day: day(+until), time: until.toLocaleTimeString(lang(), { hour: "2-digit", minute: "2-digit" }) })}</p>{setup.privacy && <p><a href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules and privacy")}</a></p>}</footer>
     <div className="ev-bar no-save"><button className="ev-btn is-main" disabled={busy} onClick={() => void save()}>{busy ? t("Packing it up") : t("Save everything")}</button></div>
   </main>;
 }

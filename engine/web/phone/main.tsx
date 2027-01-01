@@ -149,6 +149,7 @@ function Menu({ room, boss, onClose, onLeft }: { room: RoomView; boss: boolean; 
     {canFeel && <Btn kind="soft" onClick={() => { setStill(!isStill()); calm(isStill()); if (!isStill()) feel("good"); }}><Icon n={isStill() ? "mute" : "sound"} s={22} /> {isStill() ? t("Vibration is off") : t("Vibration is on")}</Btn>}
     <Btn kind="ghost" onClick={ask("leave", async () => { await cmd({ c: "leave" }); onLeft(); })}><Icon n="exit" s={22} /> {sure === "leave" ? t("Sure you want to leave for good?") : t("Leave the room")}</Btn>
     <p className="dim">{t("You can simply close the page: your seat and points are kept.")}</p>
+    {setup.privacy && <p className="dim"><a href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules and privacy")}</a></p>}
   </>;
   return <div className="sheet-bg" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}><div className="sheet"><button type="button" className="sheet-x" aria-label={t("Close")} onClick={onClose}><Icon n="close" /></button>{body}</div>
     {file && <Cropper file={file} onClose={() => setFile(null)} onDone={async (b) => { setFile(null); try { await uploadPhoto(room.code, store.seat(room.code)!.token, b); toast(t("Photo is in")); } catch (e) { toast((e as Error).message); } }} />}

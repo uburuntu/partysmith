@@ -276,6 +276,9 @@ export class Room {
     }
   }
 
+  /** The room is being deleted: everybody out. */
+  shut() { for (const c of [...this.tvs, ...this.phones.values()]) { c.send(JSON.stringify({ t: "gone", why: "noroom" })); c.close(); } this.tvs.clear(); this.phones.clear(); }
+
   remove(pid: string, why: "left" | "kicked") {
     const p = this.player(pid);
     if (!p) return;
