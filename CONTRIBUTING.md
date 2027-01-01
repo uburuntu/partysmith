@@ -13,8 +13,9 @@
 npm install
 npm run check                          # types, tests, texts
 npm run dev                            # http://localhost:8787/tv
-npm i --no-save @playwright/test && npx playwright install chromium
-node tools/play.mjs punchline --n 8    # robots play, pictures in tmp/shots/
+npx playwright install chromium        # once
+npm run e2e                            # every game in real browsers, half a minute
+node tools/play.mjs punchline --n 8    # one game at its real pace, pictures in tmp/shots/
 ```
 An agent may write it. You have read it, tried it, and say what you didn't test.
 

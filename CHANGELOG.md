@@ -2,6 +2,10 @@
 
 Before 1.0 anything may change between versions, so a party pins an exact one. Update on purpose, and never in the week of the party.
 
+## Next
+- "Page of the night", opened in the first second after a game, said that the page is gone. It opens now.
+- For people who change Partysmith: `npm run e2e` plays every game in real browsers in about half a minute.
+
 ## 0.1.2, 2 January 2027
 **Update if strangers can reach your server.** `ws`, the library for live connections, had five published holes that let anybody stop or overload a server. This version has the fixed one.
 

@@ -44,6 +44,11 @@ export function save(list: Room[], budget = Infinity) {
   } catch (e) { console.error("save failed", done.length, e); for (const [r] of done) r.savedAt = Date.now(); }
 }
 function forget(code: string) { const r = rooms.get(code); if (r && !empty(r)) return; rooms.delete(code); store.forget(code); }
+/** The room behind an evening page. A guest may open it in the very second the game ends, before the room was saved. */
+export function pageOf(secret: string): string | undefined {
+  for (const r of rooms.values()) if (r.st.page === secret && r.st.history.length) { if (r.unsaved) save([r]); return r.st.code; }
+  return store.pageOf(secret);
+}
 /** Deletes a room now, also one in use, with its photos and its evening page. For reports: see `partysmith forget`. */
 export function erase(code: string): boolean {
   const had = store.has(code); rooms.get(code)?.shut(); rooms.delete(code);

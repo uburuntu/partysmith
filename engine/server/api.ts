@@ -7,7 +7,7 @@ import type { Evening } from "../shared/types.ts";
 import { addresses } from "./address.ts";
 import { KEEP_DAYS } from "./event.ts";
 import { DEFS } from "./games.ts";
-import { erase, open, room, save, store } from "./hall.ts";
+import { erase, open, pageOf, room, save, store } from "./hall.ts";
 import { body, json, limited } from "./http.ts";
 
 const JPEG = [0xff, 0xd8, 0xff];
@@ -30,7 +30,7 @@ export async function api(req: IncomingMessage, res: ServerResponse, path: strin
   if (path === "/api/address") return yes({ list: local(req) ? addresses() : [] });
   // For `partysmith forget`. A web page open on this computer can't send the header without asking first, and is refused.
   if (path === "/api/forget" && req.method === "POST" && local(req) && req.headers["x-partysmith"]) {
-    const b = await read(200), code = b.page ? store.pageOf(String(b.page)) : String(b.code);
+    const b = await read(200), code = b.page ? pageOf(String(b.page)) : String(b.code);
     return yes({ gone: !!code && erase(code) });
   }
   if (path === "/api/rooms" && req.method === "POST") {
@@ -70,7 +70,7 @@ export async function api(req: IncomingMessage, res: ServerResponse, path: strin
   const ev = /^\/api\/evening\/([\w-]{22})$/.exec(path);
   if (ev && req.method === "GET") {
     if (limited(req, "evening")) return no(429, msg("Too many requests. Wait a little"));
-    const code = store.pageOf(ev[1]), st = code ? room(code)?.st : undefined;
+    const code = pageOf(ev[1]), st = code ? room(code)?.st : undefined;
     if (!code || !st) return limited(req, "miss") ? no(429, msg("Too many tries. Wait a little")) : no(404, msg("This page is gone. Evenings are kept for {n} {n|day|days}", { n: KEEP_DAYS }));
     const seen = new Set(st.history.flatMap((h) => h.places.map((p) => p.pid)));
     res.setHeader("x-robots-tag", "noindex, nofollow, noarchive");

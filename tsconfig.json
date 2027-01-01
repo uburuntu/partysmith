@@ -6,5 +6,5 @@
     "verbatimModuleSyntax": true, "skipLibCheck": true, "resolveJsonModule": true,
     "types": ["node"], "paths": { "partysmith/*": ["./*"] }, "noFallthroughCasesInSwitch": true
   },
-  "include": ["engine", "games", "test", "examples"]
+  "include": ["engine", "games", "test", "e2e", "examples"]
 }

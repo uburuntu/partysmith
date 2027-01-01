@@ -32,7 +32,7 @@ A toolkit for party games: one big screen, phones as controllers, one small serv
 It would be an explicit mode, not a room that grows. Today every phone receives the whole room on every change, so traffic grows with the square of the crowd. A stage needs phones that receive only the question and their own result, totals about once a second, generated nicknames and no free text. Twelve Strikes, Same Wavelength, polls and Top Answers fit; written and drawn games don't. The hard part is running it: venue Wi-Fi, abuse, cheating, privacy, someone on call. What keeps the door open: games declare their room size, and `tv()` and `phone()` views stay separate.
 
 ## Rules for the work
-- `npm run check` before a commit. Then `node tools/play.mjs <game> --n 8`, and with `--n 24` and `--emoji` when a screen changed. Look at the pictures in `tmp/shots/`.
+- `npm run check` and `npm run e2e` before a commit. When a screen or its timing changed, also `node tools/play.mjs <game> --n 8`, and with `--n 24` and `--emoji` when a screen changed. Look at the pictures in `tmp/shots/`.
 - TVs are slow and run browsers from 2020. Animate only `transform` and `opacity`; measure before calling something smooth.
 - All games share one stylesheet: every class starts with the game's prefix. `check` finds the others.
 - Texts: short, warm, plain. No slogans, filler or exclamation marks for energy. In Russian no gendered past tense.

@@ -33,32 +33,21 @@ jobs:
           docker run -d --name party --network none -v "$PWD/examples/birthday:/event:ro" partysmith:ci
           sleep 8; docker exec party wget -qO- http://127.0.0.1:8787/healthz
 
-  robots: # a TV and five phones in real browsers play whole games, up to the page of the evening
+  e2e: # a TV and phones in real browsers: every game up to the page of the evening, and what guests do besides playing
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { games: "punchline broken-telephone charades", lang: en }
-          - { games: "bad-art fib top-answers", lang: en }
-          - { games: "which-one-of-us impostor great-minds", lang: ru }
-          - { games: "same-wavelength twelve-strikes thumb-olympics", lang: ru }
+    timeout-minutes: 10
+    strategy: { fail-fast: false, matrix: { phones: [chromium, webkit] } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: npm }
-      - run: npm ci --no-audit --no-fund && npm i --no-save --no-audit --no-fund @playwright/test@1.63.0 && npx playwright install --with-deps --only-shell chromium
-      - name: Play
-        run: |
-          node bin/partysmith.js start > /tmp/server.log 2>&1 &
-          sleep 6
-          for game in ${{ matrix.games }}; do node tools/play.mjs $game --n 5 --lang ${{ matrix.lang }} --fast || { echo "::error::$game"; bad=1; }; done
-          ! grep -E "failed|stuck|client" /tmp/server.log && [ -z "$bad" ]
+      - run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium ${{ matrix.phones == 'webkit' && 'webkit' || '' }}
+      - run: npm run e2e
+        env: { BROWSER: "${{ matrix.phones }}" }
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: "pictures-${{ strategy.job-index }}", path: tmp/shots, retention-days: 7 }
+        with: { name: "pictures-${{ matrix.phones }}", path: tmp/e2e, retention-days: 7, if-no-files-found: ignore }
 
   site:
     runs-on: ubuntu-latest

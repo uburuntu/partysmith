@@ -75,7 +75,8 @@ jobs:
       - run: |
           install -m 700 -d ~/.ssh && echo "$KEY" > ~/.ssh/key && chmod 600 ~/.ssh/key && echo "$KNOWN" > ~/.ssh/known_hosts
           ssh -i ~/.ssh/key -o BatchMode=yes -o IdentitiesOnly=yes -o ServerAliveInterval=20 "$HOST" "${GITHUB_REF_NAME#v}"
-          curl -fsS --retry 5 https://play.partysmith.app/healthz | grep "\"v\":\"${GITHUB_REF_NAME#v}\""
+          for i in $(seq 20); do curl -s https://play.partysmith.app/healthz | grep "\"v\":\"${GITHUB_REF_NAME#v}\"" && exit 0; sleep 3; done # the proxy needs a moment to find the new container
+          exit 1
         env: { KEY: "${{ secrets.DEPLOY_KEY }}", KNOWN: "${{ secrets.DEPLOY_KNOWN_HOSTS }}", HOST: "${{ secrets.DEPLOY_HOST }}" }
 
   site:

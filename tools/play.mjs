@@ -3,17 +3,14 @@
 // Screenshots of every phase go to tmp/shots/<game>/. Exits 1 on page errors or if the game doesn't reach the podium.
 import { mkdirSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
+import { robot } from "./robot.mjs";
 /** Playwright from the folder you are in, or from PW. */
-const browsers = async () => { try { return await import(process.env.PW ?? createRequire(`${process.cwd()}/`).resolve("@playwright/test")); } catch { console.error("The robots need a browser: npm i -D @playwright/test && npx playwright install chromium"); process.exit(1); } };
+const browsers = async () => { try { return await import(process.env.PW ?? (() => { const r = createRequire(`${process.cwd()}/`); try { return r.resolve("@playwright/test"); } catch { return r.resolve("playwright"); } })()); } catch { console.error("The robots need a browser: npm i -D @playwright/test && npx playwright install chromium"); process.exit(1); } };
 const pw = await browsers(), { chromium, webkit } = pw.default ?? pw;
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf("--" + k); return i < 0 ? d : argv[i + 1] };
 const has = (k) => argv.includes("--" + k), game = argv[0] ?? "punchline", N = Number(opt("n", 7)), URL_ = opt("url", "http://localhost:8787");
 const LANG = opt("lang", "en"), ru = LANG === "ru";
-const NAMES = ru ? ["Катя", "Мама", "Папа", "Даша", "Лёша", "Вера", "Игорь", "Александрина", "Гость", "Тимур", "Юля", "Борис", "Нина", "Глеб", "Инна", "Марк", "Соня", "Олег", "Рита", "Стас", "Женя", "Эля", "Артём", "Последний"] : ["Kate", "Mum", "Dad", "Priya", "Tom", "Vera", "Igor", "Christopher", "Guest", "Olu", "Julie", "Ben", "Nina", "Hugo", "Ines", "Mark", "Sofia", "Oleg", "Rita", "Stan", "Jen", "Ella", "Ahmed", "Latecomer"];
-const ONE = ru ? ["Горячее", "Вкусно", "Бабушка", "Громко", "Круглое", "Мокрое", "Вкусно", "Дорого"] : ["Hot", "Tasty", "Granny", "Loud", "Round", "Wet", "Tasty", "Pricey"];
-// --emoji: everybody has one in the name and in the answers, and some answers are nothing else.
-const FUN = has("emoji"), EMO = ["🥒🧦", "👻🚪", "👨‍👩‍👧", "😹", "🐟", "🤷🏽‍♀️✌️", "🪗💃🏿", "🥟"], dress = (s, i) => (!FUN ? s : i % 3 ? `${s} ${EMO[i % 8]}` : EMO[i % 8]);
-const SAY = (game === "great-minds" || game === "impostor" ? ONE : ru ? ["Огурец в носке", "Очень громкий шёпот из шкафа", "Дядя Валера", "Кот всё видел и никому не скажет", "Селёдка", "Ничего, и сразу два", "Танцы до утра на табуретке с гармошкой", "Пельмени судьбы"] : ["A pickle in a sock", "Very loud whispering in the wardrobe", "Uncle Keith", "The cat saw everything and will never tell", "Soup", "Nothing, and two of them", "Dancing on a chair until dawn with an accordion", "The dumplings of fate"]).map(dress);
+const FUN = has("emoji"), { NAMES, look, act } = robot(game, ru, FUN);
 const dir = opt("out", `tmp/shots/${game}`); rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
 const errors = [];
 const b = await chromium.launch(), pb = has("webkit") ? await webkit.launch() : b;
@@ -37,42 +34,9 @@ await tv.waitForFunction(() => party.state?.screen === "game");
 const st = () => tv.evaluate(() => ({ screen: party.state.screen, key: party.state.game?.key, phase: party.state.game?.phase, wait: party.state.game?.waiting.length ?? 0 }));
 // Two things a finished game says nothing about: words nobody translated, and words that left the screen or went under something.
 const NAMES_ = new Set(NAMES), seen = new Set();
-const look = (p) => p.evaluate(({ ru, tv }) => {
-  const out = [], W = innerWidth, H = innerHeight, strip = tv && document.querySelector(".strip")?.getBoundingClientRect();
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-    const s = n.data.trim(), e = n.parentElement; if (!s || !e || /^(SCRIPT|STYLE|TEXTAREA)$/.test(e.tagName)) continue;
-    const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (!b.width || getComputedStyle(e).visibility === "hidden") continue;
-    if (ru && /[A-Za-z]{3}/.test(s) && !/localhost|partysmith|GIF|^[IVX]+$/i.test(s)) out.push("english: " + s.slice(0, 60));
-    if (tv && (b.left < -4 || b.right > W + 4 || b.top < -4 || b.bottom > H + 4)) out.push("off the screen: " + s.slice(0, 40));
-    else if (strip && strip.height && !e.closest(".strip, .unlock") && b.bottom > strip.top + 6 && b.top < strip.bottom && b.right > strip.left && b.left < strip.right) out.push("under the players: " + s.slice(0, 40));
-    if (!tv && (b.right > W + 4 || b.left < -4)) out.push("wider than the phone: " + s.slice(0, 40));
-  }
-  return out;
-}, { ru, tv: p === tv }).catch(() => []);
 /** Said only when it is still there a moment later: things that fly in are fine. */
 async function inspect(where) {
-  for (const [who, p] of [["tv", tv], ["phone", phones[1] ?? phones[0]]]) { const a = await look(p); if (!a.length) continue; await p.waitForTimeout(700); const b = new Set(await look(p)); for (const x of a) if (b.has(x) && !NAMES_.has(x.split(": ")[1])) seen.add(`${where} ${who}: ${x}`); }
-}
-async function act(p, i) {
-  try {
-    if (await p.locator(".answer textarea").count()) { const max = Number(await p.locator(".answer textarea").getAttribute("maxlength").catch(() => 0)) || 99, all = SAY.filter((x) => x.length <= max), one = all[(i + Math.floor(Math.random() * 8)) % all.length], two = one + (ru ? " и " : " and ") + NAMES[i]; await p.fill(".answer textarea", Math.random() < .3 && two.length <= max && !["great-minds", "impostor"].includes(game) ? two : one, { timeout: 1500 }); await p.locator(".answer .btn").first().click({ timeout: 1500 }); return; }
-    if (await p.locator(".tp input").count()) { // three obvious answers
-      const pool = ru ? ["Телефон", "Ключи", "Кот", "Зонт", "Дети", "Старый носок", "Сыр"] : ["Phone", "the phone", "Keys", "Cat", "Coffee", "Kids", "An old sock", "Cheese"], from = Math.floor(Math.random() * pool.length);
-      for (let n = 0; n < 3; n++) await p.locator(".tp input").nth(n).fill(pool[(from + n * 2) % pool.length], { timeout: 1000 });
-      await p.locator(".tp .btn").click({ timeout: 1000 }); return;
-    }
-    if (await p.locator(".pad-c").count()) {
-      const r = await p.locator(".pad-c").boundingBox();
-      for (let k = 0; k < 5; k++) { await p.locator(".pad-inks button").nth((i + k * 2) % 9).click({ timeout: 800 }); const x = r.x + r.width * (.2 + Math.random() * .5), y = r.y + r.height * (.2 + Math.random() * .5); await p.mouse.move(x, y); await p.mouse.down(); for (let a = 0; a < 14; a++) await p.mouse.move(x + Math.cos(a / 2) * (20 + k * 12), y + Math.sin(a / 2) * (20 + k * 9)); await p.mouse.up(); }
-      if (Math.random() < .8 || i === 0) await p.locator(".pad > .btn").click({ timeout: 1000 }); return;
-    }
-    const c = p.locator(".choice:not(:disabled):not(.is-on)"), n = await c.count(), on = await p.locator(".choice.is-on").count();
-    if (n && !on) { await c.nth(Math.floor(Math.random() * n)).click({ timeout: 1000 }); return; }
-    const t = p.locator("[data-tap]:not(:disabled)"), m = await t.count(); // arcade buttons mark themselves for the robot
-    if (m) await t.nth(Math.floor(Math.random() * m)).click({ timeout: 500, force: true });
-    else if (game === "impostor" && Math.random() < .3) await p.locator(".phone .btn.b-main:not(:disabled)").first().click({ timeout: 500 });
-  } catch { /* the phase moved on under the finger */ }
+  for (const [who, p] of [["tv", tv], ["phone", phones[1] ?? phones[0]]]) { const a = await look(p, p === tv); if (!a.length) continue; await p.waitForTimeout(700); const b = new Set(await look(p, p === tv)); for (const x of a) if (b.has(x) && !NAMES_.has(x.split(": ")[1])) seen.add(`${where} ${who}: ${x}`); }
 }
 let last = "", k = 0, t0 = Date.now(), since = 0; const phases = {};
 while (Date.now() - t0 < 900_000) {
