@@ -7,14 +7,17 @@ import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
+import { pathToFileURL } from "node:url";
 import { chromium, webkit, type Browser, type Page } from "playwright";
 import { robot } from "../tools/robot.mjs";
 
-const GAMES = ["punchline", "broken-telephone", "charades", "bad-art", "fib", "top-answers", "which-one-of-us", "impostor", "great-minds", "same-wavelength", "twelve-strikes", "thumb-olympics"];
+// PARTY=~/my-party npm run e2e plays the games of a party folder instead, in its first language.
+const PARTY = process.env.PARTY ?? "", own = PARTY ? (await import(pathToFileURL(resolve(PARTY, "event.ts")).href)).default as { games?: string[]; langs: string[] } : undefined;
+const GAMES = own?.games ?? ["punchline", "broken-telephone", "charades", "bad-art", "fib", "top-answers", "which-one-of-us", "impostor", "great-minds", "same-wavelength", "twelve-strikes", "thumb-olympics"];
 const dir = mkdtempSync(join(tmpdir(), "e2e-")), port = 18000 + Math.floor(Math.random() * 20000), U = `http://127.0.0.1:${port}`, cli = (...a: string[]) => [join(import.meta.dirname, "../bin/partysmith.js"), ...a];
-const env = { ...process.env, EVENT: "", PORT: String(port), DATA_DIR: join(dir, "data"), DIST_DIR: join(dir, "dist"), NEW_PER_HOUR: "1000", PRIVACY_URL: "https://partysmith.app/rules" };
+const env = { ...process.env, EVENT: PARTY, PORT: String(port), DATA_DIR: join(dir, "data"), DIST_DIR: join(dir, "dist"), NEW_PER_HOUR: "1000", PRIVACY_URL: "https://partysmith.app/rules" };
 let server: ChildProcess, log = "", tvs: Browser, phones: Browser;
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 async function up(build = true) {
@@ -94,13 +97,13 @@ async function play(p: Party, game: string) {
 }
 
 test("games", { concurrency: Math.max(2, Math.min(6, availableParallelism())) }, async (t) => {
-  await Promise.all(GAMES.map((game, i) => t.test(game, party(game, i % 2 ? "ru" : "en", async (p) => {
+  await Promise.all(GAMES.map((game, i) => t.test(game, party(game, own?.langs[0] ?? (i % 2 ? "ru" : "en"), async (p) => {
     const page = await play(p, game), ev = await p.page(phones, "evening", BIG, true);
     await ev.goto(`${U}/evening#${page}`); await ev.locator(".ev-rank").waitFor(); await ev.context().close();
   }))));
 });
 
-test("guests", { concurrency: 3 }, async (t) => {
+test("guests", { concurrency: 3, skip: !!own }, async (t) => {
   await Promise.all([
     t.test("the code is typed by hand, and all of it can be seen", party("code", "en", async (p) => {
       const x = await p.page(phones, "Ann", SMALL, true); await x.goto(U); const f = x.locator(".code"); await f.pressSequentially("88888");
