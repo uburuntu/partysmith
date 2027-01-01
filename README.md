@@ -13,7 +13,7 @@ Open `http://localhost:8787/tv` on the big screen and scan the code with a phone
 
 **Without installing anything:** open https://play.partysmith.app/tv on the big screen. Our questions, our server, up to 50 games at once.
 
-**With an agent** (Claude Code, Codex, Cursor, pi): "Read https://partysmith.app/skill.md and make a party for Anna's 40th." It will ask about the people before it asks about the software.
+**With an agent** (Claude Code, Codex, Cursor, pi): "Read https://partysmith.app/skill.md and make a party for Anna's 40th." It will ask about the people before it asks about the software. Or keep the skill for next time: `npx skills add uburuntu/partysmith`.
 
 ## What is in it
 - **Twelve games** for up to 24 people: writing, drawing, lying, miming, guessing, and thumb sports

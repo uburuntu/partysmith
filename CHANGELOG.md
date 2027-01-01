@@ -2,13 +2,14 @@
 
 Before 1.0 anything may change between versions, so a party pins an exact one. Update on purpose, and never in the week of the party.
 
-## Next
+## 0.1.2, 2 January 2027
 **Update if strangers can reach your server.** `ws`, the library for live connections, had five published holes that let anybody stop or overload a server. This version has the fixed one.
 
 - On the phone's first page the last digits of the room code were cut off. The code fits now.
 - One visitor can no longer open endless connections or flood a room with messages, and an IPv6 visitor can't get around the limits by changing the address.
 - New: `partysmith forget <code or link>` deletes one room at once, with its photos and its evening page.
 - The link to your rules and privacy page (`PRIVACY_URL`) now also stands where guests join, in the menu and on the evening page.
+- The skill works when it is installed alone: `npx skills add uburuntu/partysmith`.
 - Deleted rooms are overwritten in the database file, not only marked as free.
 
 ## 0.1.1, 1 January 2027

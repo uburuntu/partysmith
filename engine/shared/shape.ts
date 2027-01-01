@@ -45,7 +45,7 @@ export function problems(shape: Shape, x: unknown, at = ""): string[] {
 
 export function jsonSchema(shape: Shape, top = true): object {
   const d = shape.what ? { description: shape.what } : {};
-  if (shape.kind === "text") return { type: "string", minLength: 1, ...(shape.max ? { maxLength: shape.max } : {}), ...(shape.has ? { pattern: shape.has.replace(/[{}]/g, "\\$&") } : {}), ...d };
+  if (shape.kind === "text") return { type: "string", minLength: 1, ...(shape.max ? { maxLength: shape.max } : {}), ...(shape.has ? { pattern: shape.has.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&") } : {}), ...d };
   if (shape.kind === "number") return { type: "number", minimum: shape.min, maximum: shape.max, ...d };
   if (shape.kind === "yes") return { type: "boolean", ...d };
   if (shape.kind === "list") return { type: "array", items: jsonSchema(shape.of, false), ...d };

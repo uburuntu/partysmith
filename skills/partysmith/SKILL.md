@@ -53,10 +53,10 @@ Show the host 10 lines early. Their "no, more like this" is worth more than 50 m
 
 **Signs of a machine, cut them:** every joke has the same build, three things in a row, "the legendary", "chaos", puns on names, explaining the joke, exclamation marks, lines that fit any party in the world.
 
-All settings and paths: [docs/settings.md](../../docs/settings.md).
+All settings and paths: `node_modules/partysmith/docs/settings.md`, or https://partysmith.app/docs/settings.md.
 
 ## 4. Voice, pictures, sounds: reuse first
-What we ship and how it was made is in [ASSETS.md](../../ASSETS.md). It costs nothing to keep.
+What we ship and how it was made is in `node_modules/partysmith/ASSETS.md`, or https://partysmith.app/docs/assets.md. It costs nothing to keep.
 
 | Wish | Without money | With money |
 |---|---|---|
@@ -68,11 +68,11 @@ What we ship and how it was made is in [ASSETS.md](../../ASSETS.md). It costs no
 Say the price before you spend, and wait for a yes. Record only after the host has approved the texts: a changed sentence is a new recording. Don't clone the voice of a person who hasn't agreed.
 
 ## 5. A game of their own
-Only when the twelve don't do it and there is more than a week. Read [docs/games.md](../../docs/games.md) and the example. Say the rule in one sentence to somebody who doesn't know it. If they ask two questions, simplify.
+Only when the twelve don't do it and there is more than a week. Read `node_modules/partysmith/docs/games.md`, or https://partysmith.app/docs/games.md, and the example. Say the rule in one sentence to somebody who doesn't know it. If they ask two questions, simplify.
 
 ## 6. Where it runs
 - **One room, a laptop and a TV:** the laptop is the server. No internet needed. `npx partysmith ready` tells what is missing.
-- **Guests join from other places, or the host wants a link:** a server, see [docs/hosting.md](../../docs/hosting.md). Ask before you rent, open ports or change DNS.
+- **Guests join from other places, or the host wants a link:** a server, see `node_modules/partysmith/docs/hosting.md`, or https://partysmith.app/docs/hosting.md. Ask before you rent, open ports or change DNS.
 
 ## 7. Test, and look with your eyes
 ```sh

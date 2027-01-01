@@ -1,5 +1,5 @@
 // All rooms of this server: wakes them from the database, saves them, moves their clocks and lets go of the old ones.
-import { randomBytes } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { msg } from "../shared/msg.ts";
 import { DATA, MAX_PLAYING, MAX_ROOMS } from "./config.ts";
 import { EVENT, KEEP_DAYS } from "./event.ts";
@@ -28,7 +28,7 @@ export function room(code: string): Room | undefined {
 export function open(lang: string, robot: boolean): Room | null {
   if (store.count() >= MAX_ROOMS) { sweep(); if (store.count() >= MAX_ROOMS) return null; }
   let code = "";
-  do code = String(100_000 + (randomBytes(4).readUInt32BE() % 900_000)); while (store.has(code)); // digits only: a number pad, no keyboard to switch, no l or O
+  do code = String(randomInt(100_000, 1_000_000)); while (store.has(code)); // digits only: a number pad, no keyboard to switch, no l or O
   const r = wake(new Room(Room.create(code, Date.now(), EVENT.langs.includes(lang) ? lang : EVENT.langs[0])));
   if (robot) r.st.robot = true;
   save([r]);
