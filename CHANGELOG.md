@@ -2,7 +2,7 @@
 
 Before 1.0 anything may change between versions, so a party pins an exact one. Update on purpose, and never in the week of the party.
 
-## Next
+## 0.1.3, 2 January 2027
 - "Page of the night", opened in the first second after a game, said that the page is gone. It opens now.
 - For people who change Partysmith: `npm run e2e` plays every game in real browsers in about half a minute.
 

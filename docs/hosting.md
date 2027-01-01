@@ -30,7 +30,7 @@ Open `http://localhost:8787/tv` in a browser on the laptop, in full screen, and 
 ## With Docker
 ```sh
 docker run -d --name party --restart unless-stopped -p 8787:8787 -v party:/data \
-  -e PARTY_NAME="Anna turns 40" -e LANGS=en ghcr.io/uburuntu/partysmith:0.1.2
+  -e PARTY_NAME="Anna turns 40" -e LANGS=en ghcr.io/uburuntu/partysmith:0.1.3
 ```
 With a party folder, add `-v "$PWD:/event:ro"`, and restart after a change. Or build it in with the `Dockerfile` that `partysmith new` made. In a home network add `-e ADDRESS=http://<this computer's address>:8787`: a container can't know it. It needs about 100 MB of memory while nobody plays. Put HTTPS in front of it: nginx as below, Caddy, or a tunnel.
 
