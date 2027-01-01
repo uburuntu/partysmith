@@ -4,7 +4,7 @@ import Page from "../layouts/Page.astro"; import { PLAY } from "../data/play.ts"
 <Page plain title="Privacy: what this site and the games know about you" about="No trackers, no cookies, no accounts. What the site stores, what a party server stores, when it is deleted, and how to have it deleted sooner.">
 <article class="text"><h1>Privacy</h1><p class="lede">Ramzan Bekbulatov, a private person in the United Kingdom, runs this site and the open server and is responsible for your data on them. Write to <a href={`mailto:${MAIL}`}>{MAIL}</a>.</p>
 <h2>This site</h2><p>It has no analytics, no cookies and no ads. The name you type into the TV stays in your browser until you close the tab. In a link you copy it stands after the #, and browsers don't send that part to a server. The site is delivered by Cloudflare, which sees your address, as with any site it delivers.</p>
-{PLAY && <><h2>The open server</h2><p>At {PLAY.replace("https://", "")} anybody may open a room. <a href="/rules">It has rules</a>. This is what it knows:</p>
+{PLAY && <><h2>The open server</h2><p>At {PLAY.replace("https://", "")} anybody may open a room. The same is true for elka.rmbk.me, the New Year version. <a href="/rules">Both have rules</a>. This is what they know:</p>
 <div class="scroll"><table><tr><th>What</th><th>Why</th><th>How long</th></tr>
 <tr><td>Names, answers, drawings and photos of a room</td><td data-h="Why">To show them in the game, and to go on after a pause</td><td data-h="How long">Three days after the room was last used</td></tr>
 <tr><td>A count of finished games: which one, when, how many people, how many points. No names, and no room code once the room is deleted</td><td data-h="Why">To know which games are liked</td><td data-h="How long">Stays</td></tr>
