@@ -4,6 +4,7 @@ Party games about your own friends. One big screen, phones as controllers, one s
 
 ![A walrus, a llama and a potato shouting at a granny who mimes something on a chair, while a cat explodes out of a cake](https://raw.githubusercontent.com/uburuntu/partysmith/main/engine/public/og.jpg)
 
+**Not on npm yet** (January 2027). Until then use a copy of this repository: `npm ci`, `node bin/partysmith.js new ../anna-40`, `node bin/partysmith.js dev --event ../anna-40`. Afterwards:
 ```sh
 npx partysmith new anna-40
 cd anna-40 && npm install && npm run dev
