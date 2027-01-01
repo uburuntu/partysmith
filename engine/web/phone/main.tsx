@@ -184,6 +184,7 @@ function Room({ room, status, onLeft }: { room: RoomView; status: string; onLeft
   const [menu, setMenu] = useState(false);
   const me = find(room, room.you), g = room.game, boss = room.hostId === room.you;
   const View = g && PHONE[g.id];
+  if (g && !View) throw new Error(`no screen for ${g.id}`); // this page is older than the server: the guard loads it again
   const busy = !!g && (g.waiting.length > 0 || g.canExtend);
   useEffect(() => { window.scrollTo(0, 0); }, [g?.key, room.screen]);
   const turn = !!g && g.waiting.includes(room.you!);

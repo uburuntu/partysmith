@@ -55,7 +55,7 @@ const SHELL = `<!doctype html>
 <meta property="og:type" content="website"><meta property="og:title" content="%NAME%"><meta property="og:description" content="%ABOUT%"><meta property="og:url" content="%URL%">
 <meta property="og:image" content="%SITE%/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png"><link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="stylesheet" href="/assets/%CSS%">%FIRST%
+%CSS%%FIRST%
 </head>
 <body><div id="root"></div><script>window.PARTY=%SETUP%</script><script src="/assets/%JS%"></script></body>
 </html>
@@ -71,8 +71,9 @@ export async function build({ out = process.env.DIST_DIR ?? "dist", dev = false,
     nodePaths: [join(ROOT, "node_modules"), join(dirname(ROOT))], define: { "process.env.NODE_ENV": dev ? '"development"' : '"production"' }, external: ["/art/*", "/fonts/*", "/games/*", "/audio/*"], logLevel: "warning", logLimit: 8, legalComments: "none",
   });
   const files = Object.entries(r.metafile.outputs).map(([f, o]) => ({ name: basename(f), entry: o.entryPoint, kb: Math.round(o.bytes / 1024) }));
-  const pick = (name: string, ext: string) => files.find((f) => f.name.startsWith(name) && f.name.endsWith(ext))!.name;
-  for (const name of Object.keys(screens)) writeFileSync(join(out, `${name}.html`), SHELL.replace("%FIRST%", FIRST[name] ?? "").replace("%CSS%", pick(name, ".css")).replace("%JS%", pick(name, ".js")));
+  const pick = (name: string, ext: string) => files.find((f) => f.name.endsWith(ext) && f.name.slice(0, -ext.length).replace(/-[A-Z0-9]{8}$/, "") === name)?.name;
+  const style = (f?: string) => (f ? `<link rel="stylesheet" href="/assets/${f}">` : ""); // a page of the party may have none
+  for (const name of Object.keys(screens)) writeFileSync(join(out, `${name}.html`), SHELL.replace("%FIRST%", FIRST[name] ?? "").replace("%CSS%", style(pick(name, ".css"))).replace("%JS%", pick(name, ".js")!));
   return files.map((f) => `${f.name} ${f.kb} KB`);
 }
 if (process.argv[1] === import.meta.filename) {

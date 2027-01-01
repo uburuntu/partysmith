@@ -23,7 +23,8 @@ const game: GameDef<State, Content> = {
   act(s, phase, pid, a, ctx) {}, // a phone did something; return a text to refuse
   waiting(s, phase, ctx) {},   // who still has to act; when nobody, the phase ends early
   tv(s, phase, ctx) {},        // what the big screen gets
-  phone(s, phase, pid, ctx) {} // what this one phone gets
+  phone(s, phase, pid, ctx) {}, // what this one phone gets
+  blob(s, id) {}               // optional: something heavy by its id, like a drawing. Screens fetch it from /api/rooms/<code>/blob/<id>
 };
 ```
 What must hold:

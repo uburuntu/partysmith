@@ -14,7 +14,7 @@ Every field is optional. `event.ts` with `export default defineEvent({...})` doe
 | `name` | `PARTY_NAME` | The big title in the lobby |
 | `tagline` | `PARTY_TAGLINE` | One line under it |
 | `langs` | `LANGS=en,ru` | Languages on offer, the first is the default. The host can switch between games |
-| `games` | `GAMES=croc,who` | Which games, in this order. Your own are added in front |
+| `games` | `GAMES=charades,which-one-of-us` | Which games, in this order. Your own are added in front |
 | `colors` | `COLOR_BG`, `COLOR_ACCENT`, `COLOR_INK` | `{ "bg": "#123c69", "accent": "#ffc233", "ink": "#ffffff" }` |
 | `moment` | `MOMENT_AT`, `MOMENT_SOON`, `MOMENT_TITLE` | Something the whole room stops for, see below |
 | `site` | `SITE_URL` | The public address, for link previews |
@@ -22,7 +22,7 @@ Every field is optional. `event.ts` with `export default defineEvent({...})` doe
 | `privacy` | `PRIVACY_URL` | A link on the first page. You need one if strangers may use your server |
 | `id` | | Short latin name, separates the phones' memory of two parties on one address |
 
-The games: `jokes` Punchline, `gossip` Broken Telephone, `croc` Charades, `doodles` Bad Art, `lies` Fib, `top` Top Answers, `who` Which One of Us?, `spy` Impostor, `solo` Great Minds, `wave` Same Wavelength, `clock` Twelve Strikes, `arcade` Thumb Olympics.
+The games: `punchline` Punchline, `broken-telephone` Broken Telephone, `charades` Charades, `bad-art` Bad Art, `fib` Fib, `top-answers` Top Answers, `which-one-of-us` Which One of Us?, `impostor` Impostor, `great-minds` Great Minds, `same-wavelength` Same Wavelength, `twelve-strikes` Twelve Strikes, `thumb-olympics` Thumb Olympics.
 
 ## The big moment
 Midnight, the cake, the first dance. Games pause by themselves, everybody counts down, the screen celebrates, and the game goes on.
@@ -44,7 +44,11 @@ Midnight, the cake, the first dance. Games pause by themselves, everybody counts
 | `NEW_PER_HOUR` | 60 | New rooms from one address per hour |
 | `ORIGINS` | none | Other sites that may call this server |
 | `CLIPS_URL` | GitHub | Where `partysmith clips` downloads voices from |
+| `EVENT` | the current folder, if it has an `event.json` or `event.ts` | The party's folder, the same as `--event`. In Docker `/event` |
+| `DIST_DIR` | `dist` | Where the built screens go |
 | `DEBUG` | | `1` prints where an error came from |
+
+`/healthz` answers with the version and how many games are running, for a monitor or a deploy script.
 
 ## The party folder
 One rule: **a file here wins over the file at the same path in the package.**

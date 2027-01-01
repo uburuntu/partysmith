@@ -6,6 +6,7 @@ permissions: { contents: read }
 jobs:
   npm:
     runs-on: ubuntu-latest
+    environment: npm # npm's trusted publisher names it
     timeout-minutes: 15
     permissions: { contents: read, id-token: write }
     steps:
@@ -15,9 +16,9 @@ jobs:
         with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
       - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm ci --no-audit --no-fund && npm run check
-      - name: Publish, unless this version is already there (the first one is published by hand)
+      - name: Publish, unless this version is already there
         run: npm view "partysmith@${GITHUB_REF_NAME#v}" version 2>/dev/null | grep . || npm publish --access public
-  image: # also without npm: the first version of the package is published by hand
+  image:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions: { contents: read, packages: write }

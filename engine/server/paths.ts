@@ -15,7 +15,7 @@ export function find(path: string): string | null {
 }
 export function readJson<T>(path: string | null): T | null {
   if (!path || !existsSync(path)) return null;
-  try { return JSON.parse(readFileSync(path, "utf8")) as T; } catch (e) { throw new Error(`${path} is not valid JSON: ${(e as Error).message}`); }
+  try { return JSON.parse(readFileSync(path, "utf8")) as T; } catch (e) { throw new Error(`${path} is not valid JSON: ${(e as Error).message.replace(/\s*is not valid JSON$/, "")}`); }
 }
 /** Ids of all games: the event's own first, then ours. */
 export function gameIds(): { own: string[]; base: string[] } {

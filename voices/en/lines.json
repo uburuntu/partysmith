@@ -62,60 +62,60 @@
    "Had a rest? Pick the next game!",
    "Who wants revenge?"
   ],
-  "jokes.intro": [
+  "punchline.intro": [
    "Welcome to Punchline! You'll get strange questions, and you answer them as badly as you can. Then the answers meet in duels, and the loudest laugh wins.",
    "Punchline is open again! Answer the questions, win the duels, and make somebody spill their drink."
   ],
-  "jokes.write": [
+  "punchline.write": [
    "Phones out! Write the first thing in your head. It's usually the funniest.",
    "New round, new lines, and now the points are doubled!",
    "The microphone is yours. Surprise us!",
    "The first idea is funny. The second one is polite. Send the first.",
    "Write as if you were among friends. You are. Probably."
   ],
-  "jokes.vote": [
+  "punchline.vote": [
    "All the jokes are in. Let the duels begin! Vote for the funnier one.",
    "The microphone is on, the room is warm. Here we go!"
   ],
-  "jokes.duel": [
+  "punchline.duel": [
    "The next pair!",
    "A new duel!",
    "And what do you say to this?",
    "Oh, this one will get heated.",
    "Step up, please!"
   ],
-  "jokes.sweep": [
+  "punchline.sweep": [
    "Total knockout! The room is unanimous!",
    "Well, look at that! Every single vote in one basket!",
    "Knockout! Please carry out the second comedian.",
    "No contest! The whole room for one!",
    "That wasn't a joke, that was a concert!"
   ],
-  "jokes.tie": [
+  "punchline.tie": [
    "A draw! The room is split in half.",
    "All square! Now hug."
   ],
-  "jokes.half": [
+  "punchline.half": [
    "Halfway there. Let's see who's on fire tonight.",
    "Round one is done. In round two everything is worth double!"
   ],
-  "jokes.last": [
+  "punchline.last": [
    "The final is next! There's still time to overtake everybody."
   ],
-  "jokes.final": [
+  "punchline.final": [
    "The final! One question for all of you. Give it everything!",
    "The last question of the night. Everybody answers!"
   ],
-  "doodles.intro": [
+  "bad-art.intro": [
    "This is Bad Art! Everybody gets a secret task and draws it with a finger. The others invent titles. Find the real one, and don't fall for a fake!",
    "Bad Art is back! Get your fingers ready."
   ],
-  "doodles.draw": [
+  "bad-art.draw": [
    "Draw! It doesn't have to be beautiful. The worse, the better.",
    "The paints are in your phone. Use them irresponsibly!",
    "Draw boldly. There are no experts here."
   ],
-  "doodles.guess": [
+  "bad-art.guess": [
    "What on earth is that? Write a title everybody will believe.",
    "The next masterpiece! What would you call it?",
    "Hm. The critics are confused. What do you think?",
@@ -124,31 +124,31 @@
    "The artist clearly wanted to say something. But what?",
    "And here comes the next picture!"
   ],
-  "doodles.vote": [
+  "bad-art.vote": [
    "And now find the real title.",
    "One of these is true. But which one?",
    "Where's the real one? Choose!",
    "One of you is lying. Actually, nearly all of you are."
   ],
-  "doodles.truth": [
+  "bad-art.truth": [
    "And what it really is...",
    "And the right answer is...",
    "The artist meant this.",
    "Drum roll! It is..."
   ],
-  "doodles.nobody": [
+  "bad-art.nobody": [
    "Nobody got it! The artist is misunderstood in their own time.",
    "Missed! This art is ahead of its time."
   ],
-  "doodles.all": [
+  "bad-art.all": [
    "Everybody got it! Now that's talent!",
    "Recognised at first sight! Straight to the gallery!"
   ],
-  "lies.intro": [
+  "fib.intro": [
    "Breaking news from Fib! The facts are real, but each has a word missing. Write a believable lie, fool your friends, and find the truth yourself!",
    "A fresh edition of Fib! Find the truth and hide your own lie better this time."
   ],
-  "lies.write": [
+  "fib.write": [
    "Fresh news! What goes in the gap?",
    "The next fact. Lie convincingly!",
    "The editors are waiting for your version.",
@@ -157,31 +157,31 @@
    "It sounds made up, but it's true. What's missing?",
    "Stop the press! We need your word."
   ],
-  "lies.vote": [
+  "fib.vote": [
    "The truth is hiding in here somewhere. Find it!",
    "Who do you believe?",
    "They're all lying except one. Which?",
    "The truth looks strange. Look for it!",
    "Don't let them fool you!"
   ],
-  "lies.truth": [
+  "fib.truth": [
    "And here is the truth!",
    "Checked by the editors!",
    "And the real version is this!",
    "Here's what really happened!"
   ],
-  "lies.nobody": [
+  "fib.nobody": [
    "Nobody believed it! And yet it's perfectly true.",
    "The truth was too strange. Nobody fell for it!"
   ],
-  "lies.final": [
+  "fib.final": [
    "The last page! This question is worth double."
   ],
-  "who.intro": [
+  "which-one-of-us.intro": [
    "Which one of us? We're about to find out! Read the question and secretly pick one person. You score if you agree with the majority. And remember: it's all said with love!",
    "Which one of us, again! Vote in secret. Being offended is not allowed."
   ],
-  "who.ask": [
+  "which-one-of-us.ask": [
    "So, which one of us...",
    "Next question. Be honest!",
    "Oh, this is an interesting one...",
@@ -190,304 +190,304 @@
    "Just don't look at each other!",
    "This question was long overdue."
   ],
-  "who.reveal": [
+  "which-one-of-us.reveal": [
    "The people have spoken!",
    "And the room thinks it is...",
    "The votes are counted!",
    "And the title goes to...",
    "The council has decided!"
   ],
-  "who.all": [
+  "which-one-of-us.all": [
    "Unanimous! There's nothing to argue about!",
    "Everybody agrees! No objections will be heard!"
   ],
-  "who.split": [
+  "which-one-of-us.split": [
    "Opinions are divided! You'll have something to talk about.",
    "As many heroes as there are votes!"
   ],
-  "clock.intro": [
+  "twelve-strikes.intro": [
    "Twelve questions until the clock strikes twelve! Answer fast, every second costs points. And the hands are moving!",
    "Twelve Strikes, once again! Twelve questions, twelve chimes. Who's the fastest?"
   ],
-  "clock.half": [
+  "twelve-strikes.half": [
    "Six strikes behind us. The hand creeps on!",
    "Halfway! An excellent time to wake up."
   ],
-  "clock.last": [
+  "twelve-strikes.last": [
    "The twelfth strike! The last question, worth double!",
    "The final chime! It counts twice!"
   ],
-  "clock.nobody": [
+  "twelve-strikes.nobody": [
    "Nobody answered. Never mind, now everybody knows!",
    "Nobody? Nobody at all? Remember this question.",
    "The question beats you all!"
   ],
-  "clock.all": [
+  "twelve-strikes.all": [
    "Everybody is right! What a clever room!",
    "You all knew that! Too easy?",
    "A hundred percent! Direct hit!"
   ],
-  "clock.streak": [
+  "twelve-strikes.streak": [
    "What a streak! Somebody stop them!",
    "Not a single mistake in a row! Hot hands!"
   ],
-  "arcade.intro": [
+  "thumb-olympics.intro": [
    "The Thumb Olympics! Seven tiny events, fast and loud. Stretch your fingers and get ready!",
    "The Thumb Olympics return! Seven events, different every time. Warm up those thumbs!"
   ],
-  "arcade.tap": [
+  "thumb-olympics.tap": [
    "Hit the button with all you've got! Whose snail gets there first?"
   ],
-  "arcade.green": [
+  "thumb-olympics.green": [
    "Wait for the green light. Too early, and it counts against you!"
   ],
-  "arcade.five": [
+  "thumb-olympics.five": [
    "Stop the clock at exactly five seconds. No peeking, the digits will disappear!"
   ],
-  "arcade.half": [
+  "thumb-olympics.half": [
    "Time to share. Cut it exactly in half!"
   ],
-  "arcade.count": [
+  "thumb-olympics.count": [
    "Look at the big screen and count the red birds. Quickly!"
   ],
-  "arcade.memo": [
+  "thumb-olympics.memo": [
    "Remember how the lights go on, and repeat it."
   ],
-  "arcade.odd": [
+  "thumb-olympics.odd": [
    "Find the odd one out! It's not quite like the others."
   ],
-  "arcade.snow": [
+  "thumb-olympics.snow": [
    "The moles are coming up! Catch them, but leave the cat alone!"
   ],
-  "arcade.color": [
+  "thumb-olympics.color": [
    "Don't trust the word, trust the colour! What colour is it written in?"
   ],
-  "arcade.math": [
+  "thumb-olympics.math": [
    "Quick sums! Count everything you see."
   ],
-  "arcade.catch": [
+  "thumb-olympics.catch": [
    "The ball drops behind the curtain. Catch it blind!"
   ],
-  "arcade.pairs": [
+  "thumb-olympics.pairs": [
    "Find all the pairs! The pictures are hiding, and your memory is being tested."
   ],
-  "arcade.go": [
+  "thumb-olympics.go": [
    "Off you go!",
    "Ready, steady, go!",
    "Begin!",
    "Forward!",
    "Go!"
   ],
-  "wave.intro": [
+  "same-wavelength.intro": [
    "It's simple. One of you gets a secret number from zero to a hundred, and describes it in words. Everybody else guesses the number! Let's try it together first.",
    "We're back on the same wavelength! Describe your number in words, and guess the others."
   ],
-  "wave.try": [
+  "same-wavelength.try": [
    "First a practice go, no points. Zero is a trifle, a hundred is a disaster. Where on this scale is a burnt dinner? Move the slider!"
   ],
-  "wave.tried": [
+  "same-wavelength.tried": [
    "It was thirty-six! The closer you were, the more points you get. And now everybody gets a number of their own."
   ],
-  "wave.clue": [
+  "same-wavelength.clue": [
    "Look at your number and describe it in one or two words!",
    "A new number! Which hint fits it best?"
   ],
-  "wave.guess": [
+  "same-wavelength.guess": [
    "The first hint! What number did the author have?",
    "Move the slider! Where is it on the scale?",
    "What could the author possibly mean?",
    "A new signal! Tune in!"
   ],
-  "wave.drum": [
+  "same-wavelength.drum": [
    "Opening the scale!",
    "And the wave was right here!",
    "So where was it hiding?"
   ],
-  "wave.sync": [
+  "same-wavelength.sync": [
    "Unbelievable! The whole room on one wavelength!",
    "Perfect reception! You can read minds!"
   ],
-  "wave.miss": [
+  "same-wavelength.miss": [
    "Nothing but static! Nobody caught it.",
    "Connection lost. Would the author like to explain?"
   ],
-  "wave.half": [
+  "same-wavelength.half": [
    "Half of the broadcast is behind us. Adjust your antennas!"
   ],
-  "wave.last": [
+  "same-wavelength.last": [
    "The last signal! Double points!"
   ],
-  "croc.intro": [
+  "charades.intro": [
    "Charades! One person gets up and performs, the others shout. You have a minute to get as many as possible. Make some room in front of the screen!",
    "Charades again! Chairs back, voices up!"
   ],
-  "croc.next": [
+  "charades.next": [
    "The next artist takes the stage!",
    "Whose turn is it? Look at the screen!",
    "The stage is free. Who's coming?"
   ],
-  "croc.mime": [
+  "charades.mime": [
    "Mime! Not a word, just gestures!"
   ],
-  "croc.talk": [
+  "charades.talk": [
    "Say what it is! Anything you like, except the word itself and its relatives."
   ],
-  "croc.sound": [
+  "charades.sound": [
    "Sounds only! Moo, roar, buzz!"
   ],
-  "croc.three": [
+  "charades.three": [
    "Three words per riddle, and not one more!"
   ],
-  "croc.statue": [
+  "charades.statue": [
    "Statue! Freeze in one pose and let them guess!"
   ],
-  "croc.go": [
+  "charades.go": [
    "The clock is running!",
    "Show us!",
    "Go, and shout louder!"
   ],
-  "croc.ten": [
+  "charades.ten": [
    "Ten seconds, faster!",
    "The last seconds!"
   ],
-  "croc.who": [
+  "charades.who": [
    "Time! Did anybody get that last word?",
    "Stop! Who shouted the last word in time?"
   ],
-  "croc.stop": [
+  "charades.stop": [
    "Stop! Time's up!",
    "That's it, curtain!"
   ],
-  "croc.record": [
+  "charades.record": [
    "A new record for tonight! Bravo!",
    "The best result of the evening! Applause!"
   ],
-  "croc.zero": [
+  "charades.zero": [
    "Not a single word. But what a performance!",
    "Art can be hard to understand. Applause for courage!"
   ],
-  "croc.last": [
+  "charades.last": [
    "The last act! Everything can still change!"
   ],
-  "gossip.intro": [
+  "broken-telephone.intro": [
    "Broken Telephone! You write a sentence, your neighbour draws it, the next one guesses what was drawn. By the end there may be nothing left of it!",
    "Broken Telephone is back on the line! Let's see what becomes of your words."
   ],
-  "gossip.write": [
+  "broken-telephone.write": [
    "Write any sentence. The stranger it is, the more fun it is to draw!",
    "We start with a sentence. Show no mercy to whoever has to draw it."
   ],
-  "gossip.draw": [
+  "broken-telephone.draw": [
    "The phones have swapped! Draw what you've been given.",
    "Draw! It doesn't have to be pretty, it has to be clear.",
    "Grab the paints! And no writing, please."
   ],
-  "gossip.tell": [
+  "broken-telephone.tell": [
    "Now you have somebody else's drawing. What is it?",
    "Look closely and write what you see!",
    "What was the artist trying to say? Write it down!"
   ],
-  "gossip.album": [
+  "broken-telephone.album": [
    "Let's open the album! How did it all begin?",
    "The next story. Hold on tight!",
    "There was definitely something wrong with the line here."
   ],
-  "gossip.vote": [
+  "broken-telephone.vote": [
    "Which page made you laugh the most?",
    "Vote for the funniest page!"
   ],
-  "spy.intro": [
+  "impostor.intro": [
    "There's an impostor among you! Everybody knows the secret word, except one. Hint carefully: friends should understand, and the impostor shouldn't.",
    "The impostor is back, and sitting right next to you."
   ],
-  "spy.clue": [
+  "impostor.clue": [
    "Look at your phone and don't show it to anybody! One hint each.",
    "A new word, a new impostor! Write your hint."
   ],
-  "spy.talk": [
+  "impostor.talk": [
    "The hints are on the screen! Who sounds suspicious? Talk it out.",
    "Well, who's being vague? Ask questions!",
    "Look each other in the eye. Who looks away?"
   ],
-  "spy.vote": [
+  "impostor.vote": [
    "Time to decide! Who's the impostor?",
    "Vote! Point your finger, but in your phone."
   ],
-  "spy.steal": [
+  "impostor.steal": [
    "Caught! But the impostor has one last chance: guess the word.",
    "The impostor is unmasked! But did they work out the word?"
   ],
-  "spy.away": [
+  "impostor.away": [
    "The impostor got away! What nerves.",
    "Wrong! The real impostor is smiling right now."
   ],
-  "spy.stole": [
+  "impostor.stole": [
    "Correct! You caught the impostor, but lost the secret."
   ],
-  "spy.fail": [
+  "impostor.fail": [
    "Wrong word! A clean victory over the impostor.",
    "No! The impostor leaves with nothing."
   ],
-  "spy.last": [
+  "impostor.last": [
    "The last case! Once again, one of you isn't who they say they are."
   ],
-  "solo.intro": [
+  "great-minds.intro": [
    "Great Minds! One of you guesses a word, the others give hints. But if two people write the same hint, both go up in flames!",
    "Great Minds again! Try not to think like your neighbour."
   ],
-  "solo.hint": [
+  "great-minds.hint": [
    "Write a hint, just one word. One that nobody else will write!",
    "Whoever guesses can rest. Everybody else, to work!",
    "The first thing in your head is in your neighbour's head too. Think again!"
   ],
-  "solo.burn": [
+  "great-minds.burn": [
    "Oh dear! Somebody thinks alike. It's burning!",
    "A match! And so, a fire."
   ],
-  "solo.clean": [
+  "great-minds.clean": [
    "No repeats at all! What a team.",
    "Every hint has survived!"
   ],
-  "solo.none": [
+  "great-minds.none": [
    "No hints. None at all. Well, it happens."
   ],
-  "solo.guess": [
+  "great-minds.guess": [
    "Look at the hints. What's the word? You have three tries!",
    "Your turn! What do they have in common?"
   ],
-  "solo.yes": [
+  "great-minds.yes": [
    "Correct! Bravo to the helpers too!",
    "Yes! You understand each other perfectly."
   ],
-  "solo.no": [
+  "great-minds.no": [
    "Not quite. And the word was so close!",
    "Alas! But they were beautiful hints."
   ],
-  "solo.last": [
+  "great-minds.last": [
    "The last word! Concentrate."
   ],
-  "top.intro": [
+  "top-answers.intro": [
    "Top Answers! I ask, and you write what you think everybody else will write. The more people agree with you, the more you score. Being original won't help!",
    "Top Answers is back! Think like everybody, for once in your life."
   ],
-  "top.ask": [
+  "top-answers.ask": [
    "Write three answers. The more obvious, the better!",
    "The next question! What would everybody say?",
    "Don't be clever. Be ordinary!"
   ],
-  "top.board": [
+  "top-answers.board": [
    "Let's open the board!",
    "What did the room say?",
    "And now, the answers!"
   ],
-  "top.first": [
+  "top-answers.first": [
    "And the top answer is...",
    "Number one!"
   ],
-  "top.alone": [
+  "top-answers.alone": [
    "Not one match! You are all very special."
   ],
-  "top.last": [
+  "top-answers.last": [
    "The last question! Double points!"
   ]
  }

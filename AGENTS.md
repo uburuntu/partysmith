@@ -29,7 +29,7 @@ A toolkit for party games: one big screen, phones as controllers, one small serv
 - **Source available,** never "open source": Business Source License 1.1 with a grant for friends.
 
 ## Possible later: a stage for 1000+ people (not now)
-It would be an explicit mode, not a room that grows. Today every phone receives the whole room on every change, so traffic grows with the square of the crowd. A stage needs phones that receive only the question and their own result, totals about once a second, generated nicknames and no free text. Quiz, wave, polls and "Top answers" fit; written and drawn games don't. The hard part is running it: venue Wi-Fi, abuse, cheating, privacy, someone on call. What keeps the door open: games declare their room size, and `tv()` and `phone()` views stay separate.
+It would be an explicit mode, not a room that grows. Today every phone receives the whole room on every change, so traffic grows with the square of the crowd. A stage needs phones that receive only the question and their own result, totals about once a second, generated nicknames and no free text. Twelve Strikes, Same Wavelength, polls and Top Answers fit; written and drawn games don't. The hard part is running it: venue Wi-Fi, abuse, cheating, privacy, someone on call. What keeps the door open: games declare their room size, and `tv()` and `phone()` views stay separate.
 
 ## Rules for the work
 - `npm run check` before a commit. Then `node tools/play.mjs <game> --n 8`, and with `--n 24` and `--emoji` when a screen changed. Look at the pictures in `tmp/shots/`.

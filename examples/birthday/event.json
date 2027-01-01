@@ -3,7 +3,7 @@
   "name": "Anna turns 40",
   "tagline": "Five games, one cake, no speeches",
   "langs": ["en"],
-  "games": ["truth", "jokes", "croc", "top", "gossip"],
+  "games": ["truth", "punchline", "charades", "top-answers", "broken-telephone"],
   "colors": { "bg": "#123c69", "accent": "#ffc233", "ink": "#ffffff" },
   "moment": { "at": "2030-06-12T21:00:00+02:00", "before": 60, "after": 45, "soon": "The cake is on its way", "title": "Happy birthday, Anna!", "phones": "Look up, there is cake" }
 }

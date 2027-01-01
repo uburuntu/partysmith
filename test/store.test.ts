@@ -13,14 +13,14 @@ import { simulate } from "./sim.ts";
 const dir = () => mkdtempSync(join(tmpdir(), "elka-"));
 
 test("store: a played room comes back the same, its games are logged once", () => {
-  const d = dir(), st = simulate({ game: "clock", n: 3, bot: BOTS.clock }).st, a = new Store(d);
+  const d = dir(), st = simulate({ game: "twelve-strikes", n: 3, bot: BOTS["twelve-strikes"] }).st, a = new Store(d);
   assert.equal(a.save(st), 1); assert.equal(a.save(st), 1); a.close();
   const b = new Store(d); assert.deepEqual(b.load(st.code), JSON.parse(JSON.stringify(st))); assert.equal(b.load("0000"), undefined); b.close();
-  const log = new DatabaseSync(join(d, "rooms.sqlite")).prepare("SELECT * FROM results").all(); assert.equal(log.length, 1); assert.equal(log[0].game, "clock"); assert.equal(log[0].people, st.history[0].places.length);
+  const log = new DatabaseSync(join(d, "rooms.sqlite")).prepare("SELECT * FROM results").all(); assert.equal(log.length, 1); assert.equal(log[0].game, "twelve-strikes"); assert.equal(log[0].people, st.history[0].places.length);
   rmSync(d, { recursive: true });
 });
 test("store: a forgotten room leaves a count, and no code", () => {
-  const d = dir(), st = simulate({ game: "clock", n: 3, bot: BOTS.clock }).st, a = new Store(d); a.save(st); a.forget(st.code); a.close();
+  const d = dir(), st = simulate({ game: "twelve-strikes", n: 3, bot: BOTS["twelve-strikes"] }).st, a = new Store(d); a.save(st); a.forget(st.code); a.close();
   const log = new DatabaseSync(join(d, "rooms.sqlite")).prepare("SELECT * FROM results").all(); assert.equal(log.length, 1); assert.notEqual(log[0].room, st.code); assert.equal(JSON.stringify(log).includes(st.code), false);
   rmSync(d, { recursive: true });
 });
@@ -34,7 +34,7 @@ test("store: old and empty rooms go first, photos go with them", () => {
   assert.deepEqual([...s.photo("2222-a.jpg")!], [1, 2]); s.forget("2222"); assert.equal(s.photo("2222-a.jpg"), undefined); assert(!s.has("2222")); s.close(); rmSync(d, { recursive: true });
 });
 test("what goes over the wire equals the view", () => {
-  simulate({ game: "gossip", n: 5, seed: 3, bot: BOTS.gossip, onStep(r) {
+  simulate({ game: "broken-telephone", n: 5, seed: 3, bot: BOTS["broken-telephone"], onStep(r) {
     const got = new Map<string | null, string>(), c = (id: string | null) => ({ send: (s: string) => void got.set(id, s), close() {} });
     const tv = c(null), id = r.st.players[0].id, mine = c(id), old = r.phones.get(id); r.tvs.add(tv); r.phones.set(id, mine); r.dirty = true; r.flush(); r.tvs.delete(tv); if (old) r.phones.set(id, old); else r.phones.delete(id);
     for (const p of [null, id]) assert.deepEqual(JSON.parse(got.get(p)!), JSON.parse(JSON.stringify({ t: "state", s: r.view(p) })));
@@ -52,10 +52,17 @@ test("server: sockets find their room, a restart keeps rooms, seats and photos",
     const rooms = []; for (let i = 0; i < 6; i++) { const { code } = await post("/api/rooms"); rooms.push({ code, ...(await post(`/api/rooms/${code}/join`, { name: "Аня " + i, char: 1 })) }); }
     assert.equal(new Set(rooms.map((r) => r.code)).size, 6);
     const { url } = await (await fetch(`${U}/api/rooms/${rooms[0].code}/photo`, { method: "POST", headers: { authorization: "Bearer " + rooms[0].token }, body: new Uint8Array([0xff, 0xd8, 0xff, 7]) })).json() as any;
-    for (const [i, r] of rooms.entries()) { const tv = await listen(`room=${r.code}&tv=1`), ph = await listen(`room=${r.code}&token=${r.token}`); assert.equal(ph.s.you, r.id); assert.equal(tv.s.players[0].name, "Аня " + i); ph.ws.send(JSON.stringify({ t: "cmd", id: "1", c: { c: "start", game: "clock" } })); await sleep(300); assert.equal(tv.s.screen, "game"); tv.ws.close(); ph.ws.close(); }
+    for (const [i, r] of rooms.entries()) { const tv = await listen(`room=${r.code}&tv=1`), ph = await listen(`room=${r.code}&token=${r.token}`); assert.equal(ph.s.you, r.id); assert.equal(tv.s.players[0].name, "Аня " + i); ph.ws.send(JSON.stringify({ t: "cmd", id: "1", c: { c: "start", game: "twelve-strikes" } })); await sleep(300); assert.equal(tv.s.screen, "game"); tv.ws.close(); ph.ws.close(); }
     await down(p); p = await up();
     for (const [i, r] of rooms.entries()) assert.equal((await (await fetch(`${U}/api/rooms/${r.code}`)).json() as any).players[0].name, "Аня " + i);
-    const back = await listen(`room=${rooms[3].code}&token=${rooms[3].token}`); assert.equal(back.s.game.id, "clock"); back.ws.close();
+    const back = await listen(`room=${rooms[3].code}&token=${rooms[3].token}`); assert.equal(back.s.game.id, "twelve-strikes"); back.ws.close();
     assert.deepEqual([...new Uint8Array(await (await fetch(U + url)).arrayBuffer())], [0xff, 0xd8, 0xff, 7]);
   } finally { await down(p); rmSync(d, { recursive: true }); }
+});
+
+test("a saved room whose game is gone opens in the lobby", () => {
+  const st = structuredClone(simulate({ game: "fib", n: 4, bot: BOTS.fib }).st); st.screen = "game"; st.paused = "host"; const stars = { ...st.stars };
+  st.game = { id: "no-such-game", phase: "write" } as any; st.history[0].game = "no-such-game";
+  const r = new Room(st); r.view(null);
+  assert.equal(r.st.screen, "lobby"); assert.equal(r.st.game, null); assert.equal(r.st.paused, null); assert.deepEqual(r.st.stars, stars);
 });

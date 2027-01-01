@@ -18,7 +18,9 @@ const env = process.env, list = (x: string | undefined) => x?.split(",").map((s)
 /** Languages we have texts for. */
 export const LANGS = ["en", ...[ROOT, EVENT_DIR].flatMap((d) => (d && existsSync(join(d, "engine/lang")) ? readdirSync(join(d, "engine/lang")) : [])).map((f) => f.replace(/\.json$/, "")).filter((l, i, all) => l !== "en" && all.indexOf(l) === i)];
 
-const file = await read(), site = (env.SITE_URL ?? file.site ?? "").replace(/\/$/, "");
+const file = await read();
+for (const k of ["langs", "games"] as const) if (file[k] !== undefined && !Array.isArray(file[k])) throw new Error(`"${k}" in the event must be a list, like ["${file[k]}"]`);
+const site = (env.SITE_URL ?? file.site ?? "").replace(/\/$/, "");
 const at = env.MOMENT_AT ?? file.moment?.at;
 if (typeof at === "string" && Number.isNaN(Date.parse(at))) throw new Error(`The moment "${at}" is not a date. Write it like 2027-06-12T20:00:00+02:00`);
 export const EVENT = {
@@ -37,6 +39,7 @@ for (const l of EVENT.langs) if (!LANGS.includes(l)) throw new Error(`No texts f
 
 /** Days an evening is kept after the last activity. Promised on the evening page. */
 export const KEEP_DAYS = Number(env.KEEP_DAYS ?? 3);
+if (!(KEEP_DAYS > 0)) throw new Error(`KEEP_DAYS must be a number of days above 0, not "${env.KEEP_DAYS}"`);
 /** When the next moment comes; 0 if the event has none. */
 export const momentAt = (now: number): number => { const m = EVENT.moment; return !m ? 0 : typeof m.at === "string" ? Date.parse(m.at) : m.at(now); };
 

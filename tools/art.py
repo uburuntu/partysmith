@@ -4,8 +4,8 @@ from PIL import Image
 raw, art = Path("art/raw"), Path("engine/public/art")
 art.mkdir(parents=True, exist_ok=True)
 # Where somebody interesting stands in the key art: centre x, centre y and width, as shares of the picture.
-FACES = {"jokes": (.20, .70, .44), "doodles": (.14, .30, .40), "lies": (.77, .33, .46), "who": (.14, .24, .42), "clock": (.84, .30, .44), "arcade": (.20, .78, .44),
-         "wave": (.16, .58, .42), "croc": (.15, .44, .46), "gossip": (.82, .50, .44), "spy": (.20, .74, .44), "solo": (.84, .42, .44), "top": (.14, .42, .44)}
+FACES = {"punchline": (.20, .70, .44), "bad-art": (.14, .30, .40), "fib": (.77, .33, .46), "which-one-of-us": (.14, .24, .42), "twelve-strikes": (.84, .30, .44), "thumb-olympics": (.20, .78, .44),
+         "same-wavelength": (.16, .58, .42), "charades": (.15, .44, .46), "broken-telephone": (.82, .50, .44), "impostor": (.20, .74, .44), "great-minds": (.84, .42, .44), "top-answers": (.14, .42, .44)}
 def wide(im, w, h):
     W, H = im.size; t = min(W / w, H / h); a, b = w * t, h * t
     return im.crop((round((W - a) / 2), round((H - b) / 2), round((W + a) / 2), round((H + b) / 2))).resize((w, h), Image.LANCZOS)

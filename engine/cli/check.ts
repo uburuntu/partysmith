@@ -11,6 +11,9 @@ import { early, wordsOf } from "./words.ts";
 interface Rules { shape?: Shape; rules?: (content: any) => string[] }
 const FIELDS = ["id", "name", "tagline", "langs", "games", "site", "colors", "moment", "badge", "privacy", "$schema"];
 const rulesOf = async (game: string): Promise<Rules> => { const f = find(`games/${game}/content.ts`); return f ? await import(pathToFileURL(f).href) : {}; };
+const MOMENT = ["at", "before", "after", "soon", "title", "phones"], COLOURS = ["bg", "accent", "ink"];
+/** Places for a name and the like, "{name}": a game fills in only those it knows, any other would be seen on the TV as it is. */
+const holes = (x: unknown) => [...new Set(JSON.stringify(x ?? "").match(/\{\p{L}+\}/gu) ?? [])];
 const near = (word: string, all: string[]) => all.find((a) => a.startsWith(word.slice(0, 3)) || word.startsWith(a.slice(0, 3)));
 
 /** Selectors that begin with a state class (.is-big) or a tag and hold no class of the game's own. */
@@ -21,12 +24,13 @@ export async function check(): Promise<boolean> {
   const errors: string[] = [], notes: string[] = [], { own, base } = gameIds(), known = [...own, ...base];
   // Importing the event already refuses wrong dates, unknown languages and unknown games.
   const { EVENT } = await import("../server/event.ts"), { IDS } = await import("../server/games.ts");
-  const raw = EVENT_DIR && readJson<Record<string, unknown>>(join(EVENT_DIR, "event.json"));
+  const raw = EVENT_DIR ? readJson<Record<string, any>>(join(EVENT_DIR, "event.json")) : null;
   for (const k of Object.keys(raw ?? {})) if (!FIELDS.includes(k)) errors.push(`event.json has an unknown field "${k}"${near(k, FIELDS) ? `. Did you mean "${near(k, FIELDS)}"?` : ""}`);
+  for (const [part, all] of [["moment", MOMENT], ["colors", COLOURS]] as const) for (const k of Object.keys(raw?.[part] ?? {})) if (!all.includes(k)) errors.push(`event.json: "${part}" has an unknown field "${k}", expected ${all.map((a) => `"${a}"`).join(", ")}`);
   for (const [k, v] of Object.entries(EVENT.colors)) if (!/^(#[0-9a-f]{3,8}|[a-z]+|\w+\(.+\))$/i.test(String(v))) errors.push(`The colour "${k}" is "${v}". Write it like #ff8800`);
   // A folder whose name is no game changes nothing, and nobody would notice until the party.
   const dir = EVENT_DIR && join(EVENT_DIR, "games");
-  if (dir && existsSync(dir)) for (const d of readdirSync(dir, { withFileTypes: true })) if (d.isDirectory() && !known.includes(d.name)) errors.push(`games/${d.name}: there is no game "${d.name}"${near(d.name, known) ? `. Did you mean "${near(d.name, known)}"?` : ""} A game of your own needs a game.ts. Ours are: ${base.join(", ")}`);
+  if (dir && existsSync(dir)) for (const d of readdirSync(dir, { withFileTypes: true })) if (d.isDirectory() && !known.includes(d.name)) errors.push(`games/${d.name}: there is no game "${d.name}"${near(d.name, known) ? `. Did you mean "${near(d.name, known)}"?` : "."} A game of your own needs a game.ts. Ours are: ${base.join(", ")}`);
   for (const game of IDS) {
     const { shape, rules } = await rulesOf(game);
     if (!shape) continue;
@@ -34,6 +38,7 @@ export async function check(): Promise<boolean> {
       const at = `games/${game}/content/${lang}.json`, mine = !!EVENT_DIR && existsSync(join(EVENT_DIR, at)), all = content(game, lang);
       if (!mine && !existsSync(join(ROOT, at))) { notes.push(`${game} has no texts in "${lang}", so it will use the English ones`); continue; }
       const wrong = problems(shape, all);
+      if (mine && base.includes(game)) { const fine = holes(readJson(join(ROOT, `games/${game}/content/en.json`))); for (const h of holes(all)) if (!fine.includes(h)) wrong.push(`${h} would be shown as it is. ${fine.length ? `This game knows ${fine.join(", ")}` : "This game fills in nothing"}`); }
       errors.push(...(wrong.length ? wrong : rules?.(all) ?? []).map((p) => `${at}: ${p}`));
     }
   }
@@ -57,10 +62,10 @@ export async function check(): Promise<boolean> {
   return !errors.length;
 }
 
-/** One JSON schema per game. An editor then completes fields and underlines mistakes: "$schema": "../../../schemas/jokes.json" */
-export async function schemas(): Promise<void> {
-  const out = join(EVENT_DIR ?? process.cwd(), "schemas"); mkdirSync(out, { recursive: true });
+/** One JSON schema per game. An editor then completes fields and underlines mistakes: "$schema": "../../../schemas/punchline.json" */
+export async function schemas(dir?: string): Promise<void> {
+  const out = join(dir ?? EVENT_DIR ?? process.cwd(), "schemas"); mkdirSync(out, { recursive: true });
   const { own, base } = gameIds(), made: string[] = [];
   for (const g of [...own, ...base]) { const { shape } = await rulesOf(g); if (shape) { writeFileSync(join(out, `${g}.json`), JSON.stringify(jsonSchema(shape), null, 1) + "\n"); made.push(g); } }
-  console.log(`${out}: ${made.join(", ")}`);
+  if (!dir) console.log(`${out}: ${made.join(", ")}`);
 }

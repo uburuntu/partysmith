@@ -23,18 +23,18 @@ ElevenLabs Music, a paid plan. 22 tracks of 45 to 75 seconds, two that take turn
 | --- | --- |
 | lobby 1 | House party lobby: light swing, clarinet, ukulele, finger snaps, 112 bpm |
 | lobby 2 | Cosy lounge: vibraphone, warm upright piano, soft brushes, 98 bpm |
-| jokes 1, 2 | Comedy club house band with walking bass, 126 bpm. Goofy funk with slap bass and cowbell, 108 bpm |
-| doodles 1, 2 | Ukulele, toy piano and kazoo, 116 bpm. Sneaky marimba and pizzicato cello, 100 bpm |
-| lies 1, 2 | Newspaper noir with a tiptoe bass, 104 bpm. 1930s hot jazz chase, 138 bpm |
-| who 1, 2 | Disco strings and funky guitar, 118 bpm. Surf and twist, 142 bpm |
-| clock 1, 2 | Art deco quiz tension with ticking, 112 bpm. Big band quiz, 132 bpm |
-| croc 1, 2 | Balkan brass polka, 152 bpm. Plasticine cartoon chase, 144 bpm |
-| wave 1, 2 | 1970s radio groove, 106 bpm. Space-age lounge, 96 bpm |
-| solo 1, 2 | 1960s cartoon orchestra, 122 bpm. Light brainy funk, 108 bpm |
-| gossip | 1960s novelty pop with organ and whistling, 126 bpm |
-| arcade | 16-bit video game with slap bass synth, 128 bpm |
-| spy | Comic detective jazz with bass clarinet and bongos, 108 bpm |
-| top | 1970s family quiz show with bright brass and clavinet, 120 bpm |
+| punchline 1, 2 | Comedy club house band with walking bass, 126 bpm. Goofy funk with slap bass and cowbell, 108 bpm |
+| bad-art 1, 2 | Ukulele, toy piano and kazoo, 116 bpm. Sneaky marimba and pizzicato cello, 100 bpm |
+| fib 1, 2 | Newspaper noir with a tiptoe bass, 104 bpm. 1930s hot jazz chase, 138 bpm |
+| which-one-of-us 1, 2 | Disco strings and funky guitar, 118 bpm. Surf and twist, 142 bpm |
+| twelve-strikes 1, 2 | Art deco quiz tension with ticking, 112 bpm. Big band quiz, 132 bpm |
+| charades 1, 2 | Balkan brass polka, 152 bpm. Plasticine cartoon chase, 144 bpm |
+| same-wavelength 1, 2 | 1970s radio groove, 106 bpm. Space-age lounge, 96 bpm |
+| great-minds 1, 2 | 1960s cartoon orchestra, 122 bpm. Light brainy funk, 108 bpm |
+| broken-telephone | 1960s novelty pop with organ and whistling, 126 bpm |
+| thumb-olympics | 16-bit video game with slap bass synth, 128 bpm |
+| impostor | Comic detective jazz with bass clarinet and bongos, 108 bpm |
+| top-answers | 1970s family quiz show with bright brass and clavinet, 120 bpm |
 | podium, finale | Happy marching band, 120 bpm. Big band and strings, 116 bpm |
 
 ## Voices
@@ -47,14 +47,14 @@ ElevenLabs sound effects, a paid plan, with these prompts. The clicks, ticks and
 | File | Prompt |
 | --- | --- |
 | `engine/public/audio/sfx/wipe.1.mp3` | Fast airy cartoon whoosh transition with a tiny sparkle at the end, no voice |
-| `games/jokes/public/start.1.mp3` | Heavy velvet theatre curtain swishing closed quickly, curtain rings rattle |
-| `games/doodles/public/start.1.mp3` | Quick energetic pencil scribble on paper |
-| `games/lies/public/start.1.mp3` | Newspaper spinning towards camera, paper whirl and slap on a table |
-| `games/who/public/start.1.mp3` | Comic book pop burst, punchy whoosh and pop |
-| `games/clock/public/start.1.mp3` | Clock mechanism winds quickly then one bright bell strike |
-| `games/arcade/public/start.1.mp3` | 8-bit video game level transition swoosh |
-| `games/wave/public/start.1.mp3` | Old radio tuning between stations, short static sweep, no speech |
-| `games/croc/public/start.1.mp3` | Squishy wet clay splat with cartoon boing |
+| `games/punchline/public/start.1.mp3` | Heavy velvet theatre curtain swishing closed quickly, curtain rings rattle |
+| `games/bad-art/public/start.1.mp3` | Quick energetic pencil scribble on paper |
+| `games/fib/public/start.1.mp3` | Newspaper spinning towards camera, paper whirl and slap on a table |
+| `games/which-one-of-us/public/start.1.mp3` | Comic book pop burst, punchy whoosh and pop |
+| `games/twelve-strikes/public/start.1.mp3` | Clock mechanism winds quickly then one bright bell strike |
+| `games/thumb-olympics/public/start.1.mp3` | 8-bit video game level transition swoosh |
+| `games/same-wavelength/public/start.1.mp3` | Old radio tuning between stations, short static sweep, no speech |
+| `games/charades/public/start.1.mp3` | Squishy wet clay splat with cartoon boing |
 | `engine/public/audio/sfx/applause.1.mp3` | Small living room crowd of about ten people clapping and cheering happily, no words |
 | `engine/public/audio/sfx/applause.2.mp3` | Theatre audience applause with a couple of whistles, warm |
 | `engine/public/audio/sfx/cheer.1.mp3` | Group of friends erupts in joyful cheer, no words |
@@ -69,9 +69,9 @@ ElevenLabs sound effects, a paid plan, with these prompts. The clicks, ticks and
 | `engine/public/audio/sfx/boom.1.mp3` | Rubber stamp slams on a wooden table, deep punchy thud |
 | `engine/public/audio/sfx/firework.1.mp3` | Single firework whistles up and explodes with crackle, distant |
 | `engine/public/audio/sfx/storm.1.mp3` | Party poppers popping and small crowd cheering wildly |
-| `games/gossip/public/start.1.mp3` | Quick paper sheets shuffle with a short old telephone bell ding |
-| `games/spy/public/start.1.mp3` | Sneaky quick whoosh and snow crunch footsteps |
-| `games/solo/public/start.1.mp3` | A match being struck and flaring up |
+| `games/broken-telephone/public/start.1.mp3` | Quick paper sheets shuffle with a short old telephone bell ding |
+| `games/impostor/public/start.1.mp3` | Sneaky quick whoosh and snow crunch footsteps |
+| `games/great-minds/public/start.1.mp3` | A match being struck and flaring up |
 | `engine/public/audio/sfx/burn.1.mp3` | Paper catching fire, quick flare and crackle, cartoon puff |
 
 ## Pictures

@@ -1,14 +1,14 @@
 // Pages with the games' own material, useful also without the games. They are made from the content files, so they grow with them.
-import jokes from "../../../games/jokes/content/en.json" with { type: "json" };
-import who from "../../../games/who/content/en.json" with { type: "json" };
-import top from "../../../games/top/content/en.json" with { type: "json" };
-import lies from "../../../games/lies/content/en.json" with { type: "json" };
-import croc from "../../../games/croc/content/en.json" with { type: "json" };
-import spy from "../../../games/spy/content/en.json" with { type: "json" };
-import wave from "../../../games/wave/content/en.json" with { type: "json" };
-import clock from "../../../games/clock/content/en.json" with { type: "json" };
-import doodles from "../../../games/doodles/content/en.json" with { type: "json" };
-import gossip from "../../../games/gossip/content/en.json" with { type: "json" };
+import jokes from "../../../games/punchline/content/en.json" with { type: "json" };
+import who from "../../../games/which-one-of-us/content/en.json" with { type: "json" };
+import top from "../../../games/top-answers/content/en.json" with { type: "json" };
+import lies from "../../../games/fib/content/en.json" with { type: "json" };
+import croc from "../../../games/charades/content/en.json" with { type: "json" };
+import spy from "../../../games/impostor/content/en.json" with { type: "json" };
+import wave from "../../../games/same-wavelength/content/en.json" with { type: "json" };
+import clock from "../../../games/twelve-strikes/content/en.json" with { type: "json" };
+import doodles from "../../../games/bad-art/content/en.json" with { type: "json" };
+import gossip from "../../../games/broken-telephone/content/en.json" with { type: "json" };
 export interface Line { text: string; more?: string; url?: string }
 export interface List { slug: string; game: string; title: string; about: string; lede: string; use: string; parts: { name?: string; lines: Line[] }[]; n: number }
 const t = (xs: string[]): Line[] => xs.map((text) => ({ text }));

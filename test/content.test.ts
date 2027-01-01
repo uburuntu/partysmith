@@ -5,9 +5,9 @@ import { existsSync, readdirSync } from "node:fs";
 import { problems } from "../engine/shared/shape.ts";
 import type { Shape } from "../engine/shared/shape.ts";
 import { norm } from "../engine/server/kit.ts";
-import { isTruth, tidy } from "../games/lies/game.ts";
-import type { Fact } from "../games/lies/content.ts";
-import type { Question } from "../games/clock/content.ts";
+import { isTruth, tidy } from "../games/fib/game.ts";
+import type { Fact } from "../games/fib/content.ts";
+import type { Question } from "../games/twelve-strikes/content.ts";
 import type { GameId } from "../engine/shared/types.ts";
 import { texts } from "./sim.ts";
 
@@ -27,7 +27,7 @@ for (const game of games) for (const lang of LANGS) test(`${game} in ${lang}`, a
 
 for (const lang of LANGS) {
   test(`lies in ${lang}: the truth is recognised, ready lies are not it`, () => {
-    for (const f of texts<{ facts: Fact[] }>("lies", lang).facts) {
+    for (const f of texts<{ facts: Fact[] }>("fib", lang).facts) {
       assert.equal(f.text.split("____").length, 2, f.text); assert(!/[.!]$/.test(f.text), f.text);
       assert.equal(new Set([f.truth, ...f.lies].map(norm)).size, f.lies.length + 1, f.text);
       for (const l of f.lies) assert(!isTruth(l, f), `${f.text}: ${l}`);
@@ -37,12 +37,12 @@ for (const lang of LANGS) {
     }
   });
   test(`clock in ${lang}: twelve kinds of questions, four different answers`, () => {
-    const cats = texts<{ categories: { name: string; questions: Question[] }[] }>("clock", lang).categories, all = cats.flatMap((c) => c.questions);
+    const cats = texts<{ categories: { name: string; questions: Question[] }[] }>("twelve-strikes", lang).categories, all = cats.flatMap((c) => c.questions);
     assert(cats.length >= 12); assert.equal(new Set(all.map((x) => x.q)).size, all.length);
     for (const x of all) assert.equal(new Set([x.right, ...x.wrong].map((o) => o.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""))).size, 4, x.q);
   });
   test(`wave, who, spy in ${lang}: nothing twice`, () => {
-    const scales = texts<{ scales: [string, string][] }>("wave", lang).scales.map((p) => [...p].sort().join("/")), who = texts<{ questions: { text: string; title: string }[] }>("who", lang).questions, topics = texts<{ topics: { name: string }[] }>("spy", lang).topics;
+    const scales = texts<{ scales: [string, string][] }>("same-wavelength", lang).scales.map((p) => [...p].sort().join("/")), who = texts<{ questions: { text: string; title: string }[] }>("which-one-of-us", lang).questions, topics = texts<{ topics: { name: string }[] }>("impostor", lang).topics;
     assert.equal(new Set(scales).size, scales.length); assert.equal(new Set(topics.map((t) => t.name)).size, topics.length);
     for (const k of ["text", "title"] as const) assert.equal(new Set(who.map((q) => q[k])).size, who.length, who.map((q) => q[k]).filter((x, i, a) => a.indexOf(x) !== i).join());
   });

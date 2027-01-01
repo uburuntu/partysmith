@@ -94,7 +94,7 @@ html, body, #root { height: 100%; overflow: hidden; }
 .pod-side.is-tight .pod-rest > div { margin: 4px 0; padding: 5px 22px 5px 10px; font-size: 28px; }
 .pod-side.is-tight .pod-aw { margin-top: 12px; } .pod-side.is-tight .pod-aw h3 { font-size: 28px; margin-bottom: 4px; }
 .pod-side.is-tight .pod-aw > div { margin: 5px 0; padding: 5px 16px 5px 8px; } .pod-side.is-tight .pod-aw b { font-size: 25px; } .pod-side.is-tight .pod-aw em { font-size: 22px; }
-.g-gossip .pod-t { font-size: 60px; } .g-solo .pod-t { font-size: 58px; word-spacing: -.3em; }
+.g-broken-telephone .pod-t { font-size: 60px; } .g-great-minds .pod-t { font-size: 58px; word-spacing: -.3em; }
 
 /* The photo screen: paper, ink and solid shadows; readable from the other side of a phone camera. */
 .wl { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; background: #f3e6cb; color: #1c2145; } .wl em, .wl i { font-style: normal; }

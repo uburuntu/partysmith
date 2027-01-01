@@ -15,6 +15,6 @@ const faq: [string, string][] = [
 <Pic class="big" name="tv-join" alt="The big screen with a code to scan and six guests in the room" sizes="(max-width: 780px) 94vw, 780px" eager />
 <p><small>A staged room: the guests are invented, and the code leads nowhere.</small></p>
 <h2>No browser on your TV?</h2><p>Connect a laptop with a cable, and open the address there. <a href="/guides/phones-and-tv">Four ways to get it onto a TV</a></p>
-<h2>What to play first</h2><div class="wall">{["croc", "who", "jokes"].map((id) => <Card g={GAMES.find((g) => g.id === id)!} />)}</div>
+<h2>What to play first</h2><div class="wall">{["charades", "which-one-of-us", "punchline"].map((id) => <Card g={GAMES.find((g) => g.slug === id)!} />)}</div>
 <h2>Short answers</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
 <section class="next"><h2>Next time, make it about them</h2><p>Our questions tease whoever is in the room. For the wrong Frankfurt you need your own.</p><p class="row"><a class="btn" href="/start">Make your own</a></p></section></article></Page>

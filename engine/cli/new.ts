@@ -9,10 +9,11 @@ const EXAMPLE: Record<string, string[]> = {
 };
 export function create(dir: string, o: { name?: string; lang: string }): void {
   if (existsSync(dir) && readdirSync(dir).some((f) => !f.startsWith("."))) throw new Error(`${dir} is not empty. Choose another folder: partysmith new my-party`);
-  const { version } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")), name = o.name ?? "Our party", lang = EXAMPLE[o.lang] ? o.lang : "en";
+  if (!EXAMPLE[o.lang]) throw new Error(`There are no texts in "${o.lang}" yet, only in ${Object.keys(EXAMPLE).join(" and ")}. Start with one of them, then see "Another language" in docs/settings.md`);
+  const { version } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")), name = o.name ?? "Our party", { lang } = o;
   const put = (file: string, text: string | object) => { const at = join(dir, file); mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, typeof text === "string" ? text : JSON.stringify(text, null, 2) + "\n"); };
   put("event.json", { name, tagline: "", langs: [lang], colors: { bg: "#123c69", accent: "#ffc233", ink: "#ffffff" } });
-  put(`games/jokes/content/${lang}.json`, { $schema: "../../../schemas/jokes.json", add: true, prompts: EXAMPLE[lang] });
+  put(`games/punchline/content/${lang}.json`, { $schema: "../../../schemas/punchline.json", add: true, prompts: EXAMPLE[lang] });
   // The exact version: nothing may change by itself in the week of the party.
   put("package.json", { private: true, type: "module", scripts: { dev: "partysmith dev", check: "partysmith check", start: "partysmith start" }, dependencies: { partysmith: version } });
   put(".gitignore", "node_modules\ndist\ndata\nvoices/*/clips\n");

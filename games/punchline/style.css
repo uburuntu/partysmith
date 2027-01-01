@@ -1,0 +1,31 @@
+/* Stand-up club: velvet, paper cue cards, spotlight */
+.g-punchline {
+  --bg: #2a0414; --ink: #fff3e4; --dim: rgba(255, 226, 206, .75); --accent: #ffc93c; --on-accent: #3a1200; --accent2: #ff2e7e;
+  --card: #4d0a26; --card-ink: #fff3e4; --line: rgba(255, 201, 60, .3); --field: #fff6e6; --field-ink: #3a0a1c;
+  --display: "Dela Gothic One", sans-serif; --display-weight: 400; --radius: 18px; --border: 2px solid rgba(255, 201, 60, .35);
+  --intro-card: rgba(50, 4, 24, .85);
+}
+.stage .g-punchline, .g-punchline .bg { background: radial-gradient(ellipse 900px 620px at 50% 42%, rgba(255, 190, 110, .28), transparent 70%), repeating-linear-gradient(90deg, #5e0a2b 0 46px, #4a0721 46px 74px, #6d0e34 74px 100px); }
+.g-punchline .bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 250px; background: linear-gradient(transparent, #1b020c 70%); }
+.g-punchline .ph-bg { background: radial-gradient(circle at 50% 18%, rgba(255, 170, 90, .28), transparent 55%), repeating-linear-gradient(90deg, #4a0721 0 26px, #3b051a 26px 44px); }
+.jk-write { text-align: center; animation: rise .5s; } .jk-write h1 { font-size: 86px; } .jk-write p { font-size: 44px; font-weight: 700; margin-top: 26px; line-height: 1.35; }
+.jk-write.is-stage { position: absolute; left: -80px; top: -124px; width: 1920px; height: 1080px; padding-top: 150px; background: linear-gradient(rgba(27, 2, 12, .8), rgba(27, 2, 12, 0) 15%, rgba(27, 2, 12, 0) 70%, rgba(27, 2, 12, .85)), url(/games/punchline/key.webp) center / cover; animation: fade .5s; }
+.jk-final { width: 1500px; height: 420px; font-family: var(--display); }
+.jk-tag { font-size: 32px; font-weight: 900; color: var(--accent); text-align: center; }
+.jk-duel { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; } .jk-q { width: 1560px; height: 190px; font-family: var(--display); }
+.jk-cards { position: relative; display: flex; width: 100%; flex: 1; margin-top: 16px; }
+.jk-card { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; margin: 0 34px; padding: 26px 74px; border-radius: 14px; background: #fff6e6; color: #3a0a1c; box-shadow: 0 16px 0 #ff2e7e; transition: opacity .5s; } .jk-card.c0 { animation: jl .6s both; } .jk-card.c1 { box-shadow: 0 16px 0 #1fa8cf; animation: jr .6s .15s both; }
+@keyframes jl { from { transform: translateX(-900px) rotate(-8deg); } to { transform: rotate(-1.1deg); } } @keyframes jr { from { transform: translateX(900px) rotate(8deg); } to { transform: rotate(1.1deg); } }
+.jk-card.is-win { background: var(--accent); box-shadow: 0 16px 0 #b86f00; } .jk-card.is-lose { opacity: .72; }
+.jk-ct { flex: 1; font-weight: 900; } .jk-ct i { opacity: .5; }
+.jk-vs { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; min-height: 84px; } .jk-vs span { margin: 0 5px; animation: pop .4s both; }
+.jk-by { position: relative; display: flex; align-items: center; margin-top: 14px; font-size: 36px; animation: rise .4s; } .jk-by .who-n { font-weight: 900; margin-left: 14px; } .jk-by b { margin-left: auto; font-size: 34px; opacity: .65; } .jk-by strong { margin-left: 26px; font-size: 48px; font-weight: 900; } .jk-by em { position: absolute; right: 0; top: 62px; font-style: normal; font-size: 22px; font-weight: 800; }
+.jk-x { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-6deg); padding: 16px 30px; background: #ff2e7e; color: #fff; font-family: var(--display); font-size: 40px; border-radius: 20px; box-shadow: 0 8px 0 rgba(0, 0, 0, .35); white-space: nowrap; }
+.jk-f { width: 100%; height: 100%; display: flex; flex-direction: column; } .jk-fq { flex: none; height: 120px; font-family: var(--display); } .jk-grid { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; } .jk-a { width: 540px; height: 185px; margin: 12px; padding: 16px 24px; display: flex; flex-direction: column; border-radius: 12px; background: #fff6e6; color: #3a0a1c; box-shadow: 0 9px 0 #ff2e7e; animation: pop .5s both; } .is-many .jk-a { width: 410px; height: 176px; margin: 9px; } .jk-a.is-win { background: var(--accent); box-shadow: 0 9px 0 #b86f00; } .jk-at { flex: 1; font-weight: 900; } .jk-af { display: flex; align-items: center; font-size: 26px; font-weight: 800; } .jk-af span + span { margin-left: 10px; } .jk-af b { margin-left: auto; font-size: 32px; }
+.jp-n { text-align: center; color: var(--accent); font-weight: 900; } .jp-q { font-size: 25px; text-align: center; margin: 8px 0 18px; line-height: 1.25; }
+/* Rules read like an MC's announcement: no boxes, just the curtain above the audience. */
+.i-punchline .intro-in { top: 64px; justify-content: flex-start; } .i-punchline .intro-t { font-size: 122px; } .i-punchline .intro-s { color: var(--accent); }
+.i-punchline .intro-r { width: 900px; margin-top: 22px; text-align: center; font-size: 34px; line-height: 1.28; } .i-punchline .intro-r li { display: block; padding: 0; margin: 20px 0; background: none; text-wrap: balance; text-shadow: 0 2px 8px #1b020c; } .i-punchline .intro-r b { display: none; }
+.i-punchline::after { background: radial-gradient(ellipse 34% 50% at 50% 42%, rgba(38, 3, 17, .97) 55%, transparent); }
+/* The final with 17 to 24 lines. */
+.is-crowd .jk-a { width: 330px; height: 116px; margin: 5px 7px 9px; padding: 8px 14px; box-shadow: 0 6px 0 #ff2e7e; } .is-crowd .jk-a.is-win { box-shadow: 0 6px 0 #b86f00; } .is-crowd .jk-af { font-size: 20px; } .is-crowd .jk-af b { font-size: 24px; } .is-crowd .jk-at { min-height: 0; }

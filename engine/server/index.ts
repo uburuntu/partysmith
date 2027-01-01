@@ -44,7 +44,10 @@ let stopped = false;
 const bye = () => { if (stopped) return; stopped = true; stop(); process.exit(0); };
 process.on("SIGTERM", bye);
 process.on("SIGINT", bye);
-process.on("uncaughtException", (e) => { console.error("uncaught", e); if ((e as { code?: string }).code === "EADDRINUSE") process.exit(1); });
+process.on("uncaughtException", (e) => {
+  if ((e as { code?: string }).code === "EADDRINUSE") { console.error(`Port ${PORT} is taken, perhaps by this party in another window. Choose another: --port ${PORT + 3}`); process.exit(1); }
+  console.error("uncaught", e);
+});
 process.on("unhandledRejection", (e) => console.error("unhandled", e));
 start();
 // A full hall connects in the same second, and the default queue of 511 would turn people away.

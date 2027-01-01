@@ -1,5 +1,5 @@
 // Playtest robot: a TV and several phones in real browsers play whole games through the real UI.
-//   node tools/play.mjs jokes [--n 7] [--url http://localhost:8787] [--fast] [--webkit] [--keep]
+//   node tools/play.mjs punchline [--n 7] [--url http://localhost:8787] [--fast] [--webkit] [--keep]
 // Screenshots of every phase go to tmp/shots/<game>/. Exits 1 on page errors or if the game doesn't reach the podium.
 import { mkdirSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -7,13 +7,13 @@ import { createRequire } from "node:module";
 const browsers = async () => { try { return await import(process.env.PW ?? createRequire(`${process.cwd()}/`).resolve("@playwright/test")); } catch { console.error("The robots need a browser: npm i -D @playwright/test && npx playwright install chromium"); process.exit(1); } };
 const pw = await browsers(), { chromium, webkit } = pw.default ?? pw;
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf("--" + k); return i < 0 ? d : argv[i + 1] };
-const has = (k) => argv.includes("--" + k), game = argv[0] ?? "jokes", N = Number(opt("n", 7)), URL_ = opt("url", "http://localhost:8787");
+const has = (k) => argv.includes("--" + k), game = argv[0] ?? "punchline", N = Number(opt("n", 7)), URL_ = opt("url", "http://localhost:8787");
 const LANG = opt("lang", "en"), ru = LANG === "ru";
 const NAMES = ru ? ["Катя", "Мама", "Папа", "Даша", "Лёша", "Вера", "Игорь", "Александрина", "Гость", "Тимур", "Юля", "Борис", "Нина", "Глеб", "Инна", "Марк", "Соня", "Олег", "Рита", "Стас", "Женя", "Эля", "Артём", "Последний"] : ["Kate", "Mum", "Dad", "Priya", "Tom", "Vera", "Igor", "Christopher", "Guest", "Olu", "Julie", "Ben", "Nina", "Hugo", "Ines", "Mark", "Sofia", "Oleg", "Rita", "Stan", "Jen", "Ella", "Ahmed", "Latecomer"];
 const ONE = ru ? ["Горячее", "Вкусно", "Бабушка", "Громко", "Круглое", "Мокрое", "Вкусно", "Дорого"] : ["Hot", "Tasty", "Granny", "Loud", "Round", "Wet", "Tasty", "Pricey"];
 // --emoji: everybody has one in the name and in the answers, and some answers are nothing else.
 const FUN = has("emoji"), EMO = ["🥒🧦", "👻🚪", "👨‍👩‍👧", "😹", "🐟", "🤷🏽‍♀️✌️", "🪗💃🏿", "🥟"], dress = (s, i) => (!FUN ? s : i % 3 ? `${s} ${EMO[i % 8]}` : EMO[i % 8]);
-const SAY = (game === "solo" || game === "spy" ? ONE : ru ? ["Огурец в носке", "Очень громкий шёпот из шкафа", "Дядя Валера", "Кот всё видел и никому не скажет", "Селёдка", "Ничего, и сразу два", "Танцы до утра на табуретке с гармошкой", "Пельмени судьбы"] : ["A pickle in a sock", "Very loud whispering in the wardrobe", "Uncle Keith", "The cat saw everything and will never tell", "Soup", "Nothing, and two of them", "Dancing on a chair until dawn with an accordion", "The dumplings of fate"]).map(dress);
+const SAY = (game === "great-minds" || game === "impostor" ? ONE : ru ? ["Огурец в носке", "Очень громкий шёпот из шкафа", "Дядя Валера", "Кот всё видел и никому не скажет", "Селёдка", "Ничего, и сразу два", "Танцы до утра на табуретке с гармошкой", "Пельмени судьбы"] : ["A pickle in a sock", "Very loud whispering in the wardrobe", "Uncle Keith", "The cat saw everything and will never tell", "Soup", "Nothing, and two of them", "Dancing on a chair until dawn with an accordion", "The dumplings of fate"]).map(dress);
 const dir = opt("out", `tmp/shots/${game}`); rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
 const errors = [];
 const b = await chromium.launch(), pb = has("webkit") ? await webkit.launch() : b;
@@ -56,7 +56,7 @@ async function inspect(where) {
 }
 async function act(p, i) {
   try {
-    if (await p.locator(".answer textarea").count()) { const max = Number(await p.locator(".answer textarea").getAttribute("maxlength").catch(() => 0)) || 99, all = SAY.filter((x) => x.length <= max), one = all[(i + Math.floor(Math.random() * 8)) % all.length], two = one + (ru ? " и " : " and ") + NAMES[i]; await p.fill(".answer textarea", Math.random() < .3 && two.length <= max && !["solo", "spy"].includes(game) ? two : one, { timeout: 1500 }); await p.locator(".answer .btn").first().click({ timeout: 1500 }); return; }
+    if (await p.locator(".answer textarea").count()) { const max = Number(await p.locator(".answer textarea").getAttribute("maxlength").catch(() => 0)) || 99, all = SAY.filter((x) => x.length <= max), one = all[(i + Math.floor(Math.random() * 8)) % all.length], two = one + (ru ? " и " : " and ") + NAMES[i]; await p.fill(".answer textarea", Math.random() < .3 && two.length <= max && !["great-minds", "impostor"].includes(game) ? two : one, { timeout: 1500 }); await p.locator(".answer .btn").first().click({ timeout: 1500 }); return; }
     if (await p.locator(".tp input").count()) { // three obvious answers
       const pool = ru ? ["Телефон", "Ключи", "Кот", "Зонт", "Дети", "Старый носок", "Сыр"] : ["Phone", "the phone", "Keys", "Cat", "Coffee", "Kids", "An old sock", "Cheese"], from = Math.floor(Math.random() * pool.length);
       for (let n = 0; n < 3; n++) await p.locator(".tp input").nth(n).fill(pool[(from + n * 2) % pool.length], { timeout: 1000 });
@@ -71,7 +71,7 @@ async function act(p, i) {
     if (n && !on) { await c.nth(Math.floor(Math.random() * n)).click({ timeout: 1000 }); return; }
     const t = p.locator("[data-tap]:not(:disabled)"), m = await t.count(); // arcade buttons mark themselves for the robot
     if (m) await t.nth(Math.floor(Math.random() * m)).click({ timeout: 500, force: true });
-    else if (game === "spy" && Math.random() < .3) await p.locator(".phone .btn.b-main:not(:disabled)").first().click({ timeout: 500 });
+    else if (game === "impostor" && Math.random() < .3) await p.locator(".phone .btn.b-main:not(:disabled)").first().click({ timeout: 500 });
   } catch { /* the phase moved on under the finger */ }
 }
 let last = "", k = 0, t0 = Date.now(), since = 0; const phases = {};
@@ -80,7 +80,7 @@ while (Date.now() - t0 < 900_000) {
   if (s.screen !== "game") break;
   if (s.key !== last) {
     last = s.key; since = Date.now(); phases[s.phase] = (phases[s.phase] ?? 0) + 1;
-    if (phases[s.phase] <= (has("all") ? 99 : 2)) { const id = `${String(++k).padStart(2, "0")}-${s.phase}`; await tv.waitForTimeout(s.phase === "intro" ? 3800 : 700); if (s.phase === "board" && game === "top") await tv.waitForTimeout(9500); if (s.wait) { await (phones[1] ?? phones[0]).screenshot({ path: `${dir}/${id}-phone.png` }); if (phones[2]) await phones[2].screenshot({ path: `${dir}/${id}-phone-s.png` }); } else await tv.waitForTimeout(2600); await tv.screenshot({ path: `${dir}/${id}-tv.png` }); await inspect(s.phase); if (!s.wait) await (phones[1] ?? phones[0]).screenshot({ path: `${dir}/${id}-phone.png` }); }
+    if (phases[s.phase] <= (has("all") ? 99 : 2)) { const id = `${String(++k).padStart(2, "0")}-${s.phase}`; await tv.waitForTimeout(s.phase === "intro" ? 3800 : 700); if (s.phase === "board" && game === "top-answers") await tv.waitForTimeout(9500); if (s.wait) { await (phones[1] ?? phones[0]).screenshot({ path: `${dir}/${id}-phone.png` }); if (phones[2]) await phones[2].screenshot({ path: `${dir}/${id}-phone-s.png` }); } else await tv.waitForTimeout(2600); await tv.screenshot({ path: `${dir}/${id}-tv.png` }); await inspect(s.phase); if (!s.wait) await (phones[1] ?? phones[0]).screenshot({ path: `${dir}/${id}-phone.png` }); }
   }
   if (s.wait) { await Promise.all(phones.map(act)); if (phases[s.phase] <= 1 && Date.now() - since < 4000) await (phones[1] ?? phones[0]).screenshot({ path: `${dir}/${String(k).padStart(2, "0")}-${s.phase}-phone-after.png` }); }
   else if ((has("fast") || s.phase === "intro") && Date.now() - since > 3200) await phones[0].evaluate((key) => party.cmd({ c: "skip", key }), s.key);

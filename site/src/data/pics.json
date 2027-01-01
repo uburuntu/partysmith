@@ -141,963 +141,963 @@
    ]
   ]
  },
- "jokes": {
+ "punchline": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "jokes-480.f753338b.webp"
+    "punchline-480.f753338b.webp"
    ],
    [
     800,
-    "jokes-800.a672767f.webp"
+    "punchline-800.a672767f.webp"
    ],
    [
     1100,
-    "jokes-1100.5292a4b5.webp"
+    "punchline-1100.5292a4b5.webp"
    ],
    [
     1560,
-    "jokes-1560.7231911b.webp"
+    "punchline-1560.7231911b.webp"
    ]
   ]
  },
- "jokes-s": {
+ "punchline-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "jokes-s-300.b3827c0b.webp"
+    "punchline-s-300.b3827c0b.webp"
    ],
    [
     500,
-    "jokes-s-500.d6e41136.webp"
+    "punchline-s-500.d6e41136.webp"
    ]
   ]
  },
- "jokes-1": {
+ "punchline-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "jokes-1-480.6c07d5c6.webp"
+    "punchline-1-480.6c07d5c6.webp"
    ],
    [
     800,
-    "jokes-1-800.8b01b067.webp"
+    "punchline-1-800.8b01b067.webp"
    ],
    [
     1100,
-    "jokes-1-1100.fab9f14b.webp"
+    "punchline-1-1100.fab9f14b.webp"
    ],
    [
     1560,
-    "jokes-1-1560.544f2cfe.webp"
+    "punchline-1-1560.544f2cfe.webp"
    ]
   ]
  },
- "jokes-2": {
+ "punchline-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "jokes-2-480.951f40a7.webp"
+    "punchline-2-480.951f40a7.webp"
    ],
    [
     800,
-    "jokes-2-800.7b6cb22b.webp"
+    "punchline-2-800.7b6cb22b.webp"
    ],
    [
     1100,
-    "jokes-2-1100.4633ff6b.webp"
+    "punchline-2-1100.4633ff6b.webp"
    ],
    [
     1560,
-    "jokes-2-1560.376598ac.webp"
+    "punchline-2-1560.376598ac.webp"
    ]
   ]
  },
- "gossip": {
+ "broken-telephone": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "gossip-480.0ef26acd.webp"
+    "broken-telephone-480.0ef26acd.webp"
    ],
    [
     800,
-    "gossip-800.a2f77c27.webp"
+    "broken-telephone-800.a2f77c27.webp"
    ],
    [
     1100,
-    "gossip-1100.0f67057c.webp"
+    "broken-telephone-1100.0f67057c.webp"
    ],
    [
     1560,
-    "gossip-1560.3228b309.webp"
+    "broken-telephone-1560.3228b309.webp"
    ]
   ]
  },
- "gossip-s": {
+ "broken-telephone-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "gossip-s-300.e0fa24f3.webp"
+    "broken-telephone-s-300.e0fa24f3.webp"
    ],
    [
     500,
-    "gossip-s-500.37e27e7a.webp"
+    "broken-telephone-s-500.37e27e7a.webp"
    ]
   ]
  },
- "gossip-1": {
+ "broken-telephone-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "gossip-1-480.7c2a3e4c.webp"
+    "broken-telephone-1-480.7c2a3e4c.webp"
    ],
    [
     800,
-    "gossip-1-800.a66be384.webp"
+    "broken-telephone-1-800.a66be384.webp"
    ],
    [
     1100,
-    "gossip-1-1100.f17414a8.webp"
+    "broken-telephone-1-1100.f17414a8.webp"
    ],
    [
     1560,
-    "gossip-1-1560.d4f58d56.webp"
+    "broken-telephone-1-1560.d4f58d56.webp"
    ]
   ]
  },
- "gossip-2": {
+ "broken-telephone-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "gossip-2-480.b616833a.webp"
+    "broken-telephone-2-480.b616833a.webp"
    ],
    [
     800,
-    "gossip-2-800.adc20a6e.webp"
+    "broken-telephone-2-800.adc20a6e.webp"
    ],
    [
     1100,
-    "gossip-2-1100.abfaec1a.webp"
+    "broken-telephone-2-1100.abfaec1a.webp"
    ],
    [
     1560,
-    "gossip-2-1560.9ff78969.webp"
+    "broken-telephone-2-1560.9ff78969.webp"
    ]
   ]
  },
- "croc": {
+ "charades": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "croc-480.2f104472.webp"
+    "charades-480.2f104472.webp"
    ],
    [
     800,
-    "croc-800.e76a9079.webp"
+    "charades-800.e76a9079.webp"
    ],
    [
     1100,
-    "croc-1100.ed652130.webp"
+    "charades-1100.ed652130.webp"
    ],
    [
     1560,
-    "croc-1560.f9ced139.webp"
+    "charades-1560.f9ced139.webp"
    ]
   ]
  },
- "croc-s": {
+ "charades-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "croc-s-300.dbffba15.webp"
+    "charades-s-300.dbffba15.webp"
    ],
    [
     500,
-    "croc-s-500.7d466057.webp"
+    "charades-s-500.7d466057.webp"
    ]
   ]
  },
- "croc-1": {
+ "charades-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "croc-1-480.a17cc48e.webp"
+    "charades-1-480.a17cc48e.webp"
    ],
    [
     800,
-    "croc-1-800.9065f88a.webp"
+    "charades-1-800.9065f88a.webp"
    ],
    [
     1100,
-    "croc-1-1100.4e9b9c2a.webp"
+    "charades-1-1100.4e9b9c2a.webp"
    ],
    [
     1560,
-    "croc-1-1560.88e4459c.webp"
+    "charades-1-1560.88e4459c.webp"
    ]
   ]
  },
- "croc-2": {
+ "charades-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "croc-2-480.ddb71804.webp"
+    "charades-2-480.ddb71804.webp"
    ],
    [
     800,
-    "croc-2-800.bf549017.webp"
+    "charades-2-800.bf549017.webp"
    ],
    [
     1100,
-    "croc-2-1100.f4a39107.webp"
+    "charades-2-1100.f4a39107.webp"
    ],
    [
     1560,
-    "croc-2-1560.0c27bfb6.webp"
+    "charades-2-1560.0c27bfb6.webp"
    ]
   ]
  },
- "doodles": {
+ "bad-art": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "doodles-480.798469c3.webp"
+    "bad-art-480.798469c3.webp"
    ],
    [
     800,
-    "doodles-800.d41ec41a.webp"
+    "bad-art-800.d41ec41a.webp"
    ],
    [
     1100,
-    "doodles-1100.3d5094b1.webp"
+    "bad-art-1100.3d5094b1.webp"
    ],
    [
     1560,
-    "doodles-1560.43ef42bf.webp"
+    "bad-art-1560.43ef42bf.webp"
    ]
   ]
  },
- "doodles-s": {
+ "bad-art-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "doodles-s-300.168a9bc5.webp"
+    "bad-art-s-300.168a9bc5.webp"
    ],
    [
     500,
-    "doodles-s-500.4a302412.webp"
+    "bad-art-s-500.4a302412.webp"
    ]
   ]
  },
- "doodles-1": {
+ "bad-art-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "doodles-1-480.cb3beb01.webp"
+    "bad-art-1-480.cb3beb01.webp"
    ],
    [
     800,
-    "doodles-1-800.d9859190.webp"
+    "bad-art-1-800.d9859190.webp"
    ],
    [
     1100,
-    "doodles-1-1100.ce1a4edc.webp"
+    "bad-art-1-1100.ce1a4edc.webp"
    ],
    [
     1560,
-    "doodles-1-1560.a6a5a7fb.webp"
+    "bad-art-1-1560.a6a5a7fb.webp"
    ]
   ]
  },
- "doodles-2": {
+ "bad-art-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "doodles-2-480.b7497f26.webp"
+    "bad-art-2-480.b7497f26.webp"
    ],
    [
     800,
-    "doodles-2-800.1d6d901a.webp"
+    "bad-art-2-800.1d6d901a.webp"
    ],
    [
     1100,
-    "doodles-2-1100.92019d17.webp"
+    "bad-art-2-1100.92019d17.webp"
    ],
    [
     1560,
-    "doodles-2-1560.f6e33492.webp"
+    "bad-art-2-1560.f6e33492.webp"
    ]
   ]
  },
- "lies": {
+ "fib": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "lies-480.d13cdb2d.webp"
+    "fib-480.d13cdb2d.webp"
    ],
    [
     800,
-    "lies-800.cad7d450.webp"
+    "fib-800.cad7d450.webp"
    ],
    [
     1100,
-    "lies-1100.28d6df10.webp"
+    "fib-1100.28d6df10.webp"
    ],
    [
     1560,
-    "lies-1560.00313cf5.webp"
+    "fib-1560.00313cf5.webp"
    ]
   ]
  },
- "lies-s": {
+ "fib-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "lies-s-300.8ce8898f.webp"
+    "fib-s-300.8ce8898f.webp"
    ],
    [
     500,
-    "lies-s-500.7d778096.webp"
+    "fib-s-500.7d778096.webp"
    ]
   ]
  },
- "lies-1": {
+ "fib-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "lies-1-480.b8c71247.webp"
+    "fib-1-480.b8c71247.webp"
    ],
    [
     800,
-    "lies-1-800.f3161457.webp"
+    "fib-1-800.f3161457.webp"
    ],
    [
     1100,
-    "lies-1-1100.18a57d84.webp"
+    "fib-1-1100.18a57d84.webp"
    ],
    [
     1560,
-    "lies-1-1560.0ccc331e.webp"
+    "fib-1-1560.0ccc331e.webp"
    ]
   ]
  },
- "lies-2": {
+ "fib-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "lies-2-480.3023489e.webp"
+    "fib-2-480.3023489e.webp"
    ],
    [
     800,
-    "lies-2-800.4a409b26.webp"
+    "fib-2-800.4a409b26.webp"
    ],
    [
     1100,
-    "lies-2-1100.e48df6bf.webp"
+    "fib-2-1100.e48df6bf.webp"
    ],
    [
     1560,
-    "lies-2-1560.78bac0fd.webp"
+    "fib-2-1560.78bac0fd.webp"
    ]
   ]
  },
- "top": {
+ "top-answers": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "top-480.9561d4c7.webp"
+    "top-answers-480.9561d4c7.webp"
    ],
    [
     800,
-    "top-800.4b622e99.webp"
+    "top-answers-800.4b622e99.webp"
    ],
    [
     1100,
-    "top-1100.d393d2c0.webp"
+    "top-answers-1100.d393d2c0.webp"
    ],
    [
     1560,
-    "top-1560.4b893969.webp"
+    "top-answers-1560.4b893969.webp"
    ]
   ]
  },
- "top-s": {
+ "top-answers-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "top-s-300.fc4751b2.webp"
+    "top-answers-s-300.fc4751b2.webp"
    ],
    [
     500,
-    "top-s-500.743d01ac.webp"
+    "top-answers-s-500.743d01ac.webp"
    ]
   ]
  },
- "top-1": {
+ "top-answers-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "top-1-480.ec9b15a8.webp"
+    "top-answers-1-480.ec9b15a8.webp"
    ],
    [
     800,
-    "top-1-800.e3e6f398.webp"
+    "top-answers-1-800.e3e6f398.webp"
    ],
    [
     1100,
-    "top-1-1100.daacbda5.webp"
+    "top-answers-1-1100.daacbda5.webp"
    ],
    [
     1560,
-    "top-1-1560.06a47aac.webp"
+    "top-answers-1-1560.06a47aac.webp"
    ]
   ]
  },
- "top-2": {
+ "top-answers-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "top-2-480.53e0747b.webp"
+    "top-answers-2-480.53e0747b.webp"
    ],
    [
     800,
-    "top-2-800.c446a8aa.webp"
+    "top-answers-2-800.c446a8aa.webp"
    ],
    [
     1100,
-    "top-2-1100.9d953ab0.webp"
+    "top-answers-2-1100.9d953ab0.webp"
    ],
    [
     1560,
-    "top-2-1560.fddcbeca.webp"
+    "top-answers-2-1560.fddcbeca.webp"
    ]
   ]
  },
- "who": {
+ "which-one-of-us": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "who-480.2deb82cc.webp"
+    "which-one-of-us-480.2deb82cc.webp"
    ],
    [
     800,
-    "who-800.0d5a6d88.webp"
+    "which-one-of-us-800.0d5a6d88.webp"
    ],
    [
     1100,
-    "who-1100.41bae829.webp"
+    "which-one-of-us-1100.41bae829.webp"
    ],
    [
     1560,
-    "who-1560.c2eedf53.webp"
+    "which-one-of-us-1560.c2eedf53.webp"
    ]
   ]
  },
- "who-s": {
+ "which-one-of-us-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "who-s-300.9da34f8a.webp"
+    "which-one-of-us-s-300.9da34f8a.webp"
    ],
    [
     500,
-    "who-s-500.e9c1be22.webp"
+    "which-one-of-us-s-500.e9c1be22.webp"
    ]
   ]
  },
- "who-1": {
+ "which-one-of-us-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "who-1-480.b8e4d405.webp"
+    "which-one-of-us-1-480.b8e4d405.webp"
    ],
    [
     800,
-    "who-1-800.63a10ae5.webp"
+    "which-one-of-us-1-800.63a10ae5.webp"
    ],
    [
     1100,
-    "who-1-1100.54da4b5e.webp"
+    "which-one-of-us-1-1100.54da4b5e.webp"
    ],
    [
     1560,
-    "who-1-1560.6648fe41.webp"
+    "which-one-of-us-1-1560.6648fe41.webp"
    ]
   ]
  },
- "who-2": {
+ "which-one-of-us-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "who-2-480.5f9d59ba.webp"
+    "which-one-of-us-2-480.5f9d59ba.webp"
    ],
    [
     800,
-    "who-2-800.64a67749.webp"
+    "which-one-of-us-2-800.64a67749.webp"
    ],
    [
     1100,
-    "who-2-1100.35acff7a.webp"
+    "which-one-of-us-2-1100.35acff7a.webp"
    ],
    [
     1560,
-    "who-2-1560.63a00be2.webp"
+    "which-one-of-us-2-1560.63a00be2.webp"
    ]
   ]
  },
- "spy": {
+ "impostor": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "spy-480.46034fb0.webp"
+    "impostor-480.46034fb0.webp"
    ],
    [
     800,
-    "spy-800.daf93317.webp"
+    "impostor-800.daf93317.webp"
    ],
    [
     1100,
-    "spy-1100.1bd05f25.webp"
+    "impostor-1100.1bd05f25.webp"
    ],
    [
     1560,
-    "spy-1560.128a32df.webp"
+    "impostor-1560.128a32df.webp"
    ]
   ]
  },
- "spy-s": {
+ "impostor-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "spy-s-300.cb3f3bf5.webp"
+    "impostor-s-300.cb3f3bf5.webp"
    ],
    [
     500,
-    "spy-s-500.18750e73.webp"
+    "impostor-s-500.18750e73.webp"
    ]
   ]
  },
- "spy-1": {
+ "impostor-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "spy-1-480.1d850bd5.webp"
+    "impostor-1-480.1d850bd5.webp"
    ],
    [
     800,
-    "spy-1-800.667b2378.webp"
+    "impostor-1-800.667b2378.webp"
    ],
    [
     1100,
-    "spy-1-1100.bab299da.webp"
+    "impostor-1-1100.bab299da.webp"
    ],
    [
     1560,
-    "spy-1-1560.21e23aa3.webp"
+    "impostor-1-1560.21e23aa3.webp"
    ]
   ]
  },
- "spy-2": {
+ "impostor-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "spy-2-480.ed5b6607.webp"
+    "impostor-2-480.ed5b6607.webp"
    ],
    [
     800,
-    "spy-2-800.b2e5ddda.webp"
+    "impostor-2-800.b2e5ddda.webp"
    ],
    [
     1100,
-    "spy-2-1100.f816221f.webp"
+    "impostor-2-1100.f816221f.webp"
    ],
    [
     1560,
-    "spy-2-1560.c0a97afc.webp"
+    "impostor-2-1560.c0a97afc.webp"
    ]
   ]
  },
- "solo": {
+ "great-minds": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "solo-480.aef24e29.webp"
+    "great-minds-480.aef24e29.webp"
    ],
    [
     800,
-    "solo-800.7003852b.webp"
+    "great-minds-800.7003852b.webp"
    ],
    [
     1100,
-    "solo-1100.ab9c8296.webp"
+    "great-minds-1100.ab9c8296.webp"
    ],
    [
     1560,
-    "solo-1560.0082c44e.webp"
+    "great-minds-1560.0082c44e.webp"
    ]
   ]
  },
- "solo-s": {
+ "great-minds-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "solo-s-300.b4c5ea40.webp"
+    "great-minds-s-300.b4c5ea40.webp"
    ],
    [
     500,
-    "solo-s-500.83e185b3.webp"
+    "great-minds-s-500.83e185b3.webp"
    ]
   ]
  },
- "solo-1": {
+ "great-minds-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "solo-1-480.b15c2b5f.webp"
+    "great-minds-1-480.b15c2b5f.webp"
    ],
    [
     800,
-    "solo-1-800.ef290e9f.webp"
+    "great-minds-1-800.ef290e9f.webp"
    ],
    [
     1100,
-    "solo-1-1100.750943f0.webp"
+    "great-minds-1-1100.750943f0.webp"
    ],
    [
     1560,
-    "solo-1-1560.b7f1ba47.webp"
+    "great-minds-1-1560.b7f1ba47.webp"
    ]
   ]
  },
- "solo-2": {
+ "great-minds-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "solo-2-480.beb64e35.webp"
+    "great-minds-2-480.beb64e35.webp"
    ],
    [
     800,
-    "solo-2-800.6cb7ef94.webp"
+    "great-minds-2-800.6cb7ef94.webp"
    ],
    [
     1100,
-    "solo-2-1100.7e28d91f.webp"
+    "great-minds-2-1100.7e28d91f.webp"
    ],
    [
     1560,
-    "solo-2-1560.a717ce47.webp"
+    "great-minds-2-1560.a717ce47.webp"
    ]
   ]
  },
- "wave": {
+ "same-wavelength": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "wave-480.685d1fd4.webp"
+    "same-wavelength-480.685d1fd4.webp"
    ],
    [
     800,
-    "wave-800.e42e44a0.webp"
+    "same-wavelength-800.e42e44a0.webp"
    ],
    [
     1100,
-    "wave-1100.205da514.webp"
+    "same-wavelength-1100.205da514.webp"
    ],
    [
     1560,
-    "wave-1560.26d9ded3.webp"
+    "same-wavelength-1560.26d9ded3.webp"
    ]
   ]
  },
- "wave-s": {
+ "same-wavelength-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "wave-s-300.d890de4a.webp"
+    "same-wavelength-s-300.d890de4a.webp"
    ],
    [
     500,
-    "wave-s-500.65efb44f.webp"
+    "same-wavelength-s-500.65efb44f.webp"
    ]
   ]
  },
- "wave-1": {
+ "same-wavelength-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "wave-1-480.427759f8.webp"
+    "same-wavelength-1-480.427759f8.webp"
    ],
    [
     800,
-    "wave-1-800.046fbd9c.webp"
+    "same-wavelength-1-800.046fbd9c.webp"
    ],
    [
     1100,
-    "wave-1-1100.f2475cf3.webp"
+    "same-wavelength-1-1100.f2475cf3.webp"
    ],
    [
     1560,
-    "wave-1-1560.d606c7cb.webp"
+    "same-wavelength-1-1560.d606c7cb.webp"
    ]
   ]
  },
- "wave-2": {
+ "same-wavelength-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "wave-2-480.9d07252e.webp"
+    "same-wavelength-2-480.9d07252e.webp"
    ],
    [
     800,
-    "wave-2-800.43c349d7.webp"
+    "same-wavelength-2-800.43c349d7.webp"
    ],
    [
     1100,
-    "wave-2-1100.bb7f453c.webp"
+    "same-wavelength-2-1100.bb7f453c.webp"
    ],
    [
     1560,
-    "wave-2-1560.2589fe04.webp"
+    "same-wavelength-2-1560.2589fe04.webp"
    ]
   ]
  },
- "clock": {
+ "twelve-strikes": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "clock-480.fd37ae75.webp"
+    "twelve-strikes-480.fd37ae75.webp"
    ],
    [
     800,
-    "clock-800.4fb578a0.webp"
+    "twelve-strikes-800.4fb578a0.webp"
    ],
    [
     1100,
-    "clock-1100.b174f0b5.webp"
+    "twelve-strikes-1100.b174f0b5.webp"
    ],
    [
     1560,
-    "clock-1560.22d404bc.webp"
+    "twelve-strikes-1560.22d404bc.webp"
    ]
   ]
  },
- "clock-s": {
+ "twelve-strikes-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "clock-s-300.250bf6d3.webp"
+    "twelve-strikes-s-300.250bf6d3.webp"
    ],
    [
     500,
-    "clock-s-500.f4f257fb.webp"
+    "twelve-strikes-s-500.f4f257fb.webp"
    ]
   ]
  },
- "clock-1": {
+ "twelve-strikes-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "clock-1-480.e6b70f9e.webp"
+    "twelve-strikes-1-480.e6b70f9e.webp"
    ],
    [
     800,
-    "clock-1-800.15f1f29d.webp"
+    "twelve-strikes-1-800.15f1f29d.webp"
    ],
    [
     1100,
-    "clock-1-1100.b288beb3.webp"
+    "twelve-strikes-1-1100.b288beb3.webp"
    ],
    [
     1560,
-    "clock-1-1560.53fe1e6b.webp"
+    "twelve-strikes-1-1560.53fe1e6b.webp"
    ]
   ]
  },
- "clock-2": {
+ "twelve-strikes-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "clock-2-480.042b9698.webp"
+    "twelve-strikes-2-480.042b9698.webp"
    ],
    [
     800,
-    "clock-2-800.99194222.webp"
+    "twelve-strikes-2-800.99194222.webp"
    ],
    [
     1100,
-    "clock-2-1100.40a36018.webp"
+    "twelve-strikes-2-1100.40a36018.webp"
    ],
    [
     1560,
-    "clock-2-1560.92efa4e8.webp"
+    "twelve-strikes-2-1560.92efa4e8.webp"
    ]
   ]
  },
- "arcade": {
+ "thumb-olympics": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "arcade-480.ab621225.webp"
+    "thumb-olympics-480.ab621225.webp"
    ],
    [
     800,
-    "arcade-800.6035c2fe.webp"
+    "thumb-olympics-800.6035c2fe.webp"
    ],
    [
     1100,
-    "arcade-1100.fb6b9e9e.webp"
+    "thumb-olympics-1100.fb6b9e9e.webp"
    ],
    [
     1560,
-    "arcade-1560.f8d86731.webp"
+    "thumb-olympics-1560.f8d86731.webp"
    ]
   ]
  },
- "arcade-s": {
+ "thumb-olympics-s": {
   "w": 500,
   "h": 300,
   "webp": [
    [
     300,
-    "arcade-s-300.9437e51b.webp"
+    "thumb-olympics-s-300.9437e51b.webp"
    ],
    [
     500,
-    "arcade-s-500.24844f6c.webp"
+    "thumb-olympics-s-500.24844f6c.webp"
    ]
   ]
  },
- "arcade-1": {
+ "thumb-olympics-1": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "arcade-1-480.3605e583.webp"
+    "thumb-olympics-1-480.3605e583.webp"
    ],
    [
     800,
-    "arcade-1-800.3b47a735.webp"
+    "thumb-olympics-1-800.3b47a735.webp"
    ],
    [
     1100,
-    "arcade-1-1100.d0900939.webp"
+    "thumb-olympics-1-1100.d0900939.webp"
    ],
    [
     1560,
-    "arcade-1-1560.ca084f2e.webp"
+    "thumb-olympics-1-1560.ca084f2e.webp"
    ]
   ]
  },
- "arcade-2": {
+ "thumb-olympics-2": {
   "w": 1560,
   "h": 878,
   "webp": [
    [
     480,
-    "arcade-2-480.841678f5.webp"
+    "thumb-olympics-2-480.841678f5.webp"
    ],
    [
     800,
-    "arcade-2-800.f0f694cd.webp"
+    "thumb-olympics-2-800.f0f694cd.webp"
    ],
    [
     1100,
-    "arcade-2-1100.3172d1df.webp"
+    "thumb-olympics-2-1100.3172d1df.webp"
    ],
    [
     1560,
-    "arcade-2-1560.57fc651e.webp"
+    "thumb-olympics-2-1560.57fc651e.webp"
    ]
   ]
  },

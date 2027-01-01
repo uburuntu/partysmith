@@ -48,7 +48,7 @@ export interface Cue {
   at: number;
   /** "read" waits for the host to finish the line before it, and is dropped when the phase changes. */
   kind: "say" | "sfx" | "read";
-  /** Voice clip name ("jokes.vote.2") or sound name ("ding"). */
+  /** Voice clip name ("punchline.vote.2") or sound name ("ding"). */
   name: string;
 }
 

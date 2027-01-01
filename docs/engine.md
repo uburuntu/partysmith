@@ -44,7 +44,7 @@ export default {
 `pages/<name>.tsx` in the party's folder is served at `/<name>`. It is a whole page: it renders into `#root` itself, and may import from `partysmith/engine/...`. Ёлка has a tower clock this way. `/api/time` tells the server's time, for clocks on TVs that are minutes off.
 
 ## The voice
-A clip is named after a hash of voice, model and text. Change a sentence and it is silent until it is recorded; nothing else has to be done again. `ctx.say("jokes.vote")` plays a random take of a line, `ctx.read(text)` the recording of a question. The index ships with the package, the sound files are downloaded.
+A clip is named after a hash of voice, model and text. Change a sentence and it is silent until it is recorded; nothing else has to be done again. `ctx.say("punchline.vote")` plays a random take of a line, `ctx.read(text)` the recording of a question. The index ships with the package, the sound files are downloaded.
 
 ## Emoji
 `engine/emoji/noto.pack` holds Google's Noto Emoji as 128 px pictures. Old TVs don't know new emoji, and phones of different makers draw them differently, so every screen shows these. An unknown one falls back to its first part, then to a question mark. An emoji counts as two characters in a limit and is never cut in half. Text in `<textarea>`, `<input>` and on canvas stays as the system draws it.
@@ -63,5 +63,5 @@ A clip is named after a hash of voice, model and text. Change a sentence and it 
 
 ## Limits we know
 - A room holds 24 people. Every phone gets the whole room on every change, so traffic grows with the square of the crowd.
-- One process uses one core. Not measured how many games one core carries in this version; an earlier one carried about 60 full rooms on a 6-core server using most of one core.
+- One process uses one core. Measured on 1 January 2027: 50 games with 8 phones each took about 9% of one core and 155 MB. Full rooms of 24 cost more per phone and were not measured in this number.
 - Nothing is backed up. Rooms live for three days on purpose.

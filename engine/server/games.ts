@@ -17,6 +17,6 @@ for (const id of IDS) { DEFS[id] = await load(id, "game.ts"); GAMES[id] = { id, 
 
 /** Easiest to explain first: whoever has never played picks from the top. */
 function ORDER(ids: string[]): string[] {
-  const first = ["jokes", "gossip", "croc", "doodles", "lies", "top", "who", "spy", "solo", "wave", "clock", "arcade"];
+  const first = ["punchline", "broken-telephone", "charades", "bad-art", "fib", "top-answers", "which-one-of-us", "impostor", "great-minds", "same-wavelength", "twelve-strikes", "thumb-olympics"];
   return [...first.filter((id) => ids.includes(id)), ...ids.filter((id) => !first.includes(id))];
 }

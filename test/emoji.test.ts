@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { emojiKey, splitEmoji } from "../engine/shared/emoji.ts";
 import { emoji } from "../engine/server/emoji.ts";
 import { cleanText, norm } from "../engine/server/kit.ts";
-import { alike } from "../games/top/game.ts";
+import { alike } from "../games/top-answers/game.ts";
 
 const ALL = ["😂", "❤️", "👨‍👩‍👧", "👍🏽", "🇷🇸", "1️⃣", "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "🏳️‍🌈", "🧑🏿‍🍳", "☕", "🐦‍🔥"];
 test("every kind of emoji is found whole and has its own picture", () => {

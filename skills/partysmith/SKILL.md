@@ -39,15 +39,15 @@ Order of value for the work it takes:
 | Do | Where |
 |---|---|
 | Name, colours, the moment, choice of games | `event.json` |
-| 15 to 25 prompts about these people | `games/jokes/content/en.json` with `"add": true` |
-| Questions for "Which one of us" and "Top Answers" about the group | `games/who/content/en.json`, `games/top/content/en.json` |
-| Words to act out from their life | `games/croc/content/en.json` |
-| True stories nobody believes, for "Fib" | `games/lies/content/en.json` |
+| 15 to 25 prompts about these people | `games/punchline/content/en.json` with `"add": true` |
+| Questions for "Which one of us" and "Top Answers" about the group | `games/which-one-of-us/content/en.json`, `games/top-answers/content/en.json` |
+| Words to act out from their life | `games/charades/content/en.json` |
+| True stories nobody believes, for "Fib" | `games/fib/content/en.json` |
 | A game about one person: true or invented | copy `node_modules/partysmith/examples/birthday/games/truth` |
 
-Look at our file for the shape (`node_modules/partysmith/games/<id>/content/en.json`), run `npx partysmith schema` for editor help, and `npx partysmith check` after every change.
+Look at our file for the shape (`node_modules/partysmith/games/<id>/content/en.json`), and run `npx partysmith check` after every change. The schemas in `schemas/` help editors; `npx partysmith schema` makes them again, also for your own games.
 
-**How to write a line.** Read it at a glance from the sofa across the room. Ask for something specific: "What is really in Anna's blue box?" beats "Say something funny about Anna". One idea per line. Use `{name}` where the game offers it, so that everybody gets teased, not one person. Check each line: would the person it is about repeat it tomorrow? Mix: two thirds about the group, one third for anybody, so new partners and quiet guests can win too.
+**How to write a line.** Read it at a glance from the sofa across the room. Ask for something specific: "What is really in Anna's blue box?" beats "Say something funny about Anna". One idea per line. In Punchline write `{name}` and the game puts in somebody from the room, so that everybody gets teased, not one person. Other games don't fill it in. Check each line: would the person it is about repeat it tomorrow? Mix: two thirds about the group, one third for anybody, so new partners and quiet guests can win too.
 
 Show the host 10 lines early. Their "no, more like this" is worth more than 50 more lines.
 
@@ -78,7 +78,7 @@ Only when the twelve don't do it and there is more than a week. Read [docs/games
 ```sh
 npx partysmith check
 npm i -D @playwright/test && npx playwright install chromium
-node node_modules/partysmith/tools/play.mjs jokes --n 8 --fast     # every game you offer, with the real number of guests
+node node_modules/partysmith/tools/play.mjs punchline --n 8 --fast     # every game you offer, with the real number of guests
 ```
 Then open the pictures in `tmp/shots/<game>/`. Is every text whole? Does any line embarrass somebody? Play one round yourself with two phones: lock one, walk out of the Wi-Fi, come back.
 

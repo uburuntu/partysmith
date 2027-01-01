@@ -1,9 +1,9 @@
 ---
-import { NPM } from "../../data/play.ts"; import Page from "../../layouts/Page.astro"; import Next from "../../components/Next.astro"; import { AFTER, GUIDES, type Guide } from "../../data/guides.ts";
+import Page from "../../layouts/Page.astro"; import Next from "../../components/Next.astro"; import { AFTER, GUIDES, type Guide } from "../../data/guides.ts";
 export const getStaticPaths = () => GUIDES.map((g) => ({ params: { slug: g.slug }, props: { g } }));
 const { g } = Astro.props as { g: Guide }, others = AFTER[g.slug].map((s) => GUIDES.find((x) => x.slug === s)!);
 const data = [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, image: "https://partysmith.app/img/og.jpg", description: g.about, author: { "@type": "Person", name: "Ramzan Bekbulatov", url: "https://github.com/uburuntu" }, datePublished: "2027-01-01", url: `https://partysmith.app/guides/${g.slug}` }, ...(g.faq ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : [])];
 ---
-<Page title={g.title} about={g.about} plain data={data}><article class="text"><p class="crumbs"><a href="/guides">Guides</a></p><h1>{g.title}</h1>{!NPM && /npx partysmith/.test(g.html) && <p><b>A note for January 2027:</b> the npm package isn't published yet, so <code>npx partysmith</code> doesn't work today. <a href="/start">The same with a copy of the repository</a></p>}<Fragment set:html={g.html} />
+<Page title={g.title} about={g.about} plain data={data}><article class="text"><p class="crumbs"><a href="/guides">Guides</a></p><h1>{g.title}</h1><Fragment set:html={g.html} />
 {g.faq && <><h2>Short answers</h2>{g.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</>}
 <h2>Read next</h2><ul>{others.map((x) => <li><a href={`/guides/${x.slug}`}>{x.short}</a></li>)}</ul><Next /></article></Page>

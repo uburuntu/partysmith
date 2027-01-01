@@ -75,6 +75,8 @@ export class Room {
     this.random = random;
     this.tvGoneAt = 1;
     st.page ??= randomBytes(16).toString("base64url");
+    // A saved room can outlive its game: renamed or removed while nobody was looking. Back to the lobby, points kept.
+    if (st.game && !DEFS[st.game.id]) { st.game = null; st.paused = null; st.screen = "lobby"; }
   }
 
   static create(code: string, now: number, lang: string = EVENT.langs[0]): RoomState {
@@ -257,7 +259,7 @@ export class Room {
     if (!boss) return msg("Only the host can do that");
     switch (c?.c) {
       case "start": return this.startGame(c.game);
-      case "again": if (st.history.length) return this.startGame(st.history[st.history.length - 1].game); return;
+      case "again": if (st.history.length && DEFS[st.history[st.history.length - 1].game]) return this.startGame(st.history[st.history.length - 1].game); return;
       case "skip": if (st.screen === "game" && g && (!c.key || c.key === `${g.n}.${g.seq}`)) { if (st.paused === "host") this.resume(); if (!st.paused) this.advance(); } return;
       case "pause": this.pause("host"); return;
       case "resume": if (st.paused === "tv" && !this.tvs.size) return msg("Turn the screen on first"); if (st.paused) this.resume(); return;

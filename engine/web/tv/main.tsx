@@ -262,9 +262,10 @@ function App() {
   if (!room) return <Stage theme="g-hub"><div className="boot"><h1 className="lob-t"><Name /></h1><p>{err || t("Turning the lights on")}</p></div></Stage>;
   const input = !!g && (g.waiting.length > 0 || g.canExtend || g.v?.input === true);
   const View = g && TV[g.id];
+  if (g && !View) throw new Error(`no screen for ${g.id}`); // this page is older than the server: the guard loads it again
   const bare = !g || g.phase === "intro" || g.phase === "scores" || g.v?.wide;
   return (
-    <Stage theme={`g-${g ? g.id : room.screen === "podium" ? room.history[room.history.length - 1].game : "hub"} ${g?.id === "lies" && g.phase === "write" ? "is-front" : ""} ${idle ? "no-cursor" : ""}`}>
+    <Stage theme={`g-${g ? g.id : room.screen === "podium" ? room.history[room.history.length - 1].game : "hub"} ${g?.id === "fib" && g.phase === "write" ? "is-front" : ""} ${idle ? "no-cursor" : ""}`}>
       {!g && room.screen === "lobby" && <Lobby room={room} />}
       {!g && room.screen === "podium" && <Podium room={room} night={false} />}
       {!g && room.screen === "finale" && <Wall room={room} shot={shot} qr={<Qr text={`${at.origin}/evening#${room.page}`} size={236} />} />}

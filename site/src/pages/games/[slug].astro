@@ -1,23 +1,23 @@
 ---
 import PICS from "../../data/pics.json"; import Pic from "../../components/Pic.astro"; import Copy from "../../components/Copy.astro"; import Page from "../../layouts/Page.astro"; import Card from "../../components/Card.astro"; import Next from "../../components/Next.astro"; import { GAMES, type Game } from "../../data/games.ts"; import { LISTS } from "../../data/lists.ts"; import { OCCASIONS } from "../../data/occasions.ts";
 export const getStaticPaths = () => GAMES.map((g) => ({ params: { slug: g.slug }, props: { g } }));
-const { g } = Astro.props as { g: Game }, shots = [1, 2].filter((i) => `${g.id}-${i}` in PICS), list = LISTS.find((l) => l.game === g.slug), fit = OCCASIONS.filter((o) => o.plan.some((p) => p[1] === g.slug));
+const { g } = Astro.props as { g: Game }, shots = [1, 2].filter((i) => `${g.slug}-${i}` in PICS), list = LISTS.find((l) => l.game === g.slug), fit = OCCASIONS.filter((o) => o.plan.some((p) => p[1] === g.slug));
 const near = GAMES.filter((x) => x.kind === g.kind && x !== g).concat(GAMES.filter((x) => x.kind !== g.kind)).slice(0, 3);
 const fill = (s: string) => s.replaceAll("{name}", "Anna").split("Anna");
 ---
-<Page plain title={g.title} about={`${g.about.slice(0, 100).replace(/\s\S*$/, "")}... ${g.min} to ${g.max} people, one TV, phones as controllers.`} image={`/img/og-${g.id}.jpg`} data={[{ "@context": "https://schema.org", "@type": "Game", name: g.name, description: g.about, image: `https://partysmith.app/img/og-${g.id}.jpg`, numberOfPlayers: { "@type": "QuantitativeValue", minValue: g.min, maxValue: g.max }, url: `https://partysmith.app/games/${g.slug}` }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Games", item: "https://partysmith.app/games" }, { "@type": "ListItem", position: 2, name: g.name }] }]}>
+<Page plain title={g.title} about={`${g.about.slice(0, 100).replace(/\s\S*$/, "")}... ${g.min} to ${g.max} people, one TV, phones as controllers.`} image={`/img/og-${g.slug}.jpg`} data={[{ "@context": "https://schema.org", "@type": "Game", name: g.name, description: g.about, image: `https://partysmith.app/img/og-${g.slug}.jpg`, numberOfPlayers: { "@type": "QuantitativeValue", minValue: g.min, maxValue: g.max }, url: `https://partysmith.app/games/${g.slug}` }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Games", item: "https://partysmith.app/games" }, { "@type": "ListItem", position: 2, name: g.name }] }]}>
 <article class="text"><p class="crumbs"><a href="/games">Games</a></p><h1>{g.name}</h1><p class="lede">{g.about}</p>
 <ul class="facts"><li>{g.min} to {g.max} people</li><li>{g.minutes[0]} to {g.minutes[1]} minutes</li><li>One TV, one phone each</li></ul>
-<Pic class="big" name={g.id} alt={`Key picture of ${g.name}`} sizes="(max-width: 780px) 94vw, 780px" eager />
+<Pic class="big" name={g.slug} alt={`Key picture of ${g.name}`} sizes="(max-width: 780px) 94vw, 780px" eager />
 <h2>How it goes</h2><ol>{g.how.map((x) => <li>{x}</li>)}</ol>
-{shots.map((i) => <Pic class="big" name={`${g.id}-${i}`} alt={`${g.name} on the TV, a staged game`} sizes="(max-width: 780px) 94vw, 780px" />)}
+{shots.map((i) => <Pic class="big" name={`${g.slug}-${i}`} alt={`${g.name} on the TV, a staged game`} sizes="(max-width: 780px) 94vw, 780px" />)}
 {shots.length > 0 && <p><small>A staged game: the players and their answers are invented, the screens are real.</small></p>}
 <h2>{g.samplesAre.startsWith("Lines") ? "Lines from the game" : g.samplesAre}</h2>
 {g.samples.some((s) => s.includes("{name}")) && <div class="whobar"><label for="w">Who is the party for?</label><input id="w" data-name placeholder="Anna" autocomplete="off" maxlength="32"></div>}
 <ul class="lines">{g.samples.map((s) => <li>{fill(s).map((part, i) => <>{i > 0 && <span data-who>Anna</span>}{part}</>)}</li>)}</ul>
 {list && <p><a href={`/lists/${list.slug}`}>{list.title}</a></p>}
 <h2>Good for, bad for</h2><p><b>Good for:</b> {g.best}</p><p><b>Not for:</b> {g.notFor}</p><p><b>With a full room:</b> {g.many}</p><p><b>Tip:</b> {g.tip}</p>
-<h2>Make it yours</h2><p>{g.id === "arcade" ? "This one has no questions. You can choose it, leave it out, or give it your own pictures:" : <>Put this into <code>{g.change.file}</code> in your party's folder. Yours come first, ours follow.</>}</p><Copy text={g.change.text.replaceAll("Anna", "{who}")} /><p><code>partysmith check</code> tells you in plain words if a bracket is missing.</p>
+<h2>Make it yours</h2><p>{g.slug === "thumb-olympics" ? "This one has no questions. You can choose it, leave it out, or give it your own pictures:" : <>Put this into <code>{g.change.file}</code> in your party's folder. Yours come first, ours follow.</>}</p><Copy text={g.change.text.replaceAll("Anna", "{who}")} /><p><code>partysmith check</code> tells you in plain words if a bracket is missing.</p>
 {fit.length > 0 && <><h2>Where it fits</h2><ul>{fit.map((o) => <li><a href={`/for/${o.slug}`}>{o.name}</a>: {o.plan.find((p) => p[1] === g.slug)![0].toLowerCase()}</li>)}</ul></>}
 {g.like && <p><small>Do you know {g.like}? Then you know the idea. We have nothing to do with its makers.</small></p>}
 <h2>Play next</h2><div class="wall">{near.map((x) => <Card g={x} />)}</div><Next /></article>

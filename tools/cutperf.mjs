@@ -10,7 +10,7 @@ await p.evaluate(async ([c]) => { const info = await (await fetch(`/api/rooms/${
 await p.waitForTimeout(2500);
 await p.evaluate(() => { window.cuts = []; let l = performance.now(), cur = null; const f = (t) => { const on = document.querySelector(".cut"); if (on && !cur) cur = { look: on.className.match(/c-(\w+)/)?.[1], gaps: [], t0: t }; if (cur) { if (t - cur.t0 < 430 || on?.classList.contains("is-open") || !on) cur.gaps.push(t - l); else cur.still = (cur.still ?? 0) + t - l; if (!on) { window.cuts.push({ ...cur, ms: t - cur.t0 }); cur = null; } } l = t; requestAnimationFrame(f); }; requestAnimationFrame(f); });
 const c = await p.context().newCDPSession(p); await c.send("Emulation.setCPUThrottlingRate", { rate: +rate });
-const games = only.length ? only : ["jokes", "doodles", "lies", "who", "clock", "arcade", "wave", "croc", "gossip", "spy", "solo"];
+const games = only.length ? only : ["punchline", "bad-art", "fib", "which-one-of-us", "twelve-strikes", "thumb-olympics", "same-wavelength", "charades", "broken-telephone", "impostor", "great-minds"];
 const cmd = (x) => p.evaluate((x) => window.party.cmd(x), x); const rows = {};
 for (const g of games) { await p.evaluate(() => (window.cuts.length = 0)); await cmd({ c: "start", game: g }); await p.waitForTimeout(3500); await cmd({ c: "skip" }); await p.waitForTimeout(3500); await cmd({ c: "quit" }); await p.waitForTimeout(3500);
   rows[g] = await p.evaluate(() => window.cuts.map((x) => { const s = [...x.gaps].sort((a, b) => b - a); return `${Math.round((x.gaps.length / x.gaps.reduce((a, y) => a + y, 0)) * 1000)} fps, worst ${Math.round(s[0])} ms, ${Math.round(x.ms)} ms long`; })); }

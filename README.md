@@ -4,19 +4,19 @@ Party games about your own friends. One big screen, phones as controllers, one s
 
 ![A walrus, a llama and a potato shouting at a granny who mimes something on a chair, while a cat explodes out of a cake](https://raw.githubusercontent.com/uburuntu/partysmith/main/engine/public/og.jpg)
 
-**Not on npm yet** (January 2027). Until then use a copy of this repository: `npm ci`, `node bin/partysmith.js new ../anna-40`, `node bin/partysmith.js dev --event ../anna-40`. Afterwards:
+You need [Node 24](https://nodejs.org).
 ```sh
 npx partysmith new anna-40
 cd anna-40 && npm install && npm run dev
 ```
-Open `http://localhost:8787/tv` on the big screen and scan the code with a phone. That's a party with twelve games. Now make it yours: change a few questions in `games/jokes/content/en.json`, or tell your agent about the guests.
+Open `http://localhost:8787/tv` on the big screen and scan the code with a phone. That's a party with twelve games. Now make it yours: change a few questions in `games/punchline/content/en.json`, or tell your agent about the guests.
 
 **Without installing anything:** open https://play.partysmith.app/tv on the big screen. Our questions, our server, up to 50 games at once.
 
 **With an agent** (Claude Code, Codex, Cursor, pi): "Read https://partysmith.app/skill.md and make a party for Anna's 40th." It will ask about the people before it asks about the software.
 
 ## What is in it
-- **Twelve games** for 2 to 24 people: writing, drawing, lying, miming, guessing, and thumb sports
+- **Twelve games** for up to 24 people: writing, drawing, lying, miming, guessing, and thumb sports
 - **A host with a voice**, in English and Russian. Any other language can be added
 - **Your texts, pictures, voices and own games** in one folder. A file in it wins over ours, whatever it is
 - **Works without internet** on a laptop and the home Wi-Fi

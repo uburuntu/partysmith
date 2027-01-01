@@ -10,7 +10,8 @@ const HELP = `partysmith <command>
   check             find mistakes in settings, texts and translations
   build             make the screens without starting; start and dev do it by themselves
   start             run the server
-  voice <language>  record the host's voice; shows the price first, records with --spend
+  voice <language>  record the host's voice; shows the price first, records with --spend.
+                    --only punchline: one game, --limit 10: a few lines to try, --from <folder>: take clips from there
   schema            write JSON schemas, so that an editor helps with the texts
   clips <language>  download the ready voice pack
   ready             check that the evening will work, also on a Wi-Fi without internet
@@ -18,12 +19,15 @@ const HELP = `partysmith <command>
 Options
   --event <folder>  the party's folder; by default the current one, if it has event.json or event.ts
   --port <number>   8787 by default
+  --name, --lang    for new: partysmith new anna-40 --name "Anna turns 40" --lang en
+  --version         which Partysmith this is
 Settings as environment variables: docs/settings.md
 `;
-const { values: o, positionals: [command, ...rest] } = parseArgs({
+const { values: o, positionals: [command, ...rest] } = args();
+function args() { try { return parseArgs({
   allowPositionals: true,
   options: { event: { type: "string" }, port: { type: "string" }, spend: { type: "boolean" }, only: { type: "string" }, limit: { type: "string" }, from: { type: "string" }, name: { type: "string" }, lang: { type: "string" }, help: { type: "boolean", short: "h" }, version: { type: "boolean", short: "v" } },
-});
+}); } catch (e) { console.error(`${(e as Error).message.split(". ")[0]}. All options: partysmith --help`); process.exit(1); } }
 // The server reads these when it is loaded, so they come first.
 const here = ["event.json", "event.ts"].some((f) => existsSync(f)) ? "." : undefined;
 if (o.event ?? here) process.env.EVENT ??= resolve(o.event ?? here!);
@@ -32,8 +36,8 @@ const { ROOT } = await import("../server/paths.ts");
 
 try {
   if (o.version) console.log(JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version);
-  else if (o.help || !command) console.log(HELP);
-  else if (command === "new") (await import("./new.ts")).create(rest[0] ?? "my-party", { name: o.name, lang: o.lang ?? "en" });
+  else if (o.help || !command || command === "help") console.log(HELP);
+  else if (command === "new") { const dir = rest[0] ?? "my-party"; (await import("./new.ts")).create(dir, { name: o.name, lang: o.lang ?? "en" }); await (await import("./check.ts")).schemas(dir); }
   else if (command === "dev") (await import("./dev.ts")).dev();
   else if (command === "build") await make();
   else if (command === "start") { if (!process.env.NO_BUILD) await make(); await import("../server/index.ts"); }

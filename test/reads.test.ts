@@ -7,7 +7,7 @@ import { rng, seat } from "./sim.ts";
 const conn = () => ({ send() {}, close() {} });
 for (const lang of ["en", "ru"]) test(`${lang}: the host reads what is on the TV, and an answer stays until it has been read`, { skip: !hasVoice(lang) && "the clips are not downloaded" }, () => {
   let now = Date.UTC(2026, 5, 1), heard = 0, stretched = 0;
-  for (const game of ["clock", "lies", "who", "jokes"] as const) {
+  for (const game of ["twelve-strikes", "fib", "which-one-of-us", "punchline"] as const) {
     const r = new Room(Room.create("1234", now, lang), () => now, rng(3)); r.attachTv(conn());
     for (let i = 0; i < 4; i++) { const p = seat(r, "И" + i, i); r.attachPhone(p.id, conn()); }
     r.command(null, { c: "start", game });
@@ -24,7 +24,7 @@ for (const lang of ["en", "ru"]) test(`${lang}: the host reads what is on the TV
   assert(heard > 10, `heard ${heard}`); assert(stretched > 0);
 });
 test("a clip belongs to its game and its text", () => {
-  assert.equal(readId("who", "a"), readId("who", "a")); assert.notEqual(readId("who", "a"), readId("lies", "a"));
-  assert.match(readId("who", "a"), /^who\.x[0-9a-f]{10}$/, "never looks like a take, line.1");
-  assert.equal(reading("en", "who", "nobody has recorded this"), null); assert.equal(clipFile("en/../../secret"), null);
+  assert.equal(readId("which-one-of-us", "a"), readId("which-one-of-us", "a")); assert.notEqual(readId("which-one-of-us", "a"), readId("fib", "a"));
+  assert.match(readId("which-one-of-us", "a"), /^which-one-of-us\.x[0-9a-f]{10}$/, "never looks like a take, line.1");
+  assert.equal(reading("en", "which-one-of-us", "nobody has recorded this"), null); assert.equal(clipFile("en/../../secret"), null);
 });

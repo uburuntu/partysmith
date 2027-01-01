@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 R = Path(__file__).parent.parent; out = R / "site/public/img"; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
-GAMES = "jokes gossip croc doodles lies top who spy solo wave clock arcade".split(); PICS = {}
+GAMES = "punchline broken-telephone charades bad-art fib top-answers which-one-of-us impostor great-minds same-wavelength twelve-strikes thumb-olympics".split(); PICS = {}
 def fit(im, w, h=None):
     if not h: return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     k = min(im.width / w, im.height / h); a, b = w * k, h * k
@@ -35,8 +35,8 @@ for g in GAMES:
     k = Image.open(R / f"games/{g}/public/key.webp").convert("RGB"); put(g, k, (480, 800, 1100, 1560), 74); fit(k, 1200, 630).save(out / f"og-{g}.jpg", quality=78, progressive=True)
     put(f"{g}-s", Image.open(R / f"games/{g}/public/thumb.webp").convert("RGB"), (300, 500))
     for i in (1, 2): put(f"{g}-{i}", shot(f"{g}/{i}"), (480, 800, 1100, 1560))
-for n, f in (("tv-join", "lobby/1"), ("tv-lie", "lies/caught"), ("tv-night", "evening/tv")): put(n, shot(f), (480, 800, 1100, 1560))
-for n, f in (("phone-join", "lobby/phone"), ("phone-lie", "lies/phone"), ("phone-night", "evening/phone")): put(n, shot(f), (260, 520))
+for n, f in (("tv-join", "lobby/1"), ("tv-lie", "fib/caught"), ("tv-night", "evening/tv")): put(n, shot(f), (480, 800, 1100, 1560))
+for n, f in (("phone-join", "lobby/phone"), ("phone-lie", "fib/phone"), ("phone-night", "evening/phone")): put(n, shot(f), (260, 520))
 for f in ("granny", "which", "impostor"): put(f"film-{f}", Image.open(R / f"films/{f}/out/{f}.jpg"), (360, 720), 72)
 # Reactions: big ones to fly, small ones for the bar
 r = out / "r1"; r.mkdir(exist_ok=True)
