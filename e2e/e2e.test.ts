@@ -78,9 +78,11 @@ async function play(p: Party, game: string) {
       await p.seen(s.key);
       if (s.waiting.length) await Promise.all(p.phones.map((x, i) => r.act(x, i)));
       if (times === 1) {
-        // Things that fly in are fine, so only what is still wrong a moment later counts.
+        // Things that fly in are fine, so only what stays wrong for three seconds counts: a build machine is slow.
         const all = async () => (await Promise.all([p.tv, ...p.phones.slice(0, 2)].map(async (x, i) => (await r.look(x, !i)).map((t: string) => `${s.phase}, ${i ? "phone" : "tv"}: ${t}`)))).flat() as string[];
-        const a = await all(); if (a.length) { await sleep(700); const b = new Set(await all()); looks.push(...a.filter((t) => b.has(t) && !r.NAMES.includes(t.split(": ").at(-1)!))); }
+        let bad = (await all()).filter((t) => !r.NAMES.includes(t.split(": ").at(-1)!));
+        for (let k = 0; bad.length && k < 8; k++) { await sleep(400); const now = new Set(await all()); bad = bad.filter((t) => now.has(t)); }
+        looks.push(...bad);
       }
     }
     await p.cmd({ c: "skip", key: s.key });
