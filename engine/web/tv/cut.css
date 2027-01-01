@@ -1,0 +1,44 @@
+/* Covers between scenes. Up to eight strips; each game arranges and colours them its own way. Transform only, and together
+   they cover the screen about once: every extra full-screen sheet is paid for by the TV in frames. */
+.cut { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 18; overflow: hidden; pointer-events: none; --e: cubic-bezier(.6, 0, .3, 1); --a: #c8283f; --b: #a51c33; }
+.cut i { position: absolute; left: -2%; width: 104%; top: calc(var(--i) * 12.5% - 1px); height: calc(12.5% + 2px); background: var(--a); animation: cutx .34s var(--e) calc(var(--i) * 10ms) both; will-change: transform; }
+.cut i:nth-child(even) { background: var(--b); --f: 104%; } .cut i:nth-child(odd) { --f: -104%; }
+.cut.is-open i { animation: cutxo .5s var(--e) calc(var(--i) * 14ms) both; }
+@keyframes cutx { from { transform: translateX(var(--f)); } to { transform: none; } } @keyframes cutxo { from { transform: none; } to { transform: translateX(calc(var(--f) * -1)); } }
+@keyframes cuty { from { transform: translateY(var(--f)); } to { transform: none; } } @keyframes cutyo { from { transform: none; } to { transform: translateY(var(--f)); } }
+
+/* Hub: snowdrifts roll in from below. */
+.c-hub i { left: -10%; width: 120%; top: -4%; height: 108%; border-radius: 50% 50% 0 0 / 90px 90px 0 0; background: #dfeaf6; --f: 112% !important; animation-name: cuty; animation-delay: 0ms !important; } .c-hub i:nth-child(n+4) { display: none; } .c-hub i:nth-child(2) { top: 36%; height: 46%; background: #fff; --f: 180% !important; } .c-hub i:nth-child(3) { top: 74%; height: 30%; background: #cfdff0; --f: 150% !important; } .c-hub.is-open i { animation-name: cutyo; }
+/* Jokes: a velvet curtain closes from both sides. */
+.c-jokes i { top: -2%; height: 104%; width: calc(12.5% + 2px); left: calc(var(--i) * 12.5% - 1px); background: linear-gradient(90deg, #6d0b22, #b3173a 45%, #7d0e29) !important; border-bottom: 26px solid #e0a63e; animation-name: cutx; animation-delay: 0ms !important; }
+.c-jokes i:nth-child(-n+4) { --f: -420% !important; } .c-jokes i:nth-child(n+5) { --f: 420% !important; } .c-jokes.is-open i { animation-name: cutj; } @keyframes cutj { from { transform: none; } to { transform: translateX(var(--f)); } }
+/* Doodles: wide marker strokes. */
+.c-doodles i { border-radius: 70px; transform-origin: center; height: 15%; } .c-doodles i:nth-child(4n+1) { background: #ff5d5d; } .c-doodles i:nth-child(4n+2) { background: #ffc93c; } .c-doodles i:nth-child(4n+3) { background: #35b6a5; } .c-doodles i:nth-child(4n) { background: #4b7bec; }
+/* Lies: newspapers thrown on the table. */
+.c-lies i:nth-child(n+5) { display: none; }
+.c-lies i { left: calc(var(--i) * 27% - 14%); width: 47%; top: -14%; height: 128%; background: repeating-linear-gradient(#f3ead6 0 26px, #d8ccb2 26px 30px) !important; border: 5px solid #1d1a16; --f: 125% !important; --r: 5deg; animation-name: cutl; } .c-lies i:nth-child(even) { --f: -125% !important; --r: -6deg; } .c-lies.is-open i { animation-name: cutlo; }
+@keyframes cutl { from { transform: translateY(var(--f)) rotate(24deg); } to { transform: rotate(var(--r)); } } @keyframes cutlo { from { transform: rotate(var(--r)); } to { transform: translateY(var(--f)) rotate(-20deg); } }
+/* Who: venetian blinds. */
+.c-who i { background: #17232e !important; border-bottom: 5px solid #e3b04b; transform-origin: top; animation-name: cutw; } .c-who.is-open i { animation-name: cutwo; } @keyframes cutw { from { transform: scaleY(0); } to { transform: none; } } @keyframes cutwo { from { transform: none; } to { transform: scaleY(0); } }
+/* Clock: heavy gates. */
+.c-clock i { top: 0; height: 100%; width: calc(12.5% + 2px); left: calc(var(--i) * 12.5% - 1px); background: #7c1f1c !important; border-left: 4px solid #a8372c; animation-name: cuty; animation-delay: calc(var(--i) * 12ms); } .c-clock i:nth-child(odd) { --f: -104% !important; } .c-clock.is-open i { animation-name: cutyo; }
+/* Arcade: rows of blocks drop in steps. */
+.c-arcade i { --a: #2b1b6b; --b: #1b1046; animation-timing-function: steps(6); } .c-arcade i:nth-child(odd) { background: repeating-linear-gradient(90deg, #ff3f81 0 60px, #2b1b6b 60px 120px); } .c-arcade i:nth-child(even) { background: repeating-linear-gradient(90deg, #1b1046 0 60px, #2fd3ff 60px 120px); }
+/* Wave: water. */
+.c-wave i { left: -10%; width: 120%; top: -6%; height: 112%; border-radius: 46% 54% 0 0 / 120px 60px 0 0; background: #16808f; --f: 112% !important; animation-name: cuty; animation-delay: 0ms !important; } .c-wave i:nth-child(n+4) { display: none; } .c-wave i:nth-child(2) { top: 30%; height: 46%; background: #f4c95d; --f: 180% !important; } .c-wave i:nth-child(3) { top: 66%; height: 40%; background: #f06a4d; --f: 130% !important; } .c-wave.is-open i { animation-name: cutwv; } @keyframes cutwv { from { transform: none; } to { transform: translateY(-330%); } } .c-wave.is-open i:first-child { animation-name: cutwf; } @keyframes cutwf { from { transform: none; } to { transform: translateY(-112%); } }
+/* Croc: jaws snap shut. */
+.c-croc i { display: none; } .c-croc::before, .c-croc::after { content: ""; position: absolute; left: 0; width: 100%; height: 58%; background: #2f8f4e; animation: cuty .32s cubic-bezier(.7, 0, 1, .7) both; will-change: transform; }
+.c-croc::before { top: 0; --f: -104%; clip-path: polygon(0 0, 100% 0, 100% 84%, 95% 100%, 90% 84%, 85% 100%, 80% 84%, 75% 100%, 70% 84%, 65% 100%, 60% 84%, 55% 100%, 50% 84%, 45% 100%, 40% 84%, 35% 100%, 30% 84%, 25% 100%, 20% 84%, 15% 100%, 10% 84%, 5% 100%, 0 84%); background: linear-gradient(#2f8f4e 82%, #fff8e4 82%); }
+.c-croc::after { bottom: 0; --f: 104%; clip-path: polygon(0 100%, 100% 100%, 100% 0, 95% 16%, 90% 0, 85% 16%, 80% 0, 75% 16%, 70% 0, 65% 16%, 60% 0, 55% 16%, 50% 0, 45% 16%, 40% 0, 35% 16%, 30% 0, 25% 16%, 20% 0, 15% 16%, 10% 0, 5% 16%, 0 0); background: linear-gradient(#fff8e4 18%, #277a42 18%); }
+.c-croc.is-open::before, .c-croc.is-open::after { animation: cutyo .5s cubic-bezier(.4, 0, .2, 1) both; }
+
+/* Scoreboard: a new leader. */
+.board-new { position: absolute; right: 70px; top: 60px; z-index: 3; padding: 16px 40px; background: var(--accent); color: var(--on-accent); font: 900 46px/1.2 "Nunito", sans-serif; transform: rotate(3deg); animation: stamp .45s cubic-bezier(.2, 1.5, .4, 1) both; box-shadow: 10px 10px 0 rgba(0, 0, 0, .3); }
+@keyframes stamp { from { transform: scale(2.6) rotate(-9deg); opacity: 0; } to { transform: rotate(3deg); opacity: 1; } }
+.row.is-climb .avatar { animation: hop .5s .1s 2; } @keyframes hop { 40% { transform: translateY(-16px) scale(1.12); } }
+.chip.is-done .avatar { animation: hop .4s; } .chip-ok { animation: pop .3s; }
+.lob-p { animation: drop .6s cubic-bezier(.2, 1.4, .4, 1) both; } @keyframes drop { from { transform: translateY(-70px) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+/* Gossip: sheets of coloured paper. Spy: wet lino ink rolled on. Solo: matches laid side by side. */
+.c-gossip i { left: -6%; width: 112%; height: 17%; } .c-gossip i:nth-child(3n+1) { background: #d93a2c; } .c-gossip i:nth-child(3n+2) { background: #ffd23f; } .c-gossip i:nth-child(3n) { background: #fff8e6; }
+.c-spy i { background: #0b3a22; border-bottom: 9px solid #14170f; } .c-spy i:nth-child(3n) { background: #a5241a; }
+.c-solo i { background: linear-gradient(90deg, #e5402c 0 9%, #f0c98a 9%); border-bottom: 10px solid #0b3a92; } .c-solo i:nth-child(even) { background: linear-gradient(90deg, #f0c98a 0 91%, #e5402c 91%); }

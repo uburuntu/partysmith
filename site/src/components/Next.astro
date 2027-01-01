@@ -1,0 +1,6 @@
+---
+import { PLAY } from "../data/play.ts";
+interface Props { title?: string }
+const { title = "Try it with your own people" } = Astro.props;
+---
+<section class="next"><h2>{title}</h2><p>A TV and the phones your guests have anyway. Free for friends.</p><p class="row">{PLAY && <a class="btn" href="/play">Play tonight</a>}<a class:list={["btn", { soft: PLAY }]} href="/start">Make your own</a></p></section>

@@ -1,0 +1,6 @@
+---
+import Page from "../../layouts/Page.astro"; import { GUIDES } from "../../data/guides.ts"; import { LISTS } from "../../data/lists.ts";
+---
+<Page title="Guides for a game night: TV, phones, big groups, own questions" about="Short guides for hosts: connecting phones and a TV, playing without internet, games for 24 people, a quiz about a friend, and letting an AI agent do the work." plain>
+<div class="text"><h1>Guides</h1><p class="lede">One question each, answered by people who have stood in front of a black TV with fifteen guests behind them.</p><ul>{GUIDES.map((g) => <li><a href={`/guides/${g.slug}`}><b>{g.short}</b></a><br>{g.about}</li>)}</ul><h2>Ready lists</h2><p>Questions and words from our games, for pen and paper too.</p><ul>{LISTS.map((l) => <li><a href={`/lists/${l.slug}`}>{l.title}</a></li>)}</ul></div>
+</Page>

@@ -1,0 +1,788 @@
+{
+ "questions": [
+  {
+   "text": "Name something people always forget to pack",
+   "same": [
+    [
+     "phone charger",
+     "charger",
+     "charging cable"
+    ],
+    [
+     "toothbrush",
+     "tooth brush"
+    ],
+    [
+     "underwear",
+     "pants",
+     "knickers"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you find at the back of the fridge",
+   "same": [
+    [
+     "mould",
+     "mold",
+     "something mouldy"
+    ],
+    [
+     "mustard",
+     "old mustard"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people do when nobody is watching",
+   "same": [
+    [
+     "pick nose",
+     "picking nose",
+     "nose picking"
+    ],
+    [
+     "dance",
+     "dancing"
+    ],
+    [
+     "sing",
+     "singing"
+    ]
+   ]
+  },
+  {
+   "text": "Name a reason to leave a party early",
+   "same": [
+    [
+     "babysitter",
+     "kids",
+     "children"
+    ],
+    [
+     "tired",
+     "sleepy",
+     "bed"
+    ],
+    [
+     "work",
+     "early start"
+    ]
+   ]
+  },
+  {
+   "text": "Name something that is always sticky",
+   "same": [
+    [
+     "honey",
+     "jam"
+    ],
+    [
+     "tape",
+     "glue"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you shout at the television",
+   "same": [
+    [
+     "referee",
+     "ref"
+    ]
+   ]
+  },
+  {
+   "text": "Name an excuse for being late",
+   "same": [
+    [
+     "traffic",
+     "traffic jam"
+    ],
+    [
+     "overslept",
+     "alarm",
+     "slept in"
+    ],
+    [
+     "train",
+     "bus",
+     "public transport"
+    ]
+   ]
+  },
+  {
+   "text": "Name something grandparents always have",
+   "same": [
+    [
+     "sweets",
+     "candy",
+     "biscuits"
+    ],
+    [
+     "glasses",
+     "reading glasses"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people lie about"
+  },
+  {
+   "text": "Name a food that is impossible to eat neatly",
+   "same": [
+    [
+     "spaghetti",
+     "pasta"
+    ],
+    [
+     "burger",
+     "hamburger"
+    ],
+    [
+     "ribs",
+     "chicken wings",
+     "wings"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you would save from a flood",
+   "same": [
+    [
+     "photos",
+     "photo album",
+     "pictures"
+    ],
+    [
+     "phone",
+     "mobile"
+    ],
+    [
+     "pet",
+     "cat",
+     "dog"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people collect",
+   "same": [
+    [
+     "fridge magnets",
+     "magnets"
+    ]
+   ]
+  },
+  {
+   "text": "Name an animal you would not want in your bed",
+   "same": [
+    [
+     "crocodile",
+     "alligator"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you can never find when you need it",
+   "same": [
+    [
+     "phone",
+     "mobile"
+    ],
+    [
+     "remote",
+     "remote control"
+    ]
+   ]
+  },
+  {
+   "text": "Name something that wakes you up at night",
+   "same": [
+    [
+     "baby",
+     "children",
+     "kids"
+    ],
+    [
+     "toilet",
+     "needing the toilet",
+     "bladder"
+    ],
+    [
+     "snoring",
+     "partner snoring"
+    ]
+   ]
+  },
+  {
+   "text": "Name a job you would do for one day only",
+   "same": [
+    [
+     "president",
+     "prime minister"
+    ]
+   ]
+  },
+  {
+   "text": "Name something everybody does at the beach",
+   "same": [
+    [
+     "swim",
+     "swimming"
+    ],
+    [
+     "sunbathe",
+     "sunbathing",
+     "tan"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you would find in a magician's pocket",
+   "same": [
+    [
+     "cards",
+     "playing cards"
+    ],
+    [
+     "wand",
+     "magic wand"
+    ]
+   ]
+  },
+  {
+   "text": "Name a sound that annoys everybody",
+   "same": [
+    [
+     "drill",
+     "drilling"
+    ],
+    [
+     "alarm",
+     "alarm clock"
+    ],
+    [
+     "chewing",
+     "loud chewing"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people buy and never use",
+   "same": [
+    [
+     "gym membership",
+     "exercise bike",
+     "treadmill"
+    ],
+    [
+     "juicer",
+     "bread maker"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you need for a perfect breakfast",
+   "same": [
+    [
+     "eggs",
+     "egg"
+    ],
+    [
+     "toast",
+     "bread"
+    ]
+   ]
+  },
+  {
+   "text": "Name a reason to call the neighbours",
+   "same": [
+    [
+     "noise",
+     "loud music"
+    ],
+    [
+     "parcel",
+     "package",
+     "delivery"
+    ]
+   ]
+  },
+  {
+   "text": "Name something that gets better with age",
+   "same": [
+    [
+     "people",
+     "us",
+     "me"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you would never lend to a friend",
+   "same": [
+    [
+     "underwear",
+     "pants"
+    ]
+   ]
+  },
+  {
+   "text": "Name something children ask for in a shop",
+   "same": [
+    [
+     "sweets",
+     "candy",
+     "chocolate"
+    ],
+    [
+     "toy",
+     "toys"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you see at every wedding",
+   "same": [
+    [
+     "cake",
+     "wedding cake"
+    ],
+    [
+     "drunk uncle",
+     "drunk people"
+    ]
+   ]
+  },
+  {
+   "text": "Name a thing you do with your phone in the toilet",
+   "same": [
+    [
+     "scroll",
+     "social media",
+     "instagram"
+    ],
+    [
+     "games",
+     "play games"
+    ]
+   ]
+  },
+  {
+   "text": "Name something that is always too short",
+   "same": [
+    [
+     "holiday",
+     "vacation",
+     "weekend"
+    ],
+    [
+     "sleep",
+     "night"
+    ]
+   ]
+  },
+  {
+   "text": "Name something a pirate says",
+   "same": [
+    [
+     "arr",
+     "arrr",
+     "arrgh"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you put on a pizza",
+   "same": [
+    [
+     "pepperoni",
+     "salami"
+    ],
+    [
+     "mushrooms",
+     "mushroom"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people do on a long flight",
+   "same": [
+    [
+     "film",
+     "movie",
+     "watch films"
+    ]
+   ]
+  },
+  {
+   "text": "Name something in every school bag",
+   "same": [
+    [
+     "pen",
+     "pencil"
+    ],
+    [
+     "book",
+     "books",
+     "notebook"
+    ]
+   ]
+  },
+  {
+   "text": "Name the first thing you do in the morning",
+   "same": [
+    [
+     "phone",
+     "check phone"
+    ],
+    [
+     "toilet",
+     "pee"
+    ],
+    [
+     "coffee",
+     "make coffee"
+    ],
+    [
+     "snooze",
+     "turn off alarm"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people are afraid of",
+   "same": [
+    [
+     "spiders",
+     "spider"
+    ],
+    [
+     "dark",
+     "darkness"
+    ],
+    [
+     "death",
+     "dying"
+    ]
+   ]
+  },
+  {
+   "text": "Name a place where you have to be quiet",
+   "same": [
+    [
+     "cinema",
+     "theatre"
+    ]
+   ]
+  },
+  {
+   "text": "Name something that smells better than it tastes",
+   "same": [
+    [
+     "vanilla",
+     "vanilla extract"
+    ],
+    [
+     "perfume",
+     "soap"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you can do with one hand"
+  },
+  {
+   "text": "Name something you would bring to a desert island",
+   "same": [
+    [
+     "phone",
+     "mobile"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people do when they are bored",
+   "same": [
+    [
+     "eat",
+     "snack"
+    ],
+    [
+     "phone",
+     "scroll"
+    ]
+   ]
+  },
+  {
+   "text": "Name a superpower everybody wants",
+   "same": [
+    [
+     "fly",
+     "flying"
+    ],
+    [
+     "invisible",
+     "invisibility"
+    ],
+    [
+     "read minds",
+     "mind reading"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you should never do in a lift",
+   "same": [
+    [
+     "fart",
+     "farting"
+    ],
+    [
+     "jump",
+     "jumping"
+    ]
+   ]
+  },
+  {
+   "text": "Name something that always breaks at the worst moment",
+   "same": [
+    [
+     "phone",
+     "mobile"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people say to a dog",
+   "same": [
+    [
+     "good boy",
+     "good girl",
+     "good dog"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you would find under a sofa",
+   "same": [
+    [
+     "coins",
+     "money"
+    ],
+    [
+     "socks",
+     "sock"
+    ],
+    [
+     "crumbs",
+     "food"
+    ]
+   ]
+  },
+  {
+   "text": "Name something that takes longer than you think",
+   "same": [
+    [
+     "cooking",
+     "dinner"
+    ],
+    [
+     "diy",
+     "ikea furniture",
+     "assembling furniture"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people pretend to like",
+   "same": [
+    [
+     "presents",
+     "gifts",
+     "gift"
+    ],
+    [
+     "work",
+     "job",
+     "boss"
+    ]
+   ]
+  },
+  {
+   "text": "Name an animal that would make a terrible driver",
+   "same": [
+    [
+     "sloth",
+     "snail"
+    ],
+    [
+     "fish",
+     "goldfish"
+    ]
+   ]
+  },
+  {
+   "text": "Name something everybody borrows and nobody returns",
+   "same": [
+    [
+     "pen",
+     "pens"
+    ],
+    [
+     "book",
+     "books"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you would do with a million",
+   "same": [
+    [
+     "house",
+     "buy a house"
+    ],
+    [
+     "travel",
+     "holiday"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people do in front of a mirror",
+   "same": [
+    [
+     "make-up",
+     "makeup"
+    ],
+    [
+     "hair",
+     "comb hair"
+    ],
+    [
+     "dance",
+     "pose"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you never want to hear from a dentist",
+   "same": [
+    [
+     "hurt",
+     "this will hurt"
+    ]
+   ]
+  },
+  {
+   "text": "Name a dance everybody knows"
+  },
+  {
+   "text": "Name something that melts",
+   "same": [
+    [
+     "ice",
+     "ice cream"
+    ],
+    [
+     "butter",
+     "cheese"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you can hear in a forest",
+   "same": [
+    [
+     "birds",
+     "bird"
+    ],
+    [
+     "wolf",
+     "wolves"
+    ]
+   ]
+  },
+  {
+   "text": "Name something at every birthday party",
+   "same": [
+    [
+     "cake",
+     "birthday cake"
+    ],
+    [
+     "balloons",
+     "balloon"
+    ],
+    [
+     "presents",
+     "gifts"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you do before guests arrive",
+   "same": [
+    [
+     "clean",
+     "tidy",
+     "tidy up",
+     "cleaning"
+    ],
+    [
+     "cook",
+     "cooking"
+    ]
+   ]
+  },
+  {
+   "text": "Name something you would not want to find in your soup",
+   "same": [
+    [
+     "fly",
+     "insect",
+     "bug"
+    ]
+   ]
+  },
+  {
+   "text": "Name something that is hard to fold",
+   "same": [
+    [
+     "fitted sheet",
+     "bed sheet",
+     "sheet",
+     "sheets"
+    ]
+   ]
+  },
+  {
+   "text": "Name something people do on the sofa",
+   "same": [
+    [
+     "sleep",
+     "nap"
+    ],
+    [
+     "tv",
+     "watch tv",
+     "watch television"
+    ]
+   ]
+  },
+  {
+   "text": "Name a good name for a goose",
+   "same": [
+    [
+     "gary",
+     "gerald"
+    ],
+    [
+     "goosey",
+     "lucy"
+    ]
+   ]
+  }
+ ]
+}

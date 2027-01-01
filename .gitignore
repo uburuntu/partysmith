@@ -1,0 +1,16 @@
+node_modules
+/dist
+/data
+/tmp
+.DS_Store
+art/raw/*.log
+voices/*/clips
+*.tgz
+films/*/renders
+films/*/out/*.mp4
+!films/*/out/*.web.mp4
+films/*/assets/clips
+art/raw/*.before.png
+films/*/.hyperframes
+films/*/.thumbnails
+.wrangler

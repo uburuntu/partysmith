@@ -1,0 +1,26 @@
+---
+// The reactions from the game, for the visitor to play with. Hold one.
+import Pic from "./Pic.astro";
+const names = { heart: "Heart", laugh: "Laugh", clap: "Clap", fire: "Fire", wow: "Wow", party: "Party" };
+---
+<div class="reacts js-only" id="reacts" role="group" aria-label="Reactions, just for fun">{Object.entries(names).map(([n, label]) => <button type="button" data-r={n} aria-label={label}><Pic name={`r-${n}`} alt="" sizes="66px" /></button>)}</div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<script>
+  const sky = document.getElementById("sky")!, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fly = (n: string, k: number, s: number, x: number, y: number) => {
+    if (still) return;
+    const i = new Image(); i.src = `/img/r1/${n}.${k}.webp`; i.style.cssText = `left:${Math.max(0, Math.min(x, innerWidth - 84 * s))}px;bottom:${innerHeight - y}px;width:${84 * s}px;animation-duration:${2.6 + s * 0.7}s`; if (Math.random() < 0.5) i.className = "l";
+    sky.append(i); i.onanimationend = () => i.remove(); while (sky.children.length > 50) sky.firstChild!.remove();
+  };
+  document.querySelectorAll<HTMLButtonElement>("#reacts button").forEach((b) => {
+    const n = b.dataset.r!, pic = b.querySelector("img")!; let k = 1, from = 0, raf = 0;
+    const size = () => 1 + 2.4 * Math.min(Math.max((performance.now() - from - 180) / 1400, 0), 1);
+    const send = () => { const s = size(), r = b.getBoundingClientRect(); cancelAnimationFrame(raf); from = 0; pic.style.transform = ""; fly(n, k, s, r.left + r.width / 2 - 42 * s + (Math.random() - 0.5) * 90, r.bottom); navigator.vibrate?.(s > 3 ? [20, 30, 90] : 12); k = ((k + Math.floor(Math.random() * 4)) % 5) + 1; };
+    const grow = () => { const s = size(); pic.style.transform = `translateY(${-24 * (s - 1)}px) scale(${s})`; if (s >= 3.4) send(); else raf = requestAnimationFrame(grow); };
+    b.addEventListener("pointerdown", (e) => { if (e.button) return; b.setPointerCapture(e.pointerId); from = performance.now(); grow(); });
+    b.addEventListener("pointerup", () => { if (from) send(); }); b.addEventListener("pointercancel", () => { cancelAnimationFrame(raf); from = 0; pic.style.transform = ""; });
+    b.addEventListener("click", (e) => { if (!e.detail) { from = performance.now(); send(); } }); b.addEventListener("contextmenu", (e) => e.preventDefault());
+  });
+  // The room laughs along.
+  addEventListener("laugh", () => { const r = document.getElementById("reacts")!.getBoundingClientRect(); for (let i = 0; i < 6; i++) setTimeout(() => fly(i % 2 ? "clap" : "laugh", (i % 5) + 1, 0.7 + Math.random() * 0.6, i % 2 ? Math.random() * 30 : innerWidth - 110 - Math.random() * 30, Math.min(r.bottom, innerHeight)), i * 130); });
+</script>

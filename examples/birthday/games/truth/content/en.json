@@ -1,0 +1,13 @@
+{
+  "about": "Anna",
+  "facts": [
+    { "text": "Anna once missed a flight because she was in the wrong country", "true": true, "story": "Right airport name, wrong Frankfurt. She sent a postcard." },
+    { "text": "Anna has been on television", "true": true, "story": "Four seconds, weather report, holding a melting ice cream." },
+    { "text": "Anna can play the trumpet", "true": false, "story": "She owns one. The neighbours asked her to stop there." },
+    { "text": "Anna failed her first driving test in the car park", "true": true, "story": "Before the engine was on." },
+    { "text": "Anna was named after a boat", "true": false, "story": "The boat was named after her, and it sank." },
+    { "text": "Anna finishes a crossword every morning", "true": false, "story": "One. In 2011. It is framed." },
+    { "text": "Anna taught her parrot to answer the phone", "true": true, "story": "It said no to everything, and the calls stopped." },
+    { "text": "Anna is afraid of geese", "true": true, "story": "So are the geese." }
+  ]
+}

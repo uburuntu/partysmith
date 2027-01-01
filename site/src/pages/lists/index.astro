@@ -1,0 +1,6 @@
+---
+import Page from "../../layouts/Page.astro"; import { LISTS } from "../../data/lists.ts";
+---
+<Page title="Free lists of party game questions, words and ideas" about="Most-likely-to questions, charades words, quiz questions with answers, drawing ideas and more: the material of our games, free to read and use at your party." plain>
+<div class="text"><h1>Questions and words</h1><p class="lede">This is what our games play with. Use it at your party with pen and paper, or let the TV do the work.</p><ul>{LISTS.map((l) => <li><a href={`/lists/${l.slug}`}><b>{l.title}</b></a><br>{l.about}</li>)}</ul></div>
+</Page>

@@ -1,0 +1,1384 @@
+{
+ "categories": [
+  {
+   "name": "Animals",
+   "questions": [
+    {
+     "level": 1,
+     "q": "How many legs does a spider have?",
+     "right": "8",
+     "wrong": [
+      "6",
+      "10",
+      "12"
+     ],
+     "about": "Insects have six. Spiders are not insects, they just get blamed like one."
+    },
+    {
+     "level": 1,
+     "q": "What is a group of lions called?",
+     "right": "A pride",
+     "wrong": [
+      "A gang",
+      "A roar",
+      "A mane"
+     ],
+     "about": "A group of flamingos is even better: a flamboyance."
+    },
+    {
+     "level": 1,
+     "q": "Which animal is the tallest?",
+     "right": "Giraffe",
+     "wrong": [
+      "Elephant",
+      "Ostrich",
+      "Camel"
+     ],
+     "about": "A newborn giraffe is already taller than most adults."
+    },
+    {
+     "level": 2,
+     "q": "Which bird lays the largest egg?",
+     "right": "Ostrich",
+     "wrong": [
+      "Emu",
+      "Albatross",
+      "Swan"
+     ],
+     "about": "One of them makes about two dozen chicken eggs' worth of omelette."
+    },
+    {
+     "level": 2,
+     "q": "How many hearts does an octopus have?",
+     "right": "3",
+     "wrong": [
+      "1",
+      "2",
+      "8"
+     ],
+     "about": "Two are for the gills and one is for everything else."
+    },
+    {
+     "level": 2,
+     "q": "What do pandas mostly eat?",
+     "right": "Bamboo",
+     "wrong": [
+      "Eucalyptus",
+      "Fish",
+      "Honey"
+     ],
+     "about": "They can eat well over ten kilos of it in a day."
+    },
+    {
+     "level": 2,
+     "q": "Which is the largest animal that has ever lived?",
+     "right": "Blue whale",
+     "wrong": [
+      "Megalodon",
+      "Diplodocus",
+      "African elephant"
+     ],
+     "about": "Its heart alone weighs about as much as a piano."
+    },
+    {
+     "level": 3,
+     "q": "Which mammal can truly fly?",
+     "right": "Bat",
+     "wrong": [
+      "Flying squirrel",
+      "Sugar glider",
+      "Lemur"
+     ],
+     "about": "The others only glide, however confident they look."
+    },
+    {
+     "level": 3,
+     "q": "What colour is a hippo's milk, whatever the internet says?",
+     "right": "White",
+     "wrong": [
+      "Pink",
+      "Green",
+      "Blue"
+     ],
+     "about": "The pink milk story mixes it up with the hippo's red sweat."
+    },
+    {
+     "level": 3,
+     "q": "Which animal sleeps standing up most of the time?",
+     "right": "Horse",
+     "wrong": [
+      "Dog",
+      "Bear",
+      "Rabbit"
+     ],
+     "about": "Its legs can lock, so the muscles get a rest."
+    }
+   ]
+  },
+  {
+   "name": "Food",
+   "questions": [
+    {
+     "level": 1,
+     "q": "What is the main ingredient of guacamole?",
+     "right": "Avocado",
+     "wrong": [
+      "Peas",
+      "Lime",
+      "Cucumber"
+     ],
+     "about": "The rest is there to argue about."
+    },
+    {
+     "level": 1,
+     "q": "Which country gave us sushi?",
+     "right": "Japan",
+     "wrong": [
+      "China",
+      "Thailand",
+      "South Korea"
+     ],
+     "about": "It began as a way to keep fish from going off."
+    },
+    {
+     "level": 1,
+     "q": "What is hummus made from?",
+     "right": "Chickpeas",
+     "wrong": [
+      "Lentils",
+      "Beans",
+      "Potatoes"
+     ],
+     "about": "With sesame paste, lemon, garlic and far too much bread."
+    },
+    {
+     "level": 2,
+     "q": "Which nut is marzipan made from?",
+     "right": "Almond",
+     "wrong": [
+      "Walnut",
+      "Hazelnut",
+      "Cashew"
+     ],
+     "about": "And sugar. Mostly sugar."
+    },
+    {
+     "level": 2,
+     "q": "What gives carrots their colour?",
+     "right": "Beta-carotene",
+     "wrong": [
+      "Chlorophyll",
+      "Iron",
+      "Caramel"
+     ],
+     "about": "Eat enough of it and your hands really can turn orange."
+    },
+    {
+     "level": 2,
+     "q": "Which spice is usually the most expensive by weight?",
+     "right": "Saffron",
+     "wrong": [
+      "Vanilla",
+      "Cardamom",
+      "Cinnamon"
+     ],
+     "about": "It is picked by hand, three threads from each flower."
+    },
+    {
+     "level": 2,
+     "q": "What is the traditional soup gazpacho like?",
+     "right": "Cold",
+     "wrong": [
+      "Sweet",
+      "Frozen",
+      "Fizzy"
+     ],
+     "about": "Sending it back to be heated up is a classic tourist moment."
+    },
+    {
+     "level": 3,
+     "q": "Which fruit has its seeds on the outside?",
+     "right": "Strawberry",
+     "wrong": [
+      "Raspberry",
+      "Kiwi",
+      "Fig"
+     ],
+     "about": "Each of those \"seeds\" is a tiny fruit of its own."
+    },
+    {
+     "level": 3,
+     "q": "Where were croissants' ancestors, the kipferl, baked?",
+     "right": "Austria",
+     "wrong": [
+      "France",
+      "Turkey",
+      "Belgium"
+     ],
+     "about": "Paris fell in love with them in the nineteenth century."
+    },
+    {
+     "level": 3,
+     "q": "What is tofu made from?",
+     "right": "Soya beans",
+     "wrong": [
+      "Rice",
+      "Milk",
+      "Chickpeas"
+     ],
+     "about": "The process is surprisingly close to making cheese."
+    }
+   ]
+  },
+  {
+   "name": "Around the world",
+   "questions": [
+    {
+     "level": 1,
+     "q": "What is the capital of Australia?",
+     "right": "Canberra",
+     "wrong": [
+      "Sydney",
+      "Melbourne",
+      "Perth"
+     ],
+     "about": "It was built because Sydney and Melbourne could not agree."
+    },
+    {
+     "level": 1,
+     "q": "Which is the largest country by area?",
+     "right": "Russia",
+     "wrong": [
+      "Canada",
+      "China",
+      "Brazil"
+     ],
+     "about": "It stretches across eleven time zones."
+    },
+    {
+     "level": 1,
+     "q": "In which city is the Colosseum?",
+     "right": "Rome",
+     "wrong": [
+      "Athens",
+      "Naples",
+      "Florence"
+     ],
+     "about": "It once held more than fifty thousand people, and no toilets worth mentioning."
+    },
+    {
+     "level": 2,
+     "q": "Which river flows through Paris?",
+     "right": "The Seine",
+     "wrong": [
+      "The Loire",
+      "The Rhine",
+      "The Danube"
+     ],
+     "about": "The Olympic opening ceremony of 2024 sailed down it."
+    },
+    {
+     "level": 2,
+     "q": "Which country has the most pyramids?",
+     "right": "Sudan",
+     "wrong": [
+      "Egypt",
+      "Mexico",
+      "Peru"
+     ],
+     "about": "They are smaller than the Egyptian ones, but there are more of them."
+    },
+    {
+     "level": 2,
+     "q": "What is the smallest country in the world?",
+     "right": "Vatican City",
+     "wrong": [
+      "Monaco",
+      "San Marino",
+      "Malta"
+     ],
+     "about": "You could walk across it in about twenty minutes."
+    },
+    {
+     "level": 2,
+     "q": "Which city stands on two continents?",
+     "right": "Istanbul",
+     "wrong": [
+      "Cairo",
+      "Moscow",
+      "Athens"
+     ],
+     "about": "You can have breakfast in Europe and lunch in Asia."
+    },
+    {
+     "level": 3,
+     "q": "Which country has the longest coastline?",
+     "right": "Canada",
+     "wrong": [
+      "Australia",
+      "Indonesia",
+      "Norway"
+     ],
+     "about": "Walking it would take you several years."
+    },
+    {
+     "level": 3,
+     "q": "What is the currency of Switzerland?",
+     "right": "Franc",
+     "wrong": [
+      "Euro",
+      "Krone",
+      "Mark"
+     ],
+     "about": "One of its coins has hardly changed since 1879."
+    },
+    {
+     "level": 3,
+     "q": "Which desert is the largest in the world?",
+     "right": "Antarctica",
+     "wrong": [
+      "Sahara",
+      "Gobi",
+      "Arabian"
+     ],
+     "about": "A desert only has to be dry. It can be freezing too."
+    }
+   ]
+  },
+  {
+   "name": "Science",
+   "questions": [
+    {
+     "level": 1,
+     "q": "What is water made of?",
+     "right": "Hydrogen and oxygen",
+     "wrong": [
+      "Oxygen and salt",
+      "Carbon and hydrogen",
+      "Nitrogen and oxygen"
+     ],
+     "about": "Two parts to one, and always wet."
+    },
+    {
+     "level": 1,
+     "q": "Which planet is known as the red planet?",
+     "right": "Mars",
+     "wrong": [
+      "Venus",
+      "Jupiter",
+      "Mercury"
+     ],
+     "about": "It is red because it is, quite simply, rusty."
+    },
+    {
+     "level": 1,
+     "q": "How many bones does an adult have?",
+     "right": "206",
+     "wrong": [
+      "106",
+      "306",
+      "406"
+     ],
+     "about": "Babies have more. Some of them grow together."
+    },
+    {
+     "level": 2,
+     "q": "What is the hardest natural material?",
+     "right": "Diamond",
+     "wrong": [
+      "Granite",
+      "Steel",
+      "Quartz"
+     ],
+     "about": "And it is made of the same stuff as the lead in a pencil."
+    },
+    {
+     "level": 2,
+     "q": "Which gas do plants take in?",
+     "right": "Carbon dioxide",
+     "wrong": [
+      "Oxygen",
+      "Nitrogen",
+      "Helium"
+     ],
+     "about": "They give us oxygen in return, which is rather decent of them."
+    },
+    {
+     "level": 2,
+     "q": "At what temperature are Celsius and Fahrenheit the same?",
+     "right": "-40",
+     "wrong": [
+      "0",
+      "-100",
+      "32"
+     ],
+     "about": "Forty below is forty below in any language."
+    },
+    {
+     "level": 2,
+     "q": "What does a seismograph measure?",
+     "right": "Earthquakes",
+     "wrong": [
+      "Wind",
+      "Sound",
+      "Rain"
+     ],
+     "about": "The idea is old: China had an earthquake detector in the year 132."
+    },
+    {
+     "level": 3,
+     "q": "How long does sunlight take to reach the Earth?",
+     "right": "About 8 minutes",
+     "wrong": [
+      "About 1 second",
+      "About 1 hour",
+      "About 1 day"
+     ],
+     "about": "So you always see the Sun as it was eight minutes ago."
+    },
+    {
+     "level": 3,
+     "q": "Which metal is liquid at room temperature?",
+     "right": "Mercury",
+     "wrong": [
+      "Lead",
+      "Tin",
+      "Aluminium"
+     ],
+     "about": "That is why it used to live in thermometers."
+    },
+    {
+     "level": 3,
+     "q": "What is the largest organ of the human body?",
+     "right": "Skin",
+     "wrong": [
+      "Liver",
+      "Lungs",
+      "Brain"
+     ],
+     "about": "It weighs several kilos, and you are wearing it right now."
+    }
+   ]
+  },
+  {
+   "name": "Films",
+   "questions": [
+    {
+     "level": 1,
+     "q": "In which film does a shark terrorise Amity Island?",
+     "right": "Jaws",
+     "wrong": [
+      "Titanic",
+      "Piranha",
+      "The Meg"
+     ],
+     "about": "The mechanical shark kept breaking, so we rarely see it. It worked."
+    },
+    {
+     "level": 1,
+     "q": "Who lives in a pineapple under the sea?",
+     "right": "SpongeBob SquarePants",
+     "wrong": [
+      "Nemo",
+      "Ariel",
+      "Patrick Star"
+     ],
+     "about": "Patrick lives under a rock, right next door."
+    },
+    {
+     "level": 1,
+     "q": "What is the name of the cowboy in Toy Story?",
+     "right": "Woody",
+     "wrong": [
+      "Buzz",
+      "Rex",
+      "Andy"
+     ],
+     "about": "Look at the sole of his boot: that is where Andy's name is."
+    },
+    {
+     "level": 2,
+     "q": "What does E.T. want to do?",
+     "right": "Phone home",
+     "wrong": [
+      "Eat cake",
+      "See the sea",
+      "Learn to drive"
+     ],
+     "about": "He manages it with a record player and an umbrella."
+    },
+    {
+     "level": 2,
+     "q": "Which film has the line \"I'll be back\"?",
+     "right": "The Terminator",
+     "wrong": [
+      "RoboCop",
+      "Rocky",
+      "Die Hard"
+     ],
+     "about": "Schwarzenegger wanted to say \"I will be back\". He lost that argument."
+    },
+    {
+     "level": 2,
+     "q": "How many dwarfs does Snow White meet?",
+     "right": "7",
+     "wrong": [
+      "5",
+      "6",
+      "9"
+     ],
+     "about": "Dopey is the one without a beard."
+    },
+    {
+     "level": 2,
+     "q": "What colour pill does Neo take in The Matrix?",
+     "right": "Red",
+     "wrong": [
+      "Blue",
+      "Green",
+      "Yellow"
+     ],
+     "about": "The blue one would have made a much shorter film."
+    },
+    {
+     "level": 3,
+     "q": "Which film won eleven Oscars in 1998?",
+     "right": "Titanic",
+     "wrong": [
+      "Gladiator",
+      "Avatar",
+      "Braveheart"
+     ],
+     "about": "It shares the record with Ben-Hur and The Return of the King."
+    },
+    {
+     "level": 3,
+     "q": "What is the name of the kingdom in Frozen?",
+     "right": "Arendelle",
+     "wrong": [
+      "Corona",
+      "Genovia",
+      "Narnia"
+     ],
+     "about": "Corona is where Rapunzel comes from."
+    },
+    {
+     "level": 3,
+     "q": "Who directed Psycho and The Birds?",
+     "right": "Alfred Hitchcock",
+     "wrong": [
+      "Stanley Kubrick",
+      "Orson Welles",
+      "Steven Spielberg"
+     ],
+     "about": "He usually walks through his own films for a few seconds."
+    }
+   ]
+  },
+  {
+   "name": "Music",
+   "questions": [
+    {
+     "level": 1,
+     "q": "How many strings does a standard guitar have?",
+     "right": "6",
+     "wrong": [
+      "4",
+      "5",
+      "8"
+     ],
+     "about": "The bass usually has four."
+    },
+    {
+     "level": 1,
+     "q": "Which band sang Yellow Submarine?",
+     "right": "The Beatles",
+     "wrong": [
+      "Queen",
+      "ABBA",
+      "The Rolling Stones"
+     ],
+     "about": "Ringo sings it, and you can tell he is enjoying himself."
+    },
+    {
+     "level": 1,
+     "q": "Which country are ABBA from?",
+     "right": "Sweden",
+     "wrong": [
+      "Norway",
+      "Germany",
+      "Denmark"
+     ],
+     "about": "The name is made of their initials. It was also a brand of fish."
+    },
+    {
+     "level": 2,
+     "q": "Who was known as the King of Pop?",
+     "right": "Michael Jackson",
+     "wrong": [
+      "Elvis Presley",
+      "Prince",
+      "Stevie Wonder"
+     ],
+     "about": "Elvis was simply the King."
+    },
+    {
+     "level": 2,
+     "q": "How many keys does a full-size piano have?",
+     "right": "88",
+     "wrong": [
+      "66",
+      "77",
+      "100"
+     ],
+     "about": "Fifty-two white ones and thirty-six black ones."
+    },
+    {
+     "level": 2,
+     "q": "Which composer went on writing after losing his hearing?",
+     "right": "Beethoven",
+     "wrong": [
+      "Mozart",
+      "Bach",
+      "Chopin"
+     ],
+     "about": "He never heard his own Ninth Symphony."
+    },
+    {
+     "level": 2,
+     "q": "What instrument did Jimi Hendrix play?",
+     "right": "Guitar",
+     "wrong": [
+      "Drums",
+      "Piano",
+      "Saxophone"
+     ],
+     "about": "He was left-handed and turned the guitar upside down."
+    },
+    {
+     "level": 3,
+     "q": "How long did Mozart live?",
+     "right": "35 years",
+     "wrong": [
+      "55 years",
+      "65 years",
+      "75 years"
+     ],
+     "about": "He left more than six hundred works anyway."
+    },
+    {
+     "level": 3,
+     "q": "Which song contains the word Galileo five times?",
+     "right": "Bohemian Rhapsody",
+     "wrong": [
+      "Dancing Queen",
+      "Imagine",
+      "Hotel California"
+     ],
+     "about": "Nobody has ever sung it quietly."
+    },
+    {
+     "level": 3,
+     "q": "Which instrument belongs to the woodwind family?",
+     "right": "Saxophone",
+     "wrong": [
+      "Trumpet",
+      "Tuba",
+      "Trombone"
+     ],
+     "about": "It is made of brass, but it sings through a wooden reed."
+    }
+   ]
+  },
+  {
+   "name": "Inventions",
+   "questions": [
+    {
+     "level": 1,
+     "q": "What did the Wright brothers do first in 1903?",
+     "right": "Fly a powered aeroplane",
+     "wrong": [
+      "Drive a car",
+      "Make a phone call",
+      "Cross the Atlantic"
+     ],
+     "about": "The first flight lasted twelve seconds."
+    },
+    {
+     "level": 1,
+     "q": "What does the abbreviation www stand for?",
+     "right": "World Wide Web",
+     "wrong": [
+      "World Web Works",
+      "Wide World Wires",
+      "Web Without Wires"
+     ],
+     "about": "Saying it takes three times longer than saying the full name."
+    },
+    {
+     "level": 1,
+     "q": "What did Alexander Graham Bell patent in 1876?",
+     "right": "The telephone",
+     "wrong": [
+      "The doorbell",
+      "The radio",
+      "The light bulb"
+     ],
+     "about": "He wanted people to answer it with \"Ahoy\"."
+    },
+    {
+     "level": 2,
+     "q": "Which came first?",
+     "right": "Tin can",
+     "wrong": [
+      "Tin opener",
+      "Zip",
+      "Light bulb"
+     ],
+     "about": "For decades people opened tins with a hammer and chisel."
+    },
+    {
+     "level": 2,
+     "q": "What was the first toy advertised on television?",
+     "right": "Mr Potato Head",
+     "wrong": [
+      "Barbie",
+      "Lego",
+      "Yo-yo"
+     ],
+     "about": "At first you had to bring your own potato."
+    },
+    {
+     "level": 2,
+     "q": "What is Braille?",
+     "right": "Writing read by touch",
+     "wrong": [
+      "A kind of knot",
+      "Secret ink",
+      "Sign language"
+     ],
+     "about": "Louis Braille was fifteen when he invented it."
+    },
+    {
+     "level": 2,
+     "q": "What did John Logie Baird demonstrate in 1926?",
+     "right": "Television",
+     "wrong": [
+      "Radar",
+      "The fridge",
+      "The microwave"
+     ],
+     "about": "One of his first stars was a ventriloquist's dummy."
+    },
+    {
+     "level": 3,
+     "q": "What were the first frisbees at Yale reportedly made from?",
+     "right": "Pie tins",
+     "wrong": [
+      "Hubcaps",
+      "Dinner plates",
+      "Hats"
+     ],
+     "about": "They came from the Frisbie Pie Company."
+    },
+    {
+     "level": 3,
+     "q": "Which ancient people gave us concrete domes that still stand?",
+     "right": "Romans",
+     "wrong": [
+      "Vikings",
+      "Persians",
+      "Celts"
+     ],
+     "about": "The Pantheon's dome is almost two thousand years old."
+    },
+    {
+     "level": 3,
+     "q": "What was the first email about, according to its sender?",
+     "right": "He forgot",
+     "wrong": [
+      "A lunch invitation",
+      "A poem",
+      "A weather report"
+     ],
+     "about": "Ray Tomlinson said it was something like QWERTYUIOP."
+    }
+   ]
+  },
+  {
+   "name": "Words",
+   "questions": [
+    {
+     "level": 1,
+     "q": "What is the opposite of \"always\"?",
+     "right": "Never",
+     "wrong": [
+      "Often",
+      "Seldom",
+      "Maybe"
+     ],
+     "about": "Used mostly in arguments, along with \"always\"."
+    },
+    {
+     "level": 1,
+     "q": "Which letter is silent in the word \"knee\"?",
+     "right": "K",
+     "wrong": [
+      "N",
+      "E",
+      "None"
+     ],
+     "about": "In Old English people did pronounce it. K-nee."
+    },
+    {
+     "level": 1,
+     "q": "What do you call a word that reads the same backwards?",
+     "right": "Palindrome",
+     "wrong": [
+      "Anagram",
+      "Synonym",
+      "Acronym"
+     ],
+     "about": "Like \"racecar\", or \"was it a cat I saw\"."
+    },
+    {
+     "level": 2,
+     "q": "What does \"bonsai\" mean in Japanese, roughly?",
+     "right": "Planted in a tray",
+     "wrong": [
+      "Tiny tree",
+      "Green friend",
+      "Old garden"
+     ],
+     "about": "The tree is a perfectly normal one. It is the pot that is small."
+    },
+    {
+     "level": 2,
+     "q": "Which language has given English the word \"ketchup\", most likely?",
+     "right": "Chinese",
+     "wrong": [
+      "Italian",
+      "Spanish",
+      "Dutch"
+     ],
+     "about": "It began as a fish sauce without a single tomato."
+    },
+    {
+     "level": 2,
+     "q": "What does a lexicographer write?",
+     "right": "Dictionaries",
+     "wrong": [
+      "Maps",
+      "Music",
+      "Recipes"
+     ],
+     "about": "Samuel Johnson called the job harmless drudgery."
+    },
+    {
+     "level": 2,
+     "q": "What is a \"nom de plume\"?",
+     "right": "A pen name",
+     "wrong": [
+      "A feather hat",
+      "A dessert",
+      "A nickname for a cat"
+     ],
+     "about": "Mark Twain and Lewis Carroll both had one."
+    },
+    {
+     "level": 3,
+     "q": "What does the word \"karaoke\" mean?",
+     "right": "Empty orchestra",
+     "wrong": [
+      "Brave singer",
+      "Loud night",
+      "Happy voice"
+     ],
+     "about": "In many bars this is also a fair review."
+    },
+    {
+     "level": 3,
+     "q": "Which word comes from the Arabic for \"the reunion of broken parts\"?",
+     "right": "Algebra",
+     "wrong": [
+      "Alcohol",
+      "Almanac",
+      "Alcove"
+     ],
+     "about": "Students have suspected something like this for years."
+    },
+    {
+     "level": 3,
+     "q": "What is the dot over an i called?",
+     "right": "A tittle",
+     "wrong": [
+      "A jot",
+      "A speck",
+      "A pip"
+     ],
+     "about": "Hence \"to a tittle\", which is where \"to a T\" may come from."
+    }
+   ]
+  },
+  {
+   "name": "History",
+   "questions": [
+    {
+     "level": 1,
+     "q": "Who was the first person on the Moon?",
+     "right": "Neil Armstrong",
+     "wrong": [
+      "Buzz Aldrin",
+      "Yuri Gagarin",
+      "John Glenn"
+     ],
+     "about": "Aldrin followed about twenty minutes later."
+    },
+    {
+     "level": 1,
+     "q": "What was the Titanic?",
+     "right": "A ship",
+     "wrong": [
+      "A train",
+      "A hotel",
+      "An airship"
+     ],
+     "about": "There were three sisters: Olympic, Titanic and Britannic."
+    },
+    {
+     "level": 1,
+     "q": "Which wall came down in 1989?",
+     "right": "The Berlin Wall",
+     "wrong": [
+      "The Great Wall",
+      "Hadrian's Wall",
+      "The Wailing Wall"
+     ],
+     "about": "It opened partly because a spokesman misread his notes."
+    },
+    {
+     "level": 2,
+     "q": "Who was the longest-reigning British monarch?",
+     "right": "Elizabeth II",
+     "wrong": [
+      "Victoria",
+      "George III",
+      "Henry VIII"
+     ],
+     "about": "Seventy years, and fifteen prime ministers."
+    },
+    {
+     "level": 2,
+     "q": "What did Vikings probably not have on their helmets?",
+     "right": "Horns",
+     "wrong": [
+      "Iron",
+      "Nose guards",
+      "Leather"
+     ],
+     "about": "We owe the horns to nineteenth-century opera costumes."
+    },
+    {
+     "level": 2,
+     "q": "Which queen of Egypt was actually of Greek descent?",
+     "right": "Cleopatra",
+     "wrong": [
+      "Nefertiti",
+      "Hatshepsut",
+      "Isis"
+     ],
+     "about": "She lived closer to our time than to the building of the pyramids."
+    },
+    {
+     "level": 2,
+     "q": "What was given to Troy as a gift with a catch?",
+     "right": "A wooden horse",
+     "wrong": [
+      "A golden apple",
+      "A ship",
+      "A statue of Zeus"
+     ],
+     "about": "Always look inside large presents."
+    },
+    {
+     "level": 3,
+     "q": "How long did the shortest war in history last?",
+     "right": "About 40 minutes",
+     "wrong": [
+      "About 2 days",
+      "About 1 week",
+      "About 6 hours"
+     ],
+     "about": "Britain against Zanzibar in 1896. Hardly time for tea."
+    },
+    {
+     "level": 3,
+     "q": "Which city was buried by Vesuvius in the year 79?",
+     "right": "Pompeii",
+     "wrong": [
+      "Carthage",
+      "Sparta",
+      "Troy"
+     ],
+     "about": "Even the bread in the ovens was preserved."
+    },
+    {
+     "level": 3,
+     "q": "In which country were tea bricks once used as money?",
+     "right": "China",
+     "wrong": [
+      "England",
+      "Portugal",
+      "Egypt"
+     ],
+     "about": "You could pay with it, and then drink what was left."
+    }
+   ]
+  },
+  {
+   "name": "Sport",
+   "questions": [
+    {
+     "level": 1,
+     "q": "How many players does a football team have on the pitch?",
+     "right": "11",
+     "wrong": [
+      "9",
+      "10",
+      "12"
+     ],
+     "about": "Plus several million coaches in front of the television."
+    },
+    {
+     "level": 1,
+     "q": "In which sport do you need a shuttlecock?",
+     "right": "Badminton",
+     "wrong": [
+      "Squash",
+      "Cricket",
+      "Curling"
+     ],
+     "about": "The good ones are made of goose feathers."
+    },
+    {
+     "level": 1,
+     "q": "How many rings are there in the Olympic symbol?",
+     "right": "5",
+     "wrong": [
+      "4",
+      "6",
+      "7"
+     ],
+     "about": "One for each part of the world taking part."
+    },
+    {
+     "level": 2,
+     "q": "What is the distance of a marathon?",
+     "right": "42.195 km",
+     "wrong": [
+      "40 km",
+      "38.5 km",
+      "50 km"
+     ],
+     "about": "The last bit was added so that the race could finish at the royal box."
+    },
+    {
+     "level": 2,
+     "q": "What is a score of zero called in tennis?",
+     "right": "Love",
+     "wrong": [
+      "Nil",
+      "Duck",
+      "Blank"
+     ],
+     "about": "Nobody is quite sure why. It is not very romantic."
+    },
+    {
+     "level": 2,
+     "q": "In which sport can you score a strike and a spare?",
+     "right": "Bowling",
+     "wrong": [
+      "Baseball",
+      "Darts",
+      "Golf"
+     ],
+     "about": "Three strikes in a row are called a turkey."
+    },
+    {
+     "level": 2,
+     "q": "Which country has won the most football World Cups for men?",
+     "right": "Brazil",
+     "wrong": [
+      "Germany",
+      "Italy",
+      "Argentina"
+     ],
+     "about": "Five titles, the last one in 2002."
+    },
+    {
+     "level": 3,
+     "q": "In which sport do people sweep the ice with brooms?",
+     "right": "Curling",
+     "wrong": [
+      "Ice hockey",
+      "Bandy",
+      "Speed skating"
+     ],
+     "about": "The sweeping really does make the stone go further."
+    },
+    {
+     "level": 3,
+     "q": "What colour jersey does the leader of the Tour de France wear?",
+     "right": "Yellow",
+     "wrong": [
+      "Green",
+      "Red",
+      "White"
+     ],
+     "about": "The newspaper that started the race was printed on yellow paper."
+    },
+    {
+     "level": 3,
+     "q": "How long is an Olympic swimming pool?",
+     "right": "50 metres",
+     "wrong": [
+      "25 metres",
+      "75 metres",
+      "100 metres"
+     ],
+     "about": "It holds about two and a half million litres."
+    }
+   ]
+  },
+  {
+   "name": "Books",
+   "questions": [
+    {
+     "level": 1,
+     "q": "Who wrote Romeo and Juliet?",
+     "right": "William Shakespeare",
+     "wrong": [
+      "Charles Dickens",
+      "Oscar Wilde",
+      "Jane Austen"
+     ],
+     "about": "The whole love story takes less than a week."
+    },
+    {
+     "level": 1,
+     "q": "What is the name of Harry Potter's owl?",
+     "right": "Hedwig",
+     "wrong": [
+      "Errol",
+      "Hermes",
+      "Archimedes"
+     ],
+     "about": "In the films most owls playing her were male."
+    },
+    {
+     "level": 1,
+     "q": "What did the Very Hungry Caterpillar become?",
+     "right": "A butterfly",
+     "wrong": [
+      "A moth",
+      "A bee",
+      "A dragon"
+     ],
+     "about": "After one apple, two pears, a salami and some regret."
+    },
+    {
+     "level": 2,
+     "q": "Who wrote Murder on the Orient Express?",
+     "right": "Agatha Christie",
+     "wrong": [
+      "Arthur Conan Doyle",
+      "Ian Fleming",
+      "Dorothy Sayers"
+     ],
+     "about": "Only the Bible and Shakespeare have sold more copies than she has."
+    },
+    {
+     "level": 2,
+     "q": "At what address does Sherlock Holmes live?",
+     "right": "221B Baker Street",
+     "wrong": [
+      "10 Downing Street",
+      "4 Privet Drive",
+      "12 Abbey Road"
+     ],
+     "about": "The real building used to get letters asking for his help."
+    },
+    {
+     "level": 2,
+     "q": "How many days did Phileas Fogg take to go around the world?",
+     "right": "80",
+     "wrong": [
+      "60",
+      "100",
+      "365"
+     ],
+     "about": "He thought he was late. He had forgotten about time zones."
+    },
+    {
+     "level": 2,
+     "q": "Who falls down a rabbit hole?",
+     "right": "Alice",
+     "wrong": [
+      "Wendy",
+      "Dorothy",
+      "Matilda"
+     ],
+     "about": "The real Alice was ten when she first heard the story."
+    },
+    {
+     "level": 3,
+     "q": "What is the name of the whale hunter in Moby-Dick?",
+     "right": "Captain Ahab",
+     "wrong": [
+      "Captain Nemo",
+      "Captain Hook",
+      "Long John Silver"
+     ],
+     "about": "Nemo is the one with the submarine."
+    },
+    {
+     "level": 3,
+     "q": "In which book does the number 42 answer everything?",
+     "right": "The Hitchhiker's Guide",
+     "wrong": [
+      "Brave New World",
+      "Dune",
+      "1984"
+     ],
+     "about": "Finding out the actual question took rather longer."
+    },
+    {
+     "level": 3,
+     "q": "What did Mary Shelley write at the age of about eighteen?",
+     "right": "Frankenstein",
+     "wrong": [
+      "Dracula",
+      "Jane Eyre",
+      "The Time Machine"
+     ],
+     "about": "It began as a ghost story competition on a rainy holiday."
+    }
+   ]
+  },
+  {
+   "name": "Everyday mysteries",
+   "questions": [
+    {
+     "level": 1,
+     "q": "How many minutes are there in a day?",
+     "right": "1440",
+     "wrong": [
+      "1240",
+      "2400",
+      "3600"
+     ],
+     "about": "And still not enough of them."
+    },
+    {
+     "level": 1,
+     "q": "What happens to popcorn when it pops?",
+     "right": "Water inside turns to steam",
+     "wrong": [
+      "It catches fire",
+      "It melts",
+      "It freezes"
+     ],
+     "about": "The little shell holds on until it can't any more."
+    },
+    {
+     "level": 1,
+     "q": "How many sides does a stop sign have?",
+     "right": "8",
+     "wrong": [
+      "6",
+      "7",
+      "10"
+     ],
+     "about": "So that you recognise it even from behind."
+    },
+    {
+     "level": 2,
+     "q": "Why do onions make us cry?",
+     "right": "They release a gas",
+     "wrong": [
+      "They are too bright",
+      "They are salty",
+      "They absorb air"
+     ],
+     "about": "It turns into a mild acid in your eyes. Nothing personal."
+    },
+    {
+     "level": 2,
+     "q": "What is the little hole in an aeroplane window for?",
+     "right": "Balancing the pressure",
+     "wrong": [
+      "Letting in fresh air",
+      "Drainage",
+      "Emergency exits"
+     ],
+     "about": "It also stops the glass from steaming up."
+    },
+    {
+     "level": 2,
+     "q": "What does the button nobody reads, \"Scroll Lock\", belong to?",
+     "right": "A keyboard",
+     "wrong": [
+      "A car",
+      "A camera",
+      "A lift"
+     ],
+     "about": "Even people who know keyboards rarely know why it is still there."
+    },
+    {
+     "level": 2,
+     "q": "Which hand does the Statue of Liberty hold the torch in?",
+     "right": "Right",
+     "wrong": [
+      "Left",
+      "Both",
+      "Neither"
+     ],
+     "about": "The left one holds a tablet with a date on it."
+    },
+    {
+     "level": 3,
+     "q": "Roughly how many times does a person blink in a minute?",
+     "right": "15",
+     "wrong": [
+      "3",
+      "60",
+      "120"
+     ],
+     "about": "And now you are counting."
+    },
+    {
+     "level": 3,
+     "q": "What are the plastic tips of shoelaces called?",
+     "right": "Aglets",
+     "wrong": [
+      "Ferrules",
+      "Tassels",
+      "Toggles"
+     ],
+     "about": "Ferrule is the metal part that holds an eraser on a pencil."
+    },
+    {
+     "level": 3,
+     "q": "Why are manhole covers usually round?",
+     "right": "They can't fall in",
+     "wrong": [
+      "They are cheaper",
+      "They look nicer",
+      "Tradition"
+     ],
+     "about": "A square one turned sideways would drop straight down the hole."
+    }
+   ]
+  }
+ ]
+}

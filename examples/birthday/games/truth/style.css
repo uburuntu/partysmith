@@ -1,0 +1,10 @@
+/* A page from the family album. Every class starts with "tr-": all games share one stylesheet. */
+.g-truth { --bg: #2d5d7b; --ink: #fff8e7; --dim: rgba(255, 248, 231, .8); --accent: #ffc233; --on-accent: #1e2f3a; --card: #fff8e7; --card-ink: #1e2f3a; --display: "Lobster", serif; --radius: 10px; --card-shadow: 0 5px 0 #17384c; }
+.tr { width: 1640px; text-align: center; }
+.tr-n { font-size: 34px; font-weight: 800; color: var(--accent); }
+.tr-page { position: relative; margin: 20px auto 0; padding: 50px 80px; height: 430px; background: var(--card); color: var(--card-ink); box-shadow: 0 14px 0 #17384c; transform: rotate(-1deg); }
+.tr-text { height: 330px; font-family: var(--display); }
+.tr-stamp { position: absolute; right: -30px; bottom: -40px; padding: 6px 50px 14px; font: 400 130px/1.1 var(--display); color: #fff; transform: rotate(-9deg); animation: tr-hit .35s both; } .tr-yes { background: #2b8a5a; } .tr-no { background: #c43d3d; }
+@keyframes tr-hit { from { transform: rotate(-20deg) scale(2.6); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
+.tr-story { height: 100px; margin-top: 50px; font-size: 42px; font-weight: 700; } .tr-faces { display: flex; flex-wrap: wrap; justify-content: center; height: 150px; } .tr-faces .avatar { margin: 4px; animation: pop .3s both; }
+.tr-ask h2 { margin: 12px 0 24px; font-size: 27px; line-height: 1.25; text-align: center; }

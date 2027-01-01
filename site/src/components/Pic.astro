@@ -1,0 +1,9 @@
+---
+// A picture in the width the screen needs. `sizes` says how wide it is shown, in CSS terms.
+import PICS from "../data/pics.json";
+interface Props { name: string; alt: string; sizes: string; eager?: boolean; class?: string }
+const { name, alt, sizes, eager = false, class: c } = Astro.props, p = (PICS as unknown as Record<string, { w: number; h: number; webp: [number, string][]; avif?: [number, string][] }>)[name];
+if (!p) throw new Error(`There is no picture "${name}". Run site/images.py`);
+const set = (l: [number, string][]) => l.map(([w, f]) => `/img/${f} ${w}w`).join(", ");
+---
+<img src={`/img/${p.webp.at(-1)![1]}`} srcset={p.webp.length > 1 ? set(p.webp) : undefined} sizes={p.webp.length > 1 ? sizes : undefined} alt={alt} width={p.w} height={p.h} class={c} loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={eager ? "high" : undefined}>

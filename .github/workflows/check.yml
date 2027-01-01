@@ -1,0 +1,40 @@
+name: Check
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - name: The package works for a stranger
+        run: |
+          npm pack --silent --pack-destination /tmp
+          mkdir /tmp/tool && cd /tmp/tool && npm init -y >/dev/null && npm i --silent /tmp/partysmith-*.tgz
+          node node_modules/partysmith/bin/partysmith.js new /tmp/party
+          cd /tmp/party && npm pkg set dependencies.partysmith="file:$(ls /tmp/partysmith-*.tgz)" && npm i --silent
+          npx partysmith check
+          npx partysmith start --port 8790 & sleep 8
+          curl -fsS http://localhost:8790/healthz && curl -fsS http://localhost:8790/tv | grep -q "Our party"
+      - name: The image starts
+        run: |
+          docker build --build-arg CLIPS="" -t partysmith:ci .
+          docker run -d --name p --network none -v "$PWD/examples/birthday:/event:ro" partysmith:ci
+          sleep 8; docker exec p wget -qO- http://127.0.0.1:8787/healthz
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node site/check.ts # the examples on the site are real
+      - run: cd site && npm ci --no-audit --no-fund && npm run build

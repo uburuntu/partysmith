@@ -1,0 +1,5 @@
+{
+  "name": "partysmith-site", "private": true, "type": "module",
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": { "astro": "7.5.3", "@astrojs/sitemap": "3.7.8" }
+}

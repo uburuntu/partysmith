@@ -1,0 +1,64 @@
+{
+  "name": "partysmith",
+  "version": "0.1.0",
+  "description": "Make party games about your own friends: one big screen, phones as controllers, one small server",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Ramzan Bekbulatov (https://partysmith.app)",
+  "homepage": "https://partysmith.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uburuntu/partysmith.git"
+  },
+  "keywords": [
+    "party",
+    "games",
+    "jackbox",
+    "quiz",
+    "birthday",
+    "self-hosted",
+    "multiplayer",
+    "tv",
+    "agents"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "partysmith": "bin/partysmith.js"
+  },
+  "files": [
+    "bin",
+    "engine",
+    "games",
+    "examples",
+    "skills",
+    "docs",
+    "tools/play.mjs",
+    "voices/*/pack.json",
+    "voices/*/lines.json",
+    "AGENTS.md",
+    "ASSETS.md",
+    "tsconfig.json",
+    "!**/.DS_Store"
+  ],
+  "scripts": {
+    "dev": "node bin/partysmith.js dev",
+    "start": "node bin/partysmith.js start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "check": "npm run typecheck && npm test && node bin/partysmith.js check"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "ws": "8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/ws": "8.18.2",
+    "typescript": "5.9.3"
+  }
+}

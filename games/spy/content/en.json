@@ -1,0 +1,582 @@
+{
+ "topics": [
+  {
+   "name": "Animals",
+   "words": [
+    "elephant",
+    "giraffe",
+    "hedgehog",
+    "crocodile",
+    "penguin",
+    "kangaroo",
+    "camel",
+    "hamster",
+    "wolf",
+    "tortoise",
+    "squirrel",
+    "cow"
+   ]
+  },
+  {
+   "name": "Jobs",
+   "words": [
+    "chef",
+    "firefighter",
+    "dentist",
+    "teacher",
+    "pilot",
+    "hairdresser",
+    "police officer",
+    "programmer",
+    "taxi driver",
+    "actor",
+    "builder",
+    "postman"
+   ]
+  },
+  {
+   "name": "In the kitchen",
+   "words": [
+    "fridge",
+    "kettle",
+    "frying pan",
+    "grater",
+    "microwave",
+    "rolling pin",
+    "sieve",
+    "toaster",
+    "corkscrew",
+    "blender",
+    "oven glove",
+    "chopping board"
+   ]
+  },
+  {
+   "name": "Fruit",
+   "words": [
+    "apple",
+    "banana",
+    "orange",
+    "lemon",
+    "strawberry",
+    "pineapple",
+    "cherry",
+    "watermelon",
+    "grape",
+    "mango",
+    "pear",
+    "coconut"
+   ]
+  },
+  {
+   "name": "Vegetables",
+   "words": [
+    "carrot",
+    "potato",
+    "onion",
+    "cucumber",
+    "tomato",
+    "garlic",
+    "cabbage",
+    "pumpkin",
+    "pepper",
+    "beetroot",
+    "broccoli",
+    "peas"
+   ]
+  },
+  {
+   "name": "Sports",
+   "words": [
+    "football",
+    "tennis",
+    "swimming",
+    "boxing",
+    "golf",
+    "figure skating",
+    "basketball",
+    "archery",
+    "rowing",
+    "gymnastics",
+    "fencing",
+    "surfing"
+   ]
+  },
+  {
+   "name": "Places in town",
+   "words": [
+    "library",
+    "hospital",
+    "cinema",
+    "swimming pool",
+    "bank",
+    "police station",
+    "zoo",
+    "bakery",
+    "museum",
+    "car wash",
+    "petrol station",
+    "post office"
+   ]
+  },
+  {
+   "name": "Musical instruments",
+   "words": [
+    "guitar",
+    "piano",
+    "drums",
+    "violin",
+    "trumpet",
+    "harp",
+    "accordion",
+    "flute",
+    "saxophone",
+    "bagpipes",
+    "cello",
+    "triangle"
+   ]
+  },
+  {
+   "name": "Transport",
+   "words": [
+    "bus",
+    "bicycle",
+    "tram",
+    "helicopter",
+    "submarine",
+    "hot air balloon",
+    "motorbike",
+    "ferry",
+    "taxi",
+    "tractor",
+    "ski lift",
+    "horse"
+   ]
+  },
+  {
+   "name": "Clothes",
+   "words": [
+    "sock",
+    "raincoat",
+    "tie",
+    "pyjamas",
+    "jeans",
+    "glove",
+    "swimsuit",
+    "scarf",
+    "apron",
+    "belt",
+    "dressing gown",
+    "hat"
+   ]
+  },
+  {
+   "name": "Furniture",
+   "words": [
+    "sofa",
+    "wardrobe",
+    "bed",
+    "bookshelf",
+    "desk",
+    "armchair",
+    "bunk bed",
+    "mirror",
+    "chest of drawers",
+    "stool",
+    "rocking chair",
+    "bedside table"
+   ]
+  },
+  {
+   "name": "Breakfast",
+   "words": [
+    "porridge",
+    "fried egg",
+    "pancake",
+    "croissant",
+    "cornflakes",
+    "toast",
+    "yoghurt",
+    "omelette",
+    "jam",
+    "bacon",
+    "beans",
+    "coffee"
+   ]
+  },
+  {
+   "name": "Desserts",
+   "words": [
+    "ice cream",
+    "cheesecake",
+    "apple pie",
+    "brownie",
+    "jelly",
+    "tiramisu",
+    "doughnut",
+    "pancakes",
+    "chocolate mousse",
+    "trifle",
+    "macaron",
+    "pudding"
+   ]
+  },
+  {
+   "name": "Drinks",
+   "words": [
+    "tea",
+    "coffee",
+    "lemonade",
+    "milk",
+    "cocoa",
+    "orange juice",
+    "cola",
+    "water",
+    "smoothie",
+    "milkshake",
+    "iced tea",
+    "tomato juice"
+   ]
+  },
+  {
+   "name": "Weather",
+   "words": [
+    "rain",
+    "snow",
+    "fog",
+    "thunderstorm",
+    "hail",
+    "rainbow",
+    "heatwave",
+    "wind",
+    "frost",
+    "tornado",
+    "drizzle",
+    "sunshine"
+   ]
+  },
+  {
+   "name": "Space",
+   "words": [
+    "Moon",
+    "Sun",
+    "Mars",
+    "comet",
+    "astronaut",
+    "black hole",
+    "rocket",
+    "satellite",
+    "Saturn",
+    "telescope",
+    "alien",
+    "star"
+   ]
+  },
+  {
+   "name": "At sea",
+   "words": [
+    "lighthouse",
+    "anchor",
+    "shark",
+    "pirate",
+    "island",
+    "lifebuoy",
+    "whale",
+    "wave",
+    "captain",
+    "seagull",
+    "treasure",
+    "submarine"
+   ]
+  },
+  {
+   "name": "At the beach",
+   "words": [
+    "sandcastle",
+    "sun cream",
+    "deckchair",
+    "parasol",
+    "seashell",
+    "swimsuit",
+    "ice cream",
+    "lifeguard",
+    "surfboard",
+    "crab",
+    "towel",
+    "flip-flops"
+   ]
+  },
+  {
+   "name": "At the airport",
+   "words": [
+    "suitcase",
+    "passport",
+    "runway",
+    "security check",
+    "boarding pass",
+    "pilot",
+    "duty free",
+    "trolley",
+    "delay",
+    "window seat",
+    "customs",
+    "control tower"
+   ]
+  },
+  {
+   "name": "At the doctor's",
+   "words": [
+    "thermometer",
+    "plaster",
+    "injection",
+    "tablets",
+    "stethoscope",
+    "X-ray",
+    "waiting room",
+    "bandage",
+    "scales",
+    "prescription",
+    "cough",
+    "nurse"
+   ]
+  },
+  {
+   "name": "At school",
+   "words": [
+    "blackboard",
+    "homework",
+    "break",
+    "exam",
+    "rucksack",
+    "pencil case",
+    "headteacher",
+    "canteen",
+    "ruler",
+    "globe",
+    "register",
+    "gym"
+   ]
+  },
+  {
+   "name": "In the office",
+   "words": [
+    "printer",
+    "meeting",
+    "coffee machine",
+    "boss",
+    "stapler",
+    "deadline",
+    "lanyard",
+    "spreadsheet",
+    "lift",
+    "water cooler",
+    "swivel chair",
+    "open plan"
+   ]
+  },
+  {
+   "name": "In the garden",
+   "words": [
+    "spade",
+    "rake",
+    "watering can",
+    "greenhouse",
+    "scarecrow",
+    "lawnmower",
+    "rose",
+    "worm",
+    "wheelbarrow",
+    "hedge",
+    "compost",
+    "gnome"
+   ]
+  },
+  {
+   "name": "In the bathroom",
+   "words": [
+    "toothbrush",
+    "shower",
+    "mirror",
+    "towel",
+    "soap",
+    "rubber duck",
+    "scales",
+    "shampoo",
+    "plug",
+    "toilet paper",
+    "hairdryer",
+    "sponge"
+   ]
+  },
+  {
+   "name": "Camping",
+   "words": [
+    "tent",
+    "campfire",
+    "sleeping bag",
+    "mosquito",
+    "torch",
+    "rucksack",
+    "map",
+    "marshmallow",
+    "compass",
+    "penknife",
+    "thermos",
+    "bear"
+   ]
+  },
+  {
+   "name": "Circus and theatre",
+   "words": [
+    "clown",
+    "magician",
+    "acrobat",
+    "curtain",
+    "spotlight",
+    "audience",
+    "juggler",
+    "ticket",
+    "puppet",
+    "ballerina",
+    "trapeze",
+    "applause"
+   ]
+  },
+  {
+   "name": "Fairy tales",
+   "words": [
+    "dragon",
+    "princess",
+    "wolf",
+    "witch",
+    "knight",
+    "glass slipper",
+    "magic mirror",
+    "giant",
+    "castle",
+    "poisoned apple",
+    "genie",
+    "frog"
+   ]
+  },
+  {
+   "name": "Superheroes and monsters",
+   "words": [
+    "vampire",
+    "werewolf",
+    "zombie",
+    "mummy",
+    "Superman",
+    "Batman",
+    "ghost",
+    "Frankenstein",
+    "Dracula",
+    "Spider-Man",
+    "King Kong",
+    "Godzilla"
+   ]
+  },
+  {
+   "name": "Countries",
+   "words": [
+    "Italy",
+    "Japan",
+    "Egypt",
+    "Brazil",
+    "Australia",
+    "France",
+    "India",
+    "Mexico",
+    "Canada",
+    "Greece",
+    "Iceland",
+    "China"
+   ]
+  },
+  {
+   "name": "Cities",
+   "words": [
+    "Paris",
+    "London",
+    "New York",
+    "Venice",
+    "Tokyo",
+    "Rome",
+    "Dubai",
+    "Sydney",
+    "Istanbul",
+    "Amsterdam",
+    "Barcelona",
+    "Cairo"
+   ]
+  },
+  {
+   "name": "Hobbies",
+   "words": [
+    "knitting",
+    "fishing",
+    "chess",
+    "photography",
+    "gardening",
+    "pottery",
+    "stamp collecting",
+    "birdwatching",
+    "yoga",
+    "baking",
+    "karaoke",
+    "painting"
+   ]
+  },
+  {
+   "name": "Tools",
+   "words": [
+    "hammer",
+    "screwdriver",
+    "saw",
+    "drill",
+    "pliers",
+    "tape measure",
+    "spirit level",
+    "axe",
+    "paintbrush",
+    "glue",
+    "nail",
+    "ladder"
+   ]
+  },
+  {
+   "name": "Birds",
+   "words": [
+    "owl",
+    "parrot",
+    "eagle",
+    "pigeon",
+    "swan",
+    "peacock",
+    "flamingo",
+    "ostrich",
+    "woodpecker",
+    "duck",
+    "seagull",
+    "hummingbird"
+   ]
+  },
+  {
+   "name": "Small creatures",
+   "words": [
+    "bee",
+    "ant",
+    "butterfly",
+    "spider",
+    "mosquito",
+    "ladybird",
+    "snail",
+    "grasshopper",
+    "caterpillar",
+    "wasp",
+    "dragonfly",
+    "beetle"
+   ]
+  }
+ ]
+}

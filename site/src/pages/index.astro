@@ -1,0 +1,101 @@
+---
+import Page from "../layouts/Page.astro"; import Card from "../components/Card.astro"; import Copy from "../components/Copy.astro"; import Pic from "../components/Pic.astro"; import Reacts from "../components/Reacts.astro"; import PICS from "../data/pics.json"; import { GAMES } from "../data/games.ts"; import { LINES, ROUNDS } from "../data/duel.ts";
+import { PLAY, PLAY_HOST, sayTo } from "../data/play.ts";
+const faq: [string, string][] = [
+  ["Do guests need an app or an account?", "No. They point the camera at a code on the TV, type a name and pick a face. It's a web page."],
+  ["Do I need to program?", "Not for our questions: open the page on the TV and go. For your own you tell an AI agent about your guests, or edit a text file. Programming begins when you want a game that doesn't exist yet."],
+  ["How many people can play?", "Up to 24 in a room, all of them playing, not watching. Some games work from two."],
+  ["Does it work without internet?", "Yes. A laptop is the server, the phones only need the same Wi-Fi. The server is tested with no network at all. Try your own router before the day."],
+  ["Is it really free?", "For private, community and in-house events with up to 100 people, yes, with everything in it. Selling it or running it at other people's events for money needs a license."],
+  ["What happens to our photos and jokes?", "They stay on the computer that runs the party, yours or our open server, and are deleted three days after the last game. Before that everybody can save a page with the whole evening."],
+  ["Which languages?", "English and Russian, with questions written for each language and a recorded host in both. Others can be added as text files."],
+];
+const data = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Partysmith", applicationCategory: "GameApplication", operatingSystem: "Any with a web browser", description: "Party games about your own friends: one TV, phones as controllers. Twelve games you can change.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: "https://partysmith.app" }];
+const set = (n: "hero" | "tall", kind: "webp" | "avif") => (PICS[n][kind] as [number, string][]).map(([w, f]) => `/img/${f} ${w}w`).join(", "), first = ROUNDS[0], anna = (t: string) => t.split("{who}");
+const films: [string, string, string][] = [["granny", "Granny was going to sit quietly", "Granny at Punchline"], ["which", "The walrus has a lawyer now", "A walrus at Which One of Us?"], ["impostor", "Nobody told the egg", "An egg at Impostor"]];
+---
+<Page title="Partysmith: party games about your own friends, on your TV" about="Twelve party games for a TV with phones as controllers, and the questions are about the people in the room. Free for friends, works without internet." data={data}>
+<section class="hero">
+  <picture><source media="(max-width: 720px)" type="image/avif" srcset={set("tall", "avif")} sizes="100vw"><source media="(max-width: 720px)" srcset={set("tall", "webp")} sizes="100vw"><source type="image/avif" srcset={set("hero", "avif")} sizes="100vw"><img src={`/img/${PICS.hero.webp[1][1]}`} srcset={set("hero", "webp")} sizes="100vw" alt="A clay walrus, a granny in curlers, a cat in a cake, a goose, a llama and a potato go wild around a huge TV" width="1774" height="887" fetchpriority="high"></picture>
+  <div class="glass">
+    <h1>Party games about <span data-who>your friends</span></h1>
+    <label class="ask">Who is the party for? <input data-name placeholder="Anna" autocomplete="off" autocapitalize="words" maxlength="32" enterkeyhint="done"></label>
+  </div>
+  <p class="live" id="live">{anna(LINES[0]).map((t, i) => <>{i > 0 && "Anna"}{t}</>)}</p>
+  <p class="acts">{PLAY && <><a class="btn wide-only" href={`${PLAY}/tv`}>Play tonight</a><a class="btn narrow-only" href="/play">Play tonight</a></>}<a class:list={["btn", { soft: PLAY }]} href="#agent">Make it about <span data-who>your friends</span></a></p>
+</section>
+<section class="sub"><div class="in"><p>One TV, everybody's phones, twelve games. You tell it what <span data-who>your friends</span> did at the airport. The room does the rest.</p><small>Free for private parties. Up to 24 players. No app, no account, and no internet if a laptop runs it.</small></div></section>
+
+<section class="band night" id="try"><div class="in"><h2>Which one is funnier?</h2><p class="lead">This is Punchline. Two people wrote these on their phones, and right now they are both pretending to be calm.</p>
+<div class="duel" id="duel"><h3>{anna(first.q).map((t, i) => <>{i > 0 && "Anna"}{t}</>)}</h3><div class="cards">{first.a.map((x) => <button type="button"><span>{x.text}</span><small></small></button>)}</div><p aria-live="polite">Tap one</p><button class="btn" id="next" type="button" hidden>Next</button></div>
+<div class="audience"><p class="js-only"><small>Or just throw things. Hold one and it grows.</small></p><Reacts /><Pic name="sofa" alt="A granny with a wicked grin, a secretive potato and a laughing llama on a sofa, all three on their phones" sizes="(max-width: 860px) 92vw, 760px" /></div></div></section>
+
+<section class="band rose"><div class="in"><h2>Three parties that got out of hand</h2><p class="lead">About 25 seconds each. The guests are plasticine, the games are real. Sound on.</p><div class="films" tabindex="0" role="region" aria-label="Films">{films.map(([f, name, label]) => <figure><video controls preload="none" playsinline width="1080" height="1920" aria-label={label} data-poster={`/img/${(PICS as any)[`film-${f}`].webp.at(-1)[1]}`}><source src={`/films/${f}.mp4`} type="video/mp4"><track kind="captions" srclang="en" label="English" src={`/films/${f}.vtt`}></video><figcaption>{name}</figcaption></figure>)}</div></div></section>
+
+<section class="band teal"><div class="in"><h2>What happens to <span data-who>your friends</span></h2>
+<div class="beat"><div class="set"><Pic class="tv" name="tv-join" alt="The lobby on the TV: a code to scan and six guests" sizes="(max-width: 860px) 92vw, 680px" /><Pic class="ph" name="phone-join" alt="A phone: Aunt Vera has picked an avocado with a bow tie" sizes="(max-width: 860px) 27vw, 190px" /></div><div><h3>Everybody scans the code</h3><p>A name, a silly face, done. Aunt Vera needs eleven seconds.</p></div></div>
+<div class="beat"><div class="set"><Pic class="tv" name="tv-lie" alt="The TV stamps Aunt Vera's answer as a lie. Kate, Tom and Grandpa believed it" sizes="(max-width: 860px) 92vw, 680px" /><Pic class="ph" name="phone-lie" alt="A phone: Aunt Vera types her lie about wombats" sizes="(max-width: 860px) 27vw, 190px" /></div><div><h3>The phone is for lying</h3><p>The TV is for getting caught. Kate, Tom and Grandpa believed Aunt Vera, and will be reminded of it at every family event from now on.</p></div></div>
+<div class="beat"><div class="set"><Pic class="tv" name="tv-night" alt="The last screen of the evening with the winners" sizes="(max-width: 860px) 92vw, 680px" /><Pic class="ph" name="phone-night" alt="The page of the evening on a phone: Mia wins, Aunt Vera gets the title Golden pen of lies" sizes="(max-width: 860px) 27vw, 190px" /></div><div><h3>In the morning there is evidence</h3><p>Every drawing, joke and photo on one page. Save it within three days. After that nobody can prove anything.</p></div></div>
+<p><small>A staged game: the players and their answers are invented, the screens are real.</small></p></div></section>
+
+<section class="band sun" id="agent"><div class="in"><h2>You tell on <span data-who>your friends</span>. It takes notes</h2><p class="lead">An AI agent such as Claude Code, Codex or Cursor asks about your guests and writes the questions. Say this to it:</p>
+<Copy text={sayTo("{who}")} />
+<div class="talk"><Pic name="interview" alt="A clay potato with a press hat interviews a sweating walrus" sizes="(max-width: 860px) 92vw, 560px" />
+<div class="chat"><p>What does everybody tease <span data-who>Anna</span> for?</p><p class="me">being late. once even for a flight, because of the wrong Frankfurt</p><p>And what should not come up?</p><p class="me">the thing with the boat</p><p>How big was the boat?</p><p class="me">NO</p><p class="out"><b>"The last words before <span data-who>Anna</span> missed the flight"</b><br>and 24 more like it, in your game. The boat isn't mentioned anywhere.</p></div></div>
+<p><small>An example, shortened. The file tells your agent which questions to ask, how to write lines that hurt nobody, and how to test the evening with robots. <a href="/guides/with-an-ai-agent">How that works, and what it costs</a></small></p></div></section>
+
+<section class="band night cake"><div class="in"><h2>21:00. Everything stops</h2><p class="lead">You set the minute. The game pauses by itself, the whole room counts down, and somebody carries in the cake. Then the game goes on.</p><button class="btn js-only" id="cake" type="button">Bring the cake</button><p style="margin-top:26px"><a href="/for/birthday">A plan for the whole birthday</a></p></div></section>
+<dialog class="moment" id="moment" aria-live="assertive"><div class="rain" aria-hidden="true"></div><strong></strong><Pic name="cake" alt="A cat bursts out of a birthday cake" sizes="(max-width: 860px) 70vw, 420px" /><p></p></dialog>
+
+<section class="band paper"><div class="in"><h2>Twelve games. One has a snail race</h2><p class="lead">Each has its own look and its own music. Change the questions, or throw out the games you don't like.</p><div class="wall">{GAMES.map((g) => <Card g={g} />)}</div></div></section>
+
+<section class="band sun" id="start"><div class="in"><h2>So. <span data-who data-end="'s party">Your party</span></h2><div class="ways">
+{PLAY && <div><h3>Tonight, with our questions</h3><p>Open this on the TV and scan the code. They already tease whoever is in the room.</p><p><a class="btn wide-only" href={`${PLAY}/tv`}>{PLAY_HOST}/tv</a><a class="btn narrow-only" href="/play">{PLAY_HOST}/tv</a></p><p><small>Nothing to install. Up to 50 games run there at once, so on a Saturday it may be full.</small></p></div>}
+<div><h3>About <span data-who>your friends</span>, with an agent</h3><p>It asks, you talk. Then it writes, sets up and tests.</p><Copy text={sayTo("{who}")} /></div>
+<div><h3>By hand, on your laptop</h3><p>You need <a href="https://nodejs.org">Node 24</a>. For a cabin without internet, this is the way.</p><Copy text={"npx partysmith new party\ncd party && npm install\nnpm run dev"} /><p>Then open <code>localhost:8787/tv</code> on the big screen and scan the code. <a href="/start">All ways, also with Docker</a></p></div></div>
+<p class="row"><button class="btn soft js-only" type="button" data-copy="link">Copy a link for your accomplice</button></p><p><small>The name is in the link after the # and never reaches our server.</small></p></div></section>
+
+<section class="band paper"><div class="in two up"><div class="receipt"><h3>PARTYSMITH</h3><p>one evening, 12 guests</p><dl><div><dt>Twelve games</dt><dd>0.00</dd></div><div><dt>Pictures, music, recorded host</dt><dd>0.00</dd></div><div><dt>Your laptop as the server</dt><dd>0.00</dd></div><div class="total"><dt>TOTAL</dt><dd>0.00</dd></div></dl><p>only if you want it</p><dl><div><dt>A small server, a month<br><small>so that guests can open a link from anywhere</small></dt><dd>about €6</dd></div><div><dt>A voice for your own 60 questions<br><small>if you don't read them out yourselves</small></dt><dd>$6</dd></div><div><dt>Your AI agent<br><small>the plan you have. Texts are little work, a new game is a lot</small></dt><dd>depends</dd></div><div><dt>Snacks</dt><dd>your problem</dd></div></dl><p><small>Prices of January 2027. Nothing here is paid to us.</small></p></div>
+<div><h2>The goose found nothing</h2><p class="lead">It looked everywhere. A party on your laptop costs 0.00. <a href="/cost">Every number with its source</a></p><Pic name="receipt" alt="A clay goose shocked by a very long receipt" sizes="340px" class="goose" /></div></div></section>
+
+<section class="band teal small"><div class="in"><div class="two"><div><h2>The small print, in big letters</h2><ul class="no"><li>Your own questions take an agent, or a laptop and three commands. If that sentence hurt, ask the friend it didn't hurt.</li><li>24 players per room. Number 25 holds the crisps.</li><li>It is made by one person and his agents. Robots test everything, and you will still find something.</li><li>An agent's jokes are average until you tell it about the wrong Frankfurt.</li><li>You may read and change the source, but it isn't open source: making money with it needs a license.</li></ul></div><Pic name="smallprint" alt="A clay badger reads something tiny through a huge magnifying glass" sizes="(max-width: 860px) 60vw, 480px" class="badger" /></div>
+</div></section>
+<section class="band paper"><div class="in"><h2>And now quickly</h2><div>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+</Page>
+<script>
+  import { who } from "../lib/name.ts";
+  import { LINES, ROUNDS } from "../data/duel.ts";
+  const name = () => who() || "Anna", say = (s: string) => s.replaceAll("{who}", name()), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The line in the hero: one round through all of them, then it stays. It waits while somebody types or looks elsewhere.
+  const live = document.getElementById("live")!, field = document.querySelector<HTMLInputElement>(".ask input")!; let n = 0;
+  const turn = () => { live.textContent = say(LINES[n % LINES.length]); live.classList.remove("in2"); void live.offsetWidth; live.classList.add("in2"); };
+  const clock = still ? 0 : setInterval(() => { if (document.hidden || document.activeElement === field) return; n++; turn(); if (n >= LINES.length) clearInterval(clock); }, 4200);
+  // The duel: seven invented guests have voted, the visitor is the eighth.
+  const box = document.getElementById("duel")!, h = box.querySelector("h3")!, cards = [...box.querySelectorAll<HTMLButtonElement>(".cards button")], p = box.querySelector("p")!, go = document.getElementById("next") as HTMLButtonElement; let r = 0, voted = false;
+  const deal = () => { voted = false; const x = ROUNDS[r]; h.textContent = say(x.q); cards.forEach((c, i) => { c.querySelector("span")!.textContent = x.a[i].text; c.querySelector("small")!.textContent = ""; c.className = ""; c.disabled = false; }); p.textContent = "Tap one"; go.hidden = true; };
+  cards.forEach((c, i) => c.addEventListener("click", () => {
+    if (voted) return; voted = true; const x = ROUNDS[r], votes = x.a.map((a, k) => a.votes + (k === i ? 1 : 0)), best = votes[0] > votes[1] ? 0 : 1;
+    cards.forEach((d, k) => { d.className = k === best ? "won" : "lost"; d.disabled = true; d.querySelector("small")!.textContent = `${x.a[k].by}, ${votes[k]} ${votes[k] === 1 ? "vote" : "votes"}`; });
+    p.textContent = say(x.after[i]) + (r === ROUNDS.length - 1 ? " That was the last one. In your living room you would also know who Dave is." : ""); go.textContent = r === ROUNDS.length - 1 ? "Once more" : "Next"; go.hidden = false; navigator.vibrate?.([25, 50, 25]); dispatchEvent(new Event("laugh"));
+  }));
+  go.addEventListener("click", () => { r = (r + 1) % ROUNDS.length; deal(); });
+  addEventListener("who", () => { live.textContent = say(LINES[n % LINES.length]); if (!voted) h.textContent = say(ROUNDS[r].q); });
+  if (who()) dispatchEvent(new Event("who"));
+  // Pictures of the films come when they are near.
+  const near = (v: HTMLVideoElement) => { v.poster = v.dataset.poster!; }, films = document.querySelectorAll<HTMLVideoElement>("video[data-poster]");
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { near(e.target as HTMLVideoElement); io.unobserve(e.target); } }), { rootMargin: "800px" }); films.forEach((v) => io.observe(v)); } else films.forEach(near);
+  films.forEach((v) => v.addEventListener("play", () => films.forEach((o) => o !== v && o.pause())));
+  // The big moment, five seconds of it.
+  const m = document.getElementById("moment") as HTMLDialogElement, big = m.querySelector("strong")!, small = m.querySelector("p")!, rain = m.querySelector(".rain")!; let t = 0;
+  const end = () => { clearInterval(t); if (m.close) m.close(); else m.removeAttribute("open"); };
+  m.addEventListener("close", () => { clearInterval(t); m.className = "moment"; rain.textContent = ""; });
+  document.getElementById("cake")!.addEventListener("click", () => {
+    let k = 5; m.className = "moment"; big.textContent = "5"; small.textContent = "In the real thing it is a minute, and everybody shouts"; if (m.showModal) m.showModal(); else m.setAttribute("open", "");
+    m.querySelector("img")!.loading = "eager"; clearInterval(t);
+    t = window.setInterval(() => { k--; navigator.vibrate?.(20); if (k > 0) { big.textContent = String(k); big.style.animation = "none"; void big.offsetWidth; big.style.animation = ""; return; }
+      clearInterval(t); m.className = "moment end"; big.textContent = `Happy birthday, ${name()}!`; big.style.setProperty("--k", String(Math.min(1, 12 / name().length))); small.textContent = "The cat came with the cake. Tap to go on"; navigator.vibrate?.([40, 40, 40, 40, 120]);
+      if (!still) for (let i = 0; i < 26; i++) setTimeout(() => { if (!m.open) return; const g = new Image(); g.src = `/img/r1/${["party", "heart", "clap", "laugh"][i % 4]}.${(i % 5) + 1}.webp`; const side = i % 2 ? Math.random() * 22 : 64 + Math.random() * 22; g.style.cssText = `left:${side}vw;width:${60 + Math.random() * 80}px`; if (i % 2) g.className = "l"; rain.append(g); g.onanimationend = () => g.remove(); }, i * 110);
+    }, 1000);
+  });
+  m.addEventListener("click", end);
+</script>

@@ -1,0 +1,20 @@
+---
+import Page from "../layouts/Page.astro"; import Copy from "../components/Copy.astro"; import { PLAY, PLAY_HOST, sayTo } from "../data/play.ts";
+---
+<Page plain title="Make your own party game: with an agent, on a laptop, on a server" about="Three ways to make your own party: with an AI agent, on a laptop, or on a server with Docker. Commands to copy, what you need, and what to do on the day of the party.">
+<article class="text"><h1>Make your own</h1><p class="lede">Your questions, your names, your music. You need a laptop with <a href="https://nodejs.org">Node 24</a> or newer, a TV, and the phones your guests have anyway.</p>
+{PLAY && <p>Our questions are enough for tonight? Then there is nothing to set up: open <a href={`${PLAY}/tv`}>{PLAY_HOST}/tv</a> on the TV. <a href="/play">How that works</a></p>}
+<h2>With an AI agent</h2><p>In an empty folder, to Claude Code, Codex, Cursor or whichever you use:</p><Copy text={sayTo("{who}")} /><p>It asks about the guests before it asks about anything technical. Then it installs, writes, and lets robots play the evening. <a href="/guides/with-an-ai-agent">What to expect, and what it costs</a></p>
+<h2>On a laptop</h2><pre tabindex="0"><code>npx partysmith new party --name "Anna turns 40"
+cd party
+npm install
+npm run dev</code></pre><p>Open <code>http://localhost:8787/tv</code> on the big screen and scan the code with a phone. That is a working party. The folder holds only what is special about yours:</p>
+<div class="scroll"><table><tr><th>File</th><th>What you change there</th></tr><tr><td><code>event.json</code></td><td>Name, colours, which games, the minute of the cake</td></tr><tr><td><code>games/jokes/content/en.json</code></td><td>Your lines for Punchline. The same for the other games</td></tr><tr><td><code>games/croc/public/key.webp</code></td><td>Your picture for Charades. Any file of ours can be replaced like this</td></tr></table></div>
+<pre tabindex="0"><code>npm run check                 # finds mistakes, in plain words
+npx partysmith clips en       # the host's recorded voice
+npx partysmith ready          # is everything here for the evening?
+npm start                     # the party</code></pre>
+<h2>On a server</h2><pre tabindex="0"><code>docker run -d --restart unless-stopped -p 8787:8787 -v party:/data \
+  -e PARTY_NAME="Anna turns 40" -e LANGS=en \
+  ghcr.io/uburuntu/partysmith</code></pre><p>With your own folder add <code>-v "$PWD:/event:ro"</code>. It needs about 100 MB of memory. Nginx, systemd and a certificate without a domain are in the <a href="https://github.com/uburuntu/partysmith/blob/main/docs/hosting.md">hosting guide</a>.</p>
+<h2>Before the guests come</h2><ul><li>Try it on the real TV, with sound.</li><li>Let an iPhone and an Android join in your Wi-Fi.</li><li>Play one game with two people.</li><li>Then stop changing things.</li></ul><p>More: <a href="/guides/phones-and-tv">phones and a TV</a>, <a href="/guides/without-internet">without internet</a>, <a href="/guides/running-order">which game when</a>.</p></article></Page>

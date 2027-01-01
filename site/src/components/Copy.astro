@@ -1,0 +1,6 @@
+---
+// Something to copy, with a button. {who} in the text follows the name on the page.
+interface Props { text: string; who?: string; label?: string }
+const { text, who = "Anna", label = "Copy" } = Astro.props, parts = text.split("{who}");
+---
+<div class="copy"><pre tabindex="0" role="group" aria-label="Text to copy"><code>{parts.map((p, i) => <>{i > 0 && <span data-who>{who}</span>}{p}</>)}</code></pre><button class="js-only" type="button" data-copy="near">{label}</button></div>

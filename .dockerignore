@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+dist
+data
+tmp
+art
+films
+docs
+test
+tools
+examples
+events
+voices/*/clips
+**/.DS_Store

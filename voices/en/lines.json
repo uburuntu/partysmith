@@ -1,0 +1,494 @@
+{
+ "name": "George (ElevenLabs premade)",
+ "voice": "JBFqnCBsd6RMkjVDRZzb",
+ "model": "eleven_v4",
+ "settings": {
+  "stability": 0.38,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "use_speaker_boost": true
+ },
+ "lines": {
+  "hub.podium": [
+   "All eyes on the screen! We have a winner!",
+   "The game is over. Applause for everybody, and twice as much for the winner!",
+   "Drum roll, please. And here they are, our heroes!",
+   "The envelope is open. Please welcome your winners!",
+   "The jury has stopped arguing. Here is the result!",
+   "Put the snacks down, please. It's prize time!"
+  ],
+  "hub.finale": [
+   "Dear friends! The evening's cup goes to whoever collected the most stars!",
+   "The snacks are nearly gone and the stars have been counted. Who takes the cup?"
+  ],
+  "hub.lead": [
+   "Attention, we have a new leader!",
+   "A change of power! There's a new name at the top!",
+   "Overtaken! Did you see that?",
+   "The throne is taken by somebody else. Again!"
+  ],
+  "hub.close": [
+   "The gap is tiny! This goes down to the very end.",
+   "They're breathing down each other's necks!",
+   "You could cover first place with a napkin!"
+  ],
+  "hub.scores": [
+   "Let's look at the scores.",
+   "What does the board say?",
+   "Time to check the points!",
+   "And now, the numbers."
+  ],
+  "hub.away": [
+   "The leader is running away. Somebody, catch them!",
+   "The leader is miles ahead. Time to join forces!"
+  ],
+  "hub.hurry": [
+   "Ten seconds!",
+   "Time is running out!",
+   "Quickly now, nearly done!",
+   "Finish up!"
+  ],
+  "hub.lastone": [
+   "Everybody is ready. Waiting for one last answer!",
+   "One person left. No pressure, we're only staring.",
+   "Somebody is thinking very, very carefully."
+  ],
+  "hub.storm": [
+   "Goodness, what a storm! The room loves it!",
+   "Now that is a reaction!"
+  ],
+  "hub.next": [
+   "What shall we play now?",
+   "Had a rest? Pick the next game!",
+   "Who wants revenge?"
+  ],
+  "jokes.intro": [
+   "Welcome to Punchline! You'll get strange questions, and you answer them as badly as you can. Then the answers meet in duels, and the loudest laugh wins.",
+   "Punchline is open again! Answer the questions, win the duels, and make somebody spill their drink."
+  ],
+  "jokes.write": [
+   "Phones out! Write the first thing in your head. It's usually the funniest.",
+   "New round, new lines, and now the points are doubled!",
+   "The microphone is yours. Surprise us!",
+   "The first idea is funny. The second one is polite. Send the first.",
+   "Write as if you were among friends. You are. Probably."
+  ],
+  "jokes.vote": [
+   "All the jokes are in. Let the duels begin! Vote for the funnier one.",
+   "The microphone is on, the room is warm. Here we go!"
+  ],
+  "jokes.duel": [
+   "The next pair!",
+   "A new duel!",
+   "And what do you say to this?",
+   "Oh, this one will get heated.",
+   "Step up, please!"
+  ],
+  "jokes.sweep": [
+   "Total knockout! The room is unanimous!",
+   "Well, look at that! Every single vote in one basket!",
+   "Knockout! Please carry out the second comedian.",
+   "No contest! The whole room for one!",
+   "That wasn't a joke, that was a concert!"
+  ],
+  "jokes.tie": [
+   "A draw! The room is split in half.",
+   "All square! Now hug."
+  ],
+  "jokes.half": [
+   "Halfway there. Let's see who's on fire tonight.",
+   "Round one is done. In round two everything is worth double!"
+  ],
+  "jokes.last": [
+   "The final is next! There's still time to overtake everybody."
+  ],
+  "jokes.final": [
+   "The final! One question for all of you. Give it everything!",
+   "The last question of the night. Everybody answers!"
+  ],
+  "doodles.intro": [
+   "This is Bad Art! Everybody gets a secret task and draws it with a finger. The others invent titles. Find the real one, and don't fall for a fake!",
+   "Bad Art is back! Get your fingers ready."
+  ],
+  "doodles.draw": [
+   "Draw! It doesn't have to be beautiful. The worse, the better.",
+   "The paints are in your phone. Use them irresponsibly!",
+   "Draw boldly. There are no experts here."
+  ],
+  "doodles.guess": [
+   "What on earth is that? Write a title everybody will believe.",
+   "The next masterpiece! What would you call it?",
+   "Hm. The critics are confused. What do you think?",
+   "The museum opens a new room. What have we here?",
+   "Interesting work. Very interesting. What is it?",
+   "The artist clearly wanted to say something. But what?",
+   "And here comes the next picture!"
+  ],
+  "doodles.vote": [
+   "And now find the real title.",
+   "One of these is true. But which one?",
+   "Where's the real one? Choose!",
+   "One of you is lying. Actually, nearly all of you are."
+  ],
+  "doodles.truth": [
+   "And what it really is...",
+   "And the right answer is...",
+   "The artist meant this.",
+   "Drum roll! It is..."
+  ],
+  "doodles.nobody": [
+   "Nobody got it! The artist is misunderstood in their own time.",
+   "Missed! This art is ahead of its time."
+  ],
+  "doodles.all": [
+   "Everybody got it! Now that's talent!",
+   "Recognised at first sight! Straight to the gallery!"
+  ],
+  "lies.intro": [
+   "Breaking news from Fib! The facts are real, but each has a word missing. Write a believable lie, fool your friends, and find the truth yourself!",
+   "A fresh edition of Fib! Find the truth and hide your own lie better this time."
+  ],
+  "lies.write": [
+   "Fresh news! What goes in the gap?",
+   "The next fact. Lie convincingly!",
+   "The editors are waiting for your version.",
+   "A sensation! But one word has gone missing.",
+   "Another unbelievable story. Fill it in!",
+   "It sounds made up, but it's true. What's missing?",
+   "Stop the press! We need your word."
+  ],
+  "lies.vote": [
+   "The truth is hiding in here somewhere. Find it!",
+   "Who do you believe?",
+   "They're all lying except one. Which?",
+   "The truth looks strange. Look for it!",
+   "Don't let them fool you!"
+  ],
+  "lies.truth": [
+   "And here is the truth!",
+   "Checked by the editors!",
+   "And the real version is this!",
+   "Here's what really happened!"
+  ],
+  "lies.nobody": [
+   "Nobody believed it! And yet it's perfectly true.",
+   "The truth was too strange. Nobody fell for it!"
+  ],
+  "lies.final": [
+   "The last page! This question is worth double."
+  ],
+  "who.intro": [
+   "Which one of us? We're about to find out! Read the question and secretly pick one person. You score if you agree with the majority. And remember: it's all said with love!",
+   "Which one of us, again! Vote in secret. Being offended is not allowed."
+  ],
+  "who.ask": [
+   "So, which one of us...",
+   "Next question. Be honest!",
+   "Oh, this is an interesting one...",
+   "And now something more personal.",
+   "Think carefully. Or don't think at all.",
+   "Just don't look at each other!",
+   "This question was long overdue."
+  ],
+  "who.reveal": [
+   "The people have spoken!",
+   "And the room thinks it is...",
+   "The votes are counted!",
+   "And the title goes to...",
+   "The council has decided!"
+  ],
+  "who.all": [
+   "Unanimous! There's nothing to argue about!",
+   "Everybody agrees! No objections will be heard!"
+  ],
+  "who.split": [
+   "Opinions are divided! You'll have something to talk about.",
+   "As many heroes as there are votes!"
+  ],
+  "clock.intro": [
+   "Twelve questions until the clock strikes twelve! Answer fast, every second costs points. And the hands are moving!",
+   "Twelve Strikes, once again! Twelve questions, twelve chimes. Who's the fastest?"
+  ],
+  "clock.half": [
+   "Six strikes behind us. The hand creeps on!",
+   "Halfway! An excellent time to wake up."
+  ],
+  "clock.last": [
+   "The twelfth strike! The last question, worth double!",
+   "The final chime! It counts twice!"
+  ],
+  "clock.nobody": [
+   "Nobody answered. Never mind, now everybody knows!",
+   "Nobody? Nobody at all? Remember this question.",
+   "The question beats you all!"
+  ],
+  "clock.all": [
+   "Everybody is right! What a clever room!",
+   "You all knew that! Too easy?",
+   "A hundred percent! Direct hit!"
+  ],
+  "clock.streak": [
+   "What a streak! Somebody stop them!",
+   "Not a single mistake in a row! Hot hands!"
+  ],
+  "arcade.intro": [
+   "The Thumb Olympics! Seven tiny events, fast and loud. Stretch your fingers and get ready!",
+   "The Thumb Olympics return! Seven events, different every time. Warm up those thumbs!"
+  ],
+  "arcade.tap": [
+   "Hit the button with all you've got! Whose snail gets there first?"
+  ],
+  "arcade.green": [
+   "Wait for the green light. Too early, and it counts against you!"
+  ],
+  "arcade.five": [
+   "Stop the clock at exactly five seconds. No peeking, the digits will disappear!"
+  ],
+  "arcade.half": [
+   "Time to share. Cut it exactly in half!"
+  ],
+  "arcade.count": [
+   "Look at the big screen and count the red birds. Quickly!"
+  ],
+  "arcade.memo": [
+   "Remember how the lights go on, and repeat it."
+  ],
+  "arcade.odd": [
+   "Find the odd one out! It's not quite like the others."
+  ],
+  "arcade.snow": [
+   "The moles are coming up! Catch them, but leave the cat alone!"
+  ],
+  "arcade.color": [
+   "Don't trust the word, trust the colour! What colour is it written in?"
+  ],
+  "arcade.math": [
+   "Quick sums! Count everything you see."
+  ],
+  "arcade.catch": [
+   "The ball drops behind the curtain. Catch it blind!"
+  ],
+  "arcade.pairs": [
+   "Find all the pairs! The pictures are hiding, and your memory is being tested."
+  ],
+  "arcade.go": [
+   "Off you go!",
+   "Ready, steady, go!",
+   "Begin!",
+   "Forward!",
+   "Go!"
+  ],
+  "wave.intro": [
+   "It's simple. One of you gets a secret number from zero to a hundred, and describes it in words. Everybody else guesses the number! Let's try it together first.",
+   "We're back on the same wavelength! Describe your number in words, and guess the others."
+  ],
+  "wave.try": [
+   "First a practice go, no points. Zero is a trifle, a hundred is a disaster. Where on this scale is a burnt dinner? Move the slider!"
+  ],
+  "wave.tried": [
+   "It was thirty-six! The closer you were, the more points you get. And now everybody gets a number of their own."
+  ],
+  "wave.clue": [
+   "Look at your number and describe it in one or two words!",
+   "A new number! Which hint fits it best?"
+  ],
+  "wave.guess": [
+   "The first hint! What number did the author have?",
+   "Move the slider! Where is it on the scale?",
+   "What could the author possibly mean?",
+   "A new signal! Tune in!"
+  ],
+  "wave.drum": [
+   "Opening the scale!",
+   "And the wave was right here!",
+   "So where was it hiding?"
+  ],
+  "wave.sync": [
+   "Unbelievable! The whole room on one wavelength!",
+   "Perfect reception! You can read minds!"
+  ],
+  "wave.miss": [
+   "Nothing but static! Nobody caught it.",
+   "Connection lost. Would the author like to explain?"
+  ],
+  "wave.half": [
+   "Half of the broadcast is behind us. Adjust your antennas!"
+  ],
+  "wave.last": [
+   "The last signal! Double points!"
+  ],
+  "croc.intro": [
+   "Charades! One person gets up and performs, the others shout. You have a minute to get as many as possible. Make some room in front of the screen!",
+   "Charades again! Chairs back, voices up!"
+  ],
+  "croc.next": [
+   "The next artist takes the stage!",
+   "Whose turn is it? Look at the screen!",
+   "The stage is free. Who's coming?"
+  ],
+  "croc.mime": [
+   "Mime! Not a word, just gestures!"
+  ],
+  "croc.talk": [
+   "Say what it is! Anything you like, except the word itself and its relatives."
+  ],
+  "croc.sound": [
+   "Sounds only! Moo, roar, buzz!"
+  ],
+  "croc.three": [
+   "Three words per riddle, and not one more!"
+  ],
+  "croc.statue": [
+   "Statue! Freeze in one pose and let them guess!"
+  ],
+  "croc.go": [
+   "The clock is running!",
+   "Show us!",
+   "Go, and shout louder!"
+  ],
+  "croc.ten": [
+   "Ten seconds, faster!",
+   "The last seconds!"
+  ],
+  "croc.who": [
+   "Time! Did anybody get that last word?",
+   "Stop! Who shouted the last word in time?"
+  ],
+  "croc.stop": [
+   "Stop! Time's up!",
+   "That's it, curtain!"
+  ],
+  "croc.record": [
+   "A new record for tonight! Bravo!",
+   "The best result of the evening! Applause!"
+  ],
+  "croc.zero": [
+   "Not a single word. But what a performance!",
+   "Art can be hard to understand. Applause for courage!"
+  ],
+  "croc.last": [
+   "The last act! Everything can still change!"
+  ],
+  "gossip.intro": [
+   "Broken Telephone! You write a sentence, your neighbour draws it, the next one guesses what was drawn. By the end there may be nothing left of it!",
+   "Broken Telephone is back on the line! Let's see what becomes of your words."
+  ],
+  "gossip.write": [
+   "Write any sentence. The stranger it is, the more fun it is to draw!",
+   "We start with a sentence. Show no mercy to whoever has to draw it."
+  ],
+  "gossip.draw": [
+   "The phones have swapped! Draw what you've been given.",
+   "Draw! It doesn't have to be pretty, it has to be clear.",
+   "Grab the paints! And no writing, please."
+  ],
+  "gossip.tell": [
+   "Now you have somebody else's drawing. What is it?",
+   "Look closely and write what you see!",
+   "What was the artist trying to say? Write it down!"
+  ],
+  "gossip.album": [
+   "Let's open the album! How did it all begin?",
+   "The next story. Hold on tight!",
+   "There was definitely something wrong with the line here."
+  ],
+  "gossip.vote": [
+   "Which page made you laugh the most?",
+   "Vote for the funniest page!"
+  ],
+  "spy.intro": [
+   "There's an impostor among you! Everybody knows the secret word, except one. Hint carefully: friends should understand, and the impostor shouldn't.",
+   "The impostor is back, and sitting right next to you."
+  ],
+  "spy.clue": [
+   "Look at your phone and don't show it to anybody! One hint each.",
+   "A new word, a new impostor! Write your hint."
+  ],
+  "spy.talk": [
+   "The hints are on the screen! Who sounds suspicious? Talk it out.",
+   "Well, who's being vague? Ask questions!",
+   "Look each other in the eye. Who looks away?"
+  ],
+  "spy.vote": [
+   "Time to decide! Who's the impostor?",
+   "Vote! Point your finger, but in your phone."
+  ],
+  "spy.steal": [
+   "Caught! But the impostor has one last chance: guess the word.",
+   "The impostor is unmasked! But did they work out the word?"
+  ],
+  "spy.away": [
+   "The impostor got away! What nerves.",
+   "Wrong! The real impostor is smiling right now."
+  ],
+  "spy.stole": [
+   "Correct! You caught the impostor, but lost the secret."
+  ],
+  "spy.fail": [
+   "Wrong word! A clean victory over the impostor.",
+   "No! The impostor leaves with nothing."
+  ],
+  "spy.last": [
+   "The last case! Once again, one of you isn't who they say they are."
+  ],
+  "solo.intro": [
+   "Great Minds! One of you guesses a word, the others give hints. But if two people write the same hint, both go up in flames!",
+   "Great Minds again! Try not to think like your neighbour."
+  ],
+  "solo.hint": [
+   "Write a hint, just one word. One that nobody else will write!",
+   "Whoever guesses can rest. Everybody else, to work!",
+   "The first thing in your head is in your neighbour's head too. Think again!"
+  ],
+  "solo.burn": [
+   "Oh dear! Somebody thinks alike. It's burning!",
+   "A match! And so, a fire."
+  ],
+  "solo.clean": [
+   "No repeats at all! What a team.",
+   "Every hint has survived!"
+  ],
+  "solo.none": [
+   "No hints. None at all. Well, it happens."
+  ],
+  "solo.guess": [
+   "Look at the hints. What's the word? You have three tries!",
+   "Your turn! What do they have in common?"
+  ],
+  "solo.yes": [
+   "Correct! Bravo to the helpers too!",
+   "Yes! You understand each other perfectly."
+  ],
+  "solo.no": [
+   "Not quite. And the word was so close!",
+   "Alas! But they were beautiful hints."
+  ],
+  "solo.last": [
+   "The last word! Concentrate."
+  ],
+  "top.intro": [
+   "Top Answers! I ask, and you write what you think everybody else will write. The more people agree with you, the more you score. Being original won't help!",
+   "Top Answers is back! Think like everybody, for once in your life."
+  ],
+  "top.ask": [
+   "Write three answers. The more obvious, the better!",
+   "The next question! What would everybody say?",
+   "Don't be clever. Be ordinary!"
+  ],
+  "top.board": [
+   "Let's open the board!",
+   "What did the room say?",
+   "And now, the answers!"
+  ],
+  "top.first": [
+   "And the top answer is...",
+   "Number one!"
+  ],
+  "top.alone": [
+   "Not one match! You are all very special."
+  ],
+  "top.last": [
+   "The last question! Double points!"
+  ]
+ }
+}

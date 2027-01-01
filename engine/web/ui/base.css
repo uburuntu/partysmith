@@ -1,0 +1,49 @@
+/* Theme variables. Every game overrides them in .g-<id> (see games/<id>/style.css). */
+:root, .g-hub {
+  --bg: var(--event-bg, #0f4a4b); --ink: var(--event-ink, #fff8ea); --dim: rgba(255, 248, 234, .72);
+  --accent: var(--event-accent, #ffd34e); --on-accent: #33210a; --accent2: #ef476f;
+  --card: rgba(255, 255, 255, .11); --card-ink: #fff8ea; --line: rgba(255, 255, 255, .2);
+  --field: #fff; --field-ink: #14201f;
+  --display: "Unbounded", sans-serif; --body: "Nunito", sans-serif;
+  --radius: 22px; --btn-shadow: 0 5px 0 rgba(0, 0, 0, .28); --card-shadow: 0 10px 30px rgba(0, 0, 0, .3); --border: 0 solid transparent;
+  --display-weight: 800; --display-case: none;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--event-bg, #0f4a4b); color: #fff8ea; font-family: "Nunito", sans-serif; overflow-wrap: break-word; }
+button { position: relative; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+button:focus-visible, a:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+a { color: inherit; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); line-height: 1.12; }
+svg { display: inline-block; vertical-align: -.18em; flex: none; }
+
+.avatar { position: relative; display: inline-block; flex: none; border-radius: 50%; border-style: solid; overflow: hidden; background: #234; vertical-align: middle; }
+.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.avatar.is-off img { filter: grayscale(1) brightness(.6); }
+.fit { overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.fit-in { max-width: 100%; text-align: center; line-height: 1.18; overflow-wrap: break-word; }
+.drawing { display: block; background: #fff; }
+
+.confetti, .specks { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -30px; border-radius: 2px; animation: conf linear infinite; }
+@keyframes conf { 0% { transform: translate(0, 0) rotate(var(--r)); opacity: 1; } 50% { transform: translate(40px, 575px) rotate(calc(var(--r) + 200deg)); } 90% { opacity: 1; } 100% { transform: translate(-20px, 1150px) rotate(calc(var(--r) + 400deg)); opacity: 0; } }
+.specks i { position: absolute; top: 0; border-radius: 50%; background: #fff; animation: specks linear infinite; will-change: transform; }
+@keyframes specks { 0% { transform: translate(0, -30px); } 50% { transform: translate(40px, 540px); } 100% { transform: translate(-20px, 1120px); } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes rise { from { transform: translateY(34px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+@keyframes wob { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .specks i, .confetti i { animation-duration: 30s; } }
+
+.oops { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #06201f; color: #fff8ea; font-size: 20px; } .oops p { margin: 14px 0 22px; } .oops button { padding: 14px 32px; border-radius: 30px; background: #ffd166; color: #33210a; font-weight: 900; }
+h1, h2, h3, .fit-in, .intro-r span, .lob-s, .look p { text-wrap: balance; }
+
+/* A small picture of a game: somebody from its key art up close. */
+.thumb { display: block; background: var(--bg) center / cover no-repeat; }
+/* An emoji inside text: a picture from /emoji/, as big as the letters around it. */
+party-emoji { display: inline-block; width: 1.18em; height: 1.18em; margin: 0 .04em; vertical-align: -.24em; background: center / contain no-repeat; }
+/* iPhones: an invisible system switch on every button, its tick is the only haptic a web page gets there. */
+.tick-switch { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; opacity: 0; display: none; } .fits .tick-switch, .rbar .tick-switch { display: block; } .still .tick-switch, .sheet .tick-switch, .b-danger .tick-switch { display: none; }

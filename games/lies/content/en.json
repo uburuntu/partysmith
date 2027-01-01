@@ -1,0 +1,1350 @@
+{
+ "facts": [
+  {
+   "text": "Wombat droppings are shaped like ____",
+   "truth": "cubes",
+   "form": "one word, plural",
+   "accept": [
+    "cube",
+    "dice",
+    "squares",
+    "little cubes"
+   ],
+   "lies": [
+    "croissants",
+    "stars",
+    "tiny sausages",
+    "hearts",
+    "spirals"
+   ],
+   "why": "Cubes don't roll away, and wombats stack them on rocks to mark their territory.",
+   "url": "https://en.wikipedia.org/wiki/Wombat"
+  },
+  {
+   "text": "Instead of sun cream, a hippo sweats a liquid that turns ____",
+   "truth": "red",
+   "form": "a colour",
+   "accept": [
+    "crimson",
+    "reddish"
+   ],
+   "lies": [
+    "blue",
+    "bright green",
+    "gold",
+    "purple",
+    "black"
+   ],
+   "why": "It comes out clear, turns red within minutes and protects the skin from sun and germs.",
+   "url": "https://en.wikipedia.org/wiki/Hippopotamus"
+  },
+  {
+   "text": "The fingerprints of a ____ are so like ours that they can be hard to tell apart under a microscope",
+   "truth": "koala",
+   "form": "an animal",
+   "accept": [
+    "koala bear"
+   ],
+   "lies": [
+    "raccoon",
+    "gecko",
+    "squirrel",
+    "pigeon",
+    "hamster"
+   ],
+   "why": "Even an electron microscope struggles, so a koala needs a very good alibi.",
+   "url": "https://en.wikipedia.org/wiki/Fingerprint"
+  },
+  {
+   "text": "Major General Sir Nils Olav of the Norwegian King's Guard is really a ____",
+   "truth": "penguin",
+   "form": "one word",
+   "accept": [
+    "king penguin"
+   ],
+   "lies": [
+    "goat",
+    "Labrador",
+    "statue",
+    "reindeer",
+    "parrot"
+   ],
+   "why": "He lives in Edinburgh Zoo, and Norwegian guardsmen visit to promote him.",
+   "url": "https://en.wikipedia.org/wiki/Nils_Olav"
+  },
+  {
+   "text": "About once a week a sloth climbs down from its tree to ____",
+   "truth": "go to the toilet",
+   "form": "a few words",
+   "accept": [
+    "poo",
+    "use the toilet",
+    "go to the loo",
+    "go to the bathroom",
+    "poop"
+   ],
+   "lies": [
+    "stretch its legs",
+    "sunbathe",
+    "look for a partner",
+    "eat ants",
+    "check the ground is still there"
+   ],
+   "why": "It is slow and dangerous, and biologists still argue about why sloths bother.",
+   "url": "https://en.wikipedia.org/wiki/Sloth"
+  },
+  {
+   "text": "Cats can't taste anything ____",
+   "truth": "sweet",
+   "form": "one word",
+   "accept": [
+    "sugary"
+   ],
+   "lies": [
+    "salty",
+    "sour",
+    "cold",
+    "spicy",
+    "expensive"
+   ],
+   "why": "All cats, from tabbies to tigers, have a broken gene for the sweet receptor.",
+   "url": "https://en.wikipedia.org/wiki/Cat"
+  },
+  {
+   "text": "To impress a female, an Adélie penguin brings her a ____",
+   "truth": "pebble",
+   "form": "a gift, one word",
+   "accept": [
+    "stone",
+    "rock",
+    "small stone"
+   ],
+   "lies": [
+    "fresh fish",
+    "feather",
+    "piece of ice",
+    "shell",
+    "squid"
+   ],
+   "why": "Pebbles are what nests are made of, so it is a very practical present.",
+   "url": "https://en.wikipedia.org/wiki/Pebbling"
+  },
+  {
+   "text": "Under its white fur a polar bear has ____ skin",
+   "truth": "black",
+   "form": "a colour",
+   "accept": [
+    "dark"
+   ],
+   "lies": [
+    "pink",
+    "blue",
+    "yellow",
+    "striped",
+    "white"
+   ],
+   "why": "The fur isn't white either. The hairs are see-through and only look white.",
+   "url": "https://en.wikipedia.org/wiki/Polar_bear"
+  },
+  {
+   "text": "To avoid drifting apart while asleep, sea otters wrap themselves in ____",
+   "truth": "seaweed",
+   "form": "one word",
+   "accept": [
+    "kelp",
+    "algae"
+   ],
+   "lies": [
+    "old nets",
+    "each other's tails",
+    "bubbles",
+    "jellyfish",
+    "sand"
+   ],
+   "why": "Long strands of kelp work like an anchor, or like a very wet duvet.",
+   "url": "https://en.wikipedia.org/wiki/Sea_otter"
+  },
+  {
+   "text": "In Switzerland it is against the law to keep just one ____",
+   "truth": "guinea pig",
+   "form": "a pet",
+   "accept": [
+    "guinea pigs"
+   ],
+   "lies": [
+    "goldfish bowl",
+    "snail",
+    "cuckoo clock",
+    "garden gnome",
+    "tortoise"
+   ],
+   "why": "They get lonely, so the Swiss can even hire a companion for a bereaved one.",
+   "url": "https://en.wikipedia.org/wiki/Guinea_pig"
+  },
+  {
+   "text": "The Japanese island of Okunoshima is overrun by hundreds of ____",
+   "truth": "rabbits",
+   "form": "animals",
+   "accept": [
+    "bunnies",
+    "rabbit"
+   ],
+   "lies": [
+    "geese",
+    "cats in hats",
+    "tortoises",
+    "monkeys",
+    "ducks"
+   ],
+   "why": "They meet visitors at the ferry and expect snacks.",
+   "url": "https://en.wikipedia.org/wiki/%C5%8Ckunoshima"
+  },
+  {
+   "text": "Kishi railway station in Japan officially appointed a ____ as its stationmaster",
+   "truth": "cat",
+   "form": "one word",
+   "accept": [
+    "kitty"
+   ],
+   "lies": [
+    "robot",
+    "monk",
+    "parrot",
+    "six year old",
+    "goose"
+   ],
+   "why": "Tama wore a small cap and brought so many visitors that the line was saved.",
+   "url": "https://en.wikipedia.org/wiki/Tama_(cat)"
+  },
+  {
+   "text": "In 1923 the jockey Frank Hayes won a race despite being ____",
+   "truth": "dead",
+   "form": "one word",
+   "accept": [
+    "deceased",
+    "not alive"
+   ],
+   "lies": [
+    "asleep",
+    "backwards",
+    "drunk",
+    "blindfolded",
+    "on a cow"
+   ],
+   "why": "His heart stopped during the race, and his horse Sweet Kiss carried him home first.",
+   "url": "https://en.wikipedia.org/wiki/Frank_Hayes_(jockey)"
+  },
+  {
+   "text": "For Marshal Zhukov, Coca-Cola made a secret version that looked like ____",
+   "truth": "vodka",
+   "form": "a drink",
+   "accept": [
+    "water"
+   ],
+   "lies": [
+    "milk",
+    "soup",
+    "tea",
+    "wine",
+    "petrol"
+   ],
+   "why": "It was colourless, in a clear bottle, so nobody would see him with an American drink.",
+   "url": "https://en.wikipedia.org/wiki/White_Coke"
+  },
+  {
+   "text": "In his New York hotel room, Nikola Tesla looked after sick ____",
+   "truth": "pigeons",
+   "form": "animals",
+   "accept": [
+    "birds",
+    "doves",
+    "pigeon"
+   ],
+   "lies": [
+    "lobsters",
+    "cats",
+    "bees",
+    "hamsters",
+    "snakes"
+   ],
+   "why": "He said he spent over two thousand dollars healing one white pigeon.",
+   "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+   "text": "From 1696 people in England paid tax on every ____ in their house",
+   "truth": "window",
+   "form": "a thing",
+   "accept": [
+    "windows"
+   ],
+   "lies": [
+    "chimney pot",
+    "candle",
+    "door handle",
+    "mirror",
+    "bed"
+   ],
+   "why": "Many people simply bricked them up, and you can still see it on old houses.",
+   "url": "https://en.wikipedia.org/wiki/Window_tax"
+  },
+  {
+   "text": "Before alarm clocks, a knocker-up could wake you by shooting ____ at your window",
+   "truth": "peas",
+   "form": "small things",
+   "accept": [
+    "dried peas",
+    "pea"
+   ],
+   "lies": [
+    "marbles",
+    "acorns",
+    "sugar lumps",
+    "buttons",
+    "herring"
+   ],
+   "why": "A pea shooter or a long stick did the job, for a few pence a week.",
+   "url": "https://en.wikipedia.org/wiki/Knocker-up"
+  },
+  {
+   "text": "Until 1948 you could win an Olympic medal for ____",
+   "truth": "painting",
+   "form": "a skill",
+   "accept": [
+    "art",
+    "sculpture",
+    "music",
+    "poetry",
+    "literature",
+    "architecture"
+   ],
+   "lies": [
+    "juggling",
+    "gardening",
+    "whistling",
+    "ballroom dancing",
+    "cooking"
+   ],
+   "why": "Painting, sculpture, music, writing and architecture all had medals.",
+   "url": "https://en.wikipedia.org/wiki/Art_competitions_at_the_Summer_Olympics"
+  },
+  {
+   "text": "At the 1936 Olympics, Liechtenstein and Haiti discovered they had the same ____",
+   "truth": "flag",
+   "form": "one word",
+   "accept": [
+    "flags"
+   ],
+   "lies": [
+    "anthem",
+    "king",
+    "coach",
+    "uniform",
+    "surname"
+   ],
+   "why": "Liechtenstein added a crown to its flag the next year.",
+   "url": "https://en.wikipedia.org/wiki/Flag_of_Liechtenstein"
+  },
+  {
+   "text": "Bubble wrap was invented by people trying to make ____",
+   "truth": "wallpaper",
+   "form": "a thing",
+   "accept": [
+    "wall paper",
+    "textured wallpaper"
+   ],
+   "lies": [
+    "a raincoat",
+    "a swimming pool",
+    "a mattress",
+    "quiet popcorn",
+    "a windscreen"
+   ],
+   "why": "Nobody wanted plastic walls, but everybody had something fragile to post.",
+   "url": "https://en.wikipedia.org/wiki/Bubble_wrap"
+  },
+  {
+   "text": "Play-Doh was first sold for cleaning ____",
+   "truth": "wallpaper",
+   "form": "a thing",
+   "accept": [
+    "wall paper"
+   ],
+   "lies": [
+    "teeth",
+    "carpets",
+    "horses",
+    "trombones",
+    "spectacles"
+   ],
+   "why": "It lifted coal soot off the walls, until children found a better use for it.",
+   "url": "https://en.wikipedia.org/wiki/Play-Doh"
+  },
+  {
+   "text": "The first webcam in the world was pointed at a ____",
+   "truth": "coffee pot",
+   "form": "a thing",
+   "accept": [
+    "coffee machine",
+    "coffee maker",
+    "pot of coffee",
+    "coffeepot"
+   ],
+   "lies": [
+    "goldfish",
+    "car park",
+    "sleeping guard",
+    "plant",
+    "biscuit tin"
+   ],
+   "why": "Cambridge researchers were tired of walking to an empty pot.",
+   "url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+  },
+  {
+   "text": "The first thing ever sold on eBay was a broken ____",
+   "truth": "laser pointer",
+   "form": "a thing",
+   "accept": [
+    "laser",
+    "pointer"
+   ],
+   "lies": [
+    "umbrella",
+    "toaster",
+    "guitar",
+    "trombone",
+    "garden gnome"
+   ],
+   "why": "The buyer explained that he collected broken laser pointers.",
+   "url": "https://en.wikipedia.org/wiki/EBay"
+  },
+  {
+   "text": "Counted one by one, the world's biggest maker of tyres is ____",
+   "truth": "Lego",
+   "form": "a company",
+   "accept": [
+    "the lego group"
+   ],
+   "lies": [
+    "Ferrari",
+    "Ikea",
+    "Nokia",
+    "Fisher-Price",
+    "Disney"
+   ],
+   "why": "Hundreds of millions of tiny ones roll out of the factory every year.",
+   "url": "https://en.wikipedia.org/wiki/Lego"
+  },
+  {
+   "text": "Nintendo began in 1889 by making ____",
+   "truth": "playing cards",
+   "form": "things",
+   "accept": [
+    "cards"
+   ],
+   "lies": [
+    "umbrellas",
+    "rice cookers",
+    "kites",
+    "wooden ducks",
+    "slippers"
+   ],
+   "why": "They were painted by hand, almost a century before Mario.",
+   "url": "https://en.wikipedia.org/wiki/Nintendo"
+  },
+  {
+   "text": "Before sports cars, Ferruccio Lamborghini made his fortune from ____",
+   "truth": "tractors",
+   "form": "things",
+   "accept": [
+    "tractor"
+   ],
+   "lies": [
+    "ice cream",
+    "pianos",
+    "tights",
+    "coffins",
+    "bicycles"
+   ],
+   "why": "You can still buy a Lamborghini tractor today.",
+   "url": "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+  },
+  {
+   "text": "The man who designed the Pringles can had some of his ashes buried in ____",
+   "truth": "a Pringles can",
+   "form": "a few words",
+   "accept": [
+    "pringles can",
+    "pringles tube",
+    "a can of pringles",
+    "a pringles tube"
+   ],
+   "lies": [
+    "a cricket bat",
+    "a bowling ball",
+    "a crisp factory",
+    "the Moon",
+    "a teapot"
+   ],
+   "why": "His children stopped at a shop on the way and chose the original flavour.",
+   "url": "https://en.wikipedia.org/wiki/Fredric_J._Baur"
+  },
+  {
+   "text": "In 1971 the astronaut Alan Shepard played ____ on the Moon",
+   "truth": "golf",
+   "form": "a game",
+   "accept": [
+    "some golf"
+   ],
+   "lies": [
+    "chess",
+    "the trumpet",
+    "darts",
+    "tennis",
+    "hopscotch"
+   ],
+   "why": "He fixed a golf club head to a sampling tool and hit two balls.",
+   "url": "https://en.wikipedia.org/wiki/Alan_Shepard"
+  },
+  {
+   "text": "Sunsets on Mars are ____",
+   "truth": "blue",
+   "form": "a colour",
+   "accept": [
+    "bluish"
+   ],
+   "lies": [
+    "green",
+    "striped",
+    "pitch black",
+    "purple",
+    "square"
+   ],
+   "why": "Fine dust lets blue light through, so the sky glows blue around the Sun.",
+   "url": "https://science.nasa.gov/resource/sunset-in-mars-gale-crater/"
+  },
+  {
+   "text": "One year after landing on Mars, the rover Curiosity ____",
+   "truth": "sang itself Happy Birthday",
+   "form": "a few words",
+   "accept": [
+    "sang happy birthday",
+    "sang happy birthday to itself",
+    "sang a song",
+    "played happy birthday"
+   ],
+   "lies": [
+    "got lost for a week",
+    "took a day off",
+    "drew a smiley face",
+    "ran over a flag",
+    "asked to come home"
+   ],
+   "why": "Engineers made one of its instruments hum the tune.",
+   "url": "https://en.wikipedia.org/wiki/Curiosity_(rover)"
+  },
+  {
+   "text": "William Herschel wanted to name the planet Uranus after ____",
+   "truth": "King George",
+   "form": "a person",
+   "accept": [
+    "george",
+    "king george iii",
+    "george iii",
+    "the king"
+   ],
+   "lies": [
+    "his wife",
+    "his dog",
+    "Shakespeare",
+    "his landlord",
+    "Napoleon"
+   ],
+   "why": "George's Star never caught on outside Britain, and schoolchildren are grateful to this day.",
+   "url": "https://en.wikipedia.org/wiki/Uranus"
+  },
+  {
+   "text": "The name Pluto was suggested in 1930 by ____",
+   "truth": "a schoolgirl",
+   "form": "who was it?",
+   "accept": [
+    "a girl",
+    "schoolgirl",
+    "an 11 year old girl",
+    "a child",
+    "venetia burney"
+   ],
+   "lies": [
+    "Walt Disney",
+    "a postman",
+    "the Pope",
+    "a bus driver",
+    "a dog breeder"
+   ],
+   "why": "Venetia Burney from Oxford was eleven and suggested it at breakfast.",
+   "url": "https://en.wikipedia.org/wiki/Venetia_Burney"
+  },
+  {
+   "text": "In 1995 a Space Shuttle launch was delayed by ____",
+   "truth": "woodpeckers",
+   "form": "animals",
+   "accept": [
+    "a woodpecker",
+    "birds",
+    "woodpecker"
+   ],
+   "lies": [
+    "a picnic",
+    "cows",
+    "lost keys",
+    "bees",
+    "a choir"
+   ],
+   "why": "They pecked dozens of holes in the foam of the fuel tank.",
+   "url": "https://en.wikipedia.org/wiki/STS-70"
+  },
+  {
+   "text": "In 1950 in Wuppertal, Germany, ____ jumped out of a hanging train into a river",
+   "truth": "an elephant",
+   "form": "who or what?",
+   "accept": [
+    "elephant",
+    "a baby elephant",
+    "a circus elephant"
+   ],
+   "lies": [
+    "a bride",
+    "a brass band",
+    "a lion",
+    "a postman",
+    "the mayor"
+   ],
+   "why": "Tuffi was there to advertise a circus. She landed with only scratches.",
+   "url": "https://en.wikipedia.org/wiki/Tuffi"
+  },
+  {
+   "text": "The German town of Nördlingen stands entirely inside ____",
+   "truth": "a meteorite crater",
+   "form": "a place",
+   "accept": [
+    "a crater",
+    "meteor crater",
+    "a meteor crater",
+    "an impact crater"
+   ],
+   "lies": [
+    "an old stadium",
+    "a volcano",
+    "a salt mine",
+    "a shopping centre",
+    "a giant wheel"
+   ],
+   "why": "The walls of its houses contain millions of tiny diamonds.",
+   "url": "https://en.wikipedia.org/wiki/N%C3%B6rdlingen"
+  },
+  {
+   "text": "An organ in Halberstadt, Germany, is playing a piece that will end in the year ____",
+   "truth": "2640",
+   "form": "a year",
+   "accept": [
+    "the year 2640"
+   ],
+   "lies": [
+    "2031",
+    "2099",
+    "3000",
+    "2222",
+    "9999"
+   ],
+   "why": "John Cage called it As Slow as Possible. It started in 2001.",
+   "url": "https://en.wikipedia.org/wiki/As_Slow_as_Possible"
+  },
+  {
+   "text": "Every July, royal officials on the River Thames count the ____",
+   "truth": "swans",
+   "form": "one word",
+   "accept": [
+    "swan",
+    "the swans"
+   ],
+   "lies": [
+    "boats",
+    "ducks",
+    "bridges",
+    "tourists",
+    "fish"
+   ],
+   "why": "It takes five days. The swans are weighed, checked and let go.",
+   "url": "https://en.wikipedia.org/wiki/Swan_Upping"
+  },
+  {
+   "text": "Every year in Gloucestershire people throw themselves down a steep hill after a ____",
+   "truth": "wheel of cheese",
+   "form": "a thing",
+   "accept": [
+    "cheese",
+    "round of cheese",
+    "rolling cheese",
+    "piece of cheese"
+   ],
+   "lies": [
+    "barrel of cider",
+    "pig",
+    "giant pumpkin",
+    "tractor tyre",
+    "bride"
+   ],
+   "why": "The winner keeps the cheese. Everybody keeps the bruises.",
+   "url": "https://en.wikipedia.org/wiki/Cooper%27s_Hill_Cheese-Rolling_and_Wake"
+  },
+  {
+   "text": "Wales hosts the world championship in snorkelling through a ____",
+   "truth": "bog",
+   "form": "a place",
+   "accept": [
+    "peat bog",
+    "swamp",
+    "marsh"
+   ],
+   "lies": [
+    "car wash",
+    "duck pond",
+    "village hall",
+    "bath of beans",
+    "canal"
+   ],
+   "why": "Two lengths of a muddy trench, and only flippers are allowed.",
+   "url": "https://en.wikipedia.org/wiki/Bog_snorkelling"
+  },
+  {
+   "text": "In 1974 a pub in England invented a world championship in ____ wrestling",
+   "truth": "toe",
+   "form": "one word",
+   "accept": [
+    "toes",
+    "big toe"
+   ],
+   "lies": [
+    "sausage",
+    "moustache",
+    "goose",
+    "duvet",
+    "spoon"
+   ],
+   "why": "It is arm wrestling for feet. Shoes off, please.",
+   "url": "https://en.wikipedia.org/wiki/Toe_wrestling"
+  },
+  {
+   "text": "Until 1999 the kingdom of Bhutan had no ____",
+   "truth": "television",
+   "form": "one word",
+   "accept": [
+    "tv",
+    "tv channels",
+    "tvs",
+    "televisions"
+   ],
+   "lies": [
+    "traffic",
+    "forks",
+    "schools",
+    "spoons",
+    "roads"
+   ],
+   "why": "It was one of the last countries to switch on. It does measure happiness, though.",
+   "url": "https://en.wikipedia.org/wiki/Television_in_Bhutan"
+  },
+  {
+   "text": "On the island of La Gomera people talk across valleys by ____",
+   "truth": "whistling",
+   "form": "one word",
+   "accept": [
+    "whistle",
+    "whistles"
+   ],
+   "lies": [
+    "drumming",
+    "waving flags",
+    "yodelling",
+    "throwing stones",
+    "mirrors"
+   ],
+   "why": "The whistled language carries for miles and is taught in schools.",
+   "url": "https://en.wikipedia.org/wiki/Silbo_Gomero"
+  },
+  {
+   "text": "Unlike most, the national anthem of Spain has no ____",
+   "truth": "words",
+   "form": "one word",
+   "accept": [
+    "lyrics",
+    "text"
+   ],
+   "lies": [
+    "tune",
+    "drums",
+    "ending",
+    "fans",
+    "trumpets"
+   ],
+   "why": "Words have been suggested many times, but never agreed on.",
+   "url": "https://en.wikipedia.org/wiki/Marcha_Real"
+  },
+  {
+   "text": "Finland hosts the world championship in carrying your ____",
+   "truth": "wife",
+   "form": "one word",
+   "accept": [
+    "wives",
+    "spouse",
+    "partner"
+   ],
+   "lies": [
+    "mother-in-law",
+    "sofa",
+    "boss",
+    "grandmother",
+    "piano"
+   ],
+   "why": "One popular technique has her hanging upside down on his back.",
+   "url": "https://en.wikipedia.org/wiki/Wife-carrying"
+  },
+  {
+   "text": "Finland also gave the world a championship in throwing ____",
+   "truth": "mobile phones",
+   "form": "things",
+   "accept": [
+    "phones",
+    "mobiles",
+    "cell phones",
+    "a mobile phone"
+   ],
+   "lies": [
+    "wedding cakes",
+    "herrings",
+    "teapots",
+    "saunas",
+    "wet socks"
+   ],
+   "why": "Distance counts, and there is a freestyle category too.",
+   "url": "https://en.wikipedia.org/wiki/Mobile_phone_throwing"
+  },
+  {
+   "text": "To a botanist, a banana is a ____",
+   "truth": "berry",
+   "form": "one word",
+   "accept": [
+    "berries"
+   ],
+   "lies": [
+    "flower",
+    "nut",
+    "root",
+    "leaf",
+    "mistake"
+   ],
+   "why": "And strawberries and raspberries are not. Botanists are fun at parties.",
+   "url": "https://en.wikipedia.org/wiki/Banana"
+  },
+  {
+   "text": "Bach wrote a comic piece about a girl who refuses to give up ____",
+   "truth": "coffee",
+   "form": "one word",
+   "accept": [
+    "drinking coffee"
+   ],
+   "lies": [
+    "her parrot",
+    "gambling",
+    "sausages",
+    "snoring",
+    "the trombone"
+   ],
+   "why": "Bach often played in a coffee house himself.",
+   "url": "https://en.wikipedia.org/wiki/Schweigt_stille,_plaudert_nicht,_BWV_211"
+  },
+  {
+   "text": "One very expensive coffee from Thailand is first eaten by ____",
+   "truth": "elephants",
+   "form": "animals",
+   "accept": [
+    "elephant",
+    "an elephant"
+   ],
+   "lies": [
+    "monks",
+    "goldfish",
+    "goats",
+    "tourists",
+    "parrots"
+   ],
+   "why": "People say it takes away the bitterness. They also say it is washed very well.",
+   "url": "https://en.wikipedia.org/wiki/Black_Ivory_Coffee"
+  },
+  {
+   "text": "Hawaiian pizza was invented in ____",
+   "truth": "Canada",
+   "form": "a country",
+   "accept": [
+    "ontario",
+    "ontario canada"
+   ],
+   "lies": [
+    "Hawaii",
+    "Italy",
+    "Scotland",
+    "Japan",
+    "a submarine"
+   ],
+   "why": "Sam Panopoulos, born in Greece, opened a tin of pineapple in Ontario in 1962.",
+   "url": "https://en.wikipedia.org/wiki/Hawaiian_pizza"
+  },
+  {
+   "text": "An Italian bank accepts ____ as security for loans",
+   "truth": "cheese",
+   "form": "one word",
+   "accept": [
+    "parmesan",
+    "wheels of cheese",
+    "parmesan cheese",
+    "wheels of parmesan"
+   ],
+   "lies": [
+    "grandmothers",
+    "olive oil",
+    "vintage scooters",
+    "recipes",
+    "opera tickets"
+   ],
+   "why": "Parmesan ages in the vaults of the bank and only gets more valuable.",
+   "url": "https://en.wikipedia.org/wiki/Credito_Emiliano"
+  },
+  {
+   "text": "Quebec keeps a strategic national reserve of ____",
+   "truth": "maple syrup",
+   "form": "food or drink",
+   "accept": [
+    "syrup"
+   ],
+   "lies": [
+    "pancakes",
+    "hockey sticks",
+    "moose",
+    "gravy",
+    "snow"
+   ],
+   "why": "Thousands of tonnes wait in barrels in case of a bad spring.",
+   "url": "https://en.wikipedia.org/wiki/Global_Strategic_Maple_Syrup_Reserve"
+  },
+  {
+   "text": "In 1961 a painting by Matisse hung in a New York museum for 47 days ____",
+   "truth": "upside down",
+   "form": "a few words",
+   "accept": [
+    "upside-down",
+    "the wrong way up",
+    "wrong way up"
+   ],
+   "lies": [
+    "behind a door",
+    "in the toilets",
+    "facing the wall",
+    "with a price tag on",
+    "as a tablecloth"
+   ],
+   "why": "No guard or curator noticed. A visitor did.",
+   "url": "https://en.wikipedia.org/wiki/Le_Bateau"
+  },
+  {
+   "text": "Salvador Dalí designed the logo of ____",
+   "truth": "Chupa Chups",
+   "form": "a brand",
+   "accept": [
+    "chupa chup",
+    "chupachups",
+    "chupa chups lollipops"
+   ],
+   "lies": [
+    "Lego",
+    "Ferrari",
+    "Toblerone",
+    "Ikea",
+    "Nutella"
+   ],
+   "why": "The yellow and red daisy on the lollipop is from 1969.",
+   "url": "https://en.wikipedia.org/wiki/Chupa_Chups"
+  },
+  {
+   "text": "An orchestra in Vienna plays instruments made of ____",
+   "truth": "vegetables",
+   "form": "things",
+   "accept": [
+    "vegetable",
+    "veg",
+    "fresh vegetables"
+   ],
+   "lies": [
+    "ice",
+    "bones",
+    "bread",
+    "old shoes",
+    "chocolate"
+   ],
+   "why": "They carve carrot flutes before every concert, and make soup afterwards.",
+   "url": "https://en.wikipedia.org/wiki/Vegetable_Orchestra"
+  },
+  {
+   "text": "In 2020 Barcelona's opera house reopened with a concert for an audience of ____",
+   "truth": "plants",
+   "form": "one word",
+   "accept": [
+    "house plants",
+    "houseplants",
+    "potted plants"
+   ],
+   "lies": [
+    "dogs",
+    "mannequins",
+    "babies",
+    "pigeons",
+    "robots"
+   ],
+   "why": "A string quartet played Puccini to 2,292 of them.",
+   "url": "https://en.wikipedia.org/wiki/Gran_Teatre_del_Liceu"
+  },
+  {
+   "text": "In Malay, orangutan means \"____\"",
+   "truth": "person of the forest",
+   "form": "a few words",
+   "accept": [
+    "forest person",
+    "man of the forest",
+    "forest man",
+    "jungle man",
+    "person of the jungle",
+    "people of the forest"
+   ],
+   "lies": [
+    "ginger uncle",
+    "long arms",
+    "he who sulks",
+    "tree carpet",
+    "quiet giant"
+   ],
+   "why": "Orang is person and hutan is forest.",
+   "url": "https://en.wikipedia.org/wiki/Orangutan"
+  },
+  {
+   "text": "The word galaxy comes from the Greek word for ____",
+   "truth": "milk",
+   "form": "one word",
+   "accept": [
+    "milky"
+   ],
+   "lies": [
+    "dust",
+    "spoon",
+    "sugar",
+    "sheep",
+    "salt"
+   ],
+   "why": "That is why it is also the Milky Way.",
+   "url": "https://en.wikipedia.org/wiki/Galaxy"
+  },
+  {
+   "text": "The word muscle comes from the Latin for \"little ____\"",
+   "truth": "mouse",
+   "form": "one word",
+   "accept": [
+    "mice"
+   ],
+   "lies": [
+    "sausage",
+    "loaf",
+    "hill",
+    "fish",
+    "bully"
+   ],
+   "why": "Romans thought a flexing arm looked like a mouse under the skin.",
+   "url": "https://en.wikipedia.org/wiki/Muscle"
+  },
+  {
+   "text": "In Iceland the phone book is sorted by ____",
+   "truth": "first name",
+   "form": "a few words",
+   "accept": [
+    "first names",
+    "given name",
+    "forename",
+    "given names"
+   ],
+   "lies": [
+    "shoe size",
+    "street",
+    "age",
+    "favourite fish",
+    "height"
+   ],
+   "why": "Most Icelanders have no family name, so Björk really is just Björk.",
+   "url": "https://en.wikipedia.org/wiki/Icelandic_name"
+  },
+  {
+   "text": "The famous \"horn\" of a narwhal is really a ____",
+   "truth": "tooth",
+   "form": "one word",
+   "accept": [
+    "tusk",
+    "teeth",
+    "long tooth"
+   ],
+   "lies": [
+    "nose",
+    "rib",
+    "finger",
+    "antenna",
+    "toenail"
+   ],
+   "why": "It is an upper tooth and can grow up to three metres.",
+   "url": "https://en.wikipedia.org/wiki/Narwhal"
+  },
+  {
+   "text": "The bug found in a Harvard computer in 1947 was an actual ____",
+   "truth": "moth",
+   "form": "an animal",
+   "accept": [
+    "a moth"
+   ],
+   "lies": [
+    "cockroach",
+    "spider",
+    "mouse",
+    "ladybird",
+    "frog"
+   ],
+   "why": "Engineers taped it into the logbook as the first real bug found.",
+   "url": "https://en.wikipedia.org/wiki/Computer_bug"
+  },
+  {
+   "text": "Bluetooth is named after a ____",
+   "truth": "king",
+   "form": "one word",
+   "accept": [
+    "viking king",
+    "danish king",
+    "king of denmark"
+   ],
+   "lies": [
+    "dentist",
+    "whale",
+    "pirate",
+    "nursery rhyme",
+    "toothpaste"
+   ],
+   "why": "Harald Bluetooth ruled Denmark in the tenth century, without headphones.",
+   "url": "https://en.wikipedia.org/wiki/Bluetooth"
+  },
+  {
+   "text": "Mario was named after Nintendo's ____",
+   "truth": "landlord",
+   "form": "a person",
+   "accept": [
+    "landlord in america",
+    "warehouse landlord"
+   ],
+   "lies": [
+    "plumber",
+    "pizza delivery man",
+    "dentist",
+    "cleaner",
+    "accountant"
+   ],
+   "why": "Mario Segale had come to ask for the rent.",
+   "url": "https://en.wikipedia.org/wiki/Mario"
+  },
+  {
+   "text": "The microwave oven was invented after a ____ melted in an engineer's pocket",
+   "truth": "chocolate bar",
+   "form": "a thing",
+   "accept": [
+    "bar of chocolate",
+    "chocolate",
+    "candy bar",
+    "sweet"
+   ],
+   "lies": [
+    "cheese sandwich",
+    "crayon",
+    "candle",
+    "pair of glasses",
+    "spoon"
+   ],
+   "why": "Percy Spencer was standing next to a working radar.",
+   "url": "https://en.wikipedia.org/wiki/Percy_Spencer"
+  },
+  {
+   "text": "The first item ever scanned with a supermarket barcode was ____",
+   "truth": "chewing gum",
+   "form": "a product",
+   "accept": [
+    "gum",
+    "a pack of gum",
+    "packet of chewing gum",
+    "a pack of chewing gum"
+   ],
+   "lies": [
+    "a banana",
+    "a tin of soup",
+    "nappies",
+    "dog food",
+    "toilet paper"
+   ],
+   "why": "It happened in Ohio in 1974: a pack of fifty sticks.",
+   "url": "https://en.wikipedia.org/wiki/Universal_Product_Code"
+  },
+  {
+   "text": "Earle Dickson invented the sticking plaster for his ____",
+   "truth": "wife",
+   "form": "a person",
+   "accept": [
+    "wife josephine",
+    "spouse"
+   ],
+   "lies": [
+    "dog",
+    "teddy bear",
+    "boxing career",
+    "mother-in-law",
+    "cat"
+   ],
+   "why": "Josephine kept cutting her fingers in the kitchen.",
+   "url": "https://en.wikipedia.org/wiki/Band-Aid"
+  },
+  {
+   "text": "On the third level of the Eiffel Tower, Gustave Eiffel built himself ____",
+   "truth": "an apartment",
+   "form": "a thing",
+   "accept": [
+    "apartment",
+    "a flat",
+    "flat",
+    "a private apartment",
+    "an office"
+   ],
+   "lies": [
+    "a swimming pool",
+    "a bakery",
+    "a bowling alley",
+    "a pigeon house",
+    "a slide"
+   ],
+   "why": "He furnished it and invited guests such as Thomas Edison.",
+   "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+   "text": "In one sport, rounds of boxing alternate with ____",
+   "truth": "chess",
+   "form": "a game",
+   "accept": [
+    "a game of chess",
+    "playing chess"
+   ],
+   "lies": [
+    "ballet",
+    "knitting",
+    "karaoke",
+    "maths",
+    "baking"
+   ],
+   "why": "In chess boxing you can win by knockout or by checkmate.",
+   "url": "https://en.wikipedia.org/wiki/Chess_boxing"
+  },
+  {
+   "text": "Doing housework in dangerous places is a sport called extreme ____",
+   "truth": "ironing",
+   "form": "one word",
+   "accept": [
+    "iron"
+   ],
+   "lies": [
+    "hoovering",
+    "dusting",
+    "washing up",
+    "gardening",
+    "folding"
+   ],
+   "why": "People have done it on cliffs, under water and while skydiving.",
+   "url": "https://en.wikipedia.org/wiki/Extreme_ironing"
+  },
+  {
+   "text": "At English shin-kicking championships, people stuff their trousers with ____",
+   "truth": "straw",
+   "form": "one word",
+   "accept": [
+    "hay"
+   ],
+   "lies": [
+    "newspapers",
+    "feathers",
+    "sponges",
+    "potatoes",
+    "wool"
+   ],
+   "why": "It started in the Cotswolds in the 1600s, and it is exactly what it sounds like.",
+   "url": "https://en.wikipedia.org/wiki/Shin-kicking"
+  },
+  {
+   "text": "Vanilla pods grow on a kind of ____",
+   "truth": "orchid",
+   "form": "a plant",
+   "accept": [
+    "orchids",
+    "orchid vine"
+   ],
+   "lies": [
+    "cactus",
+    "palm tree",
+    "mushroom",
+    "potato",
+    "pine"
+   ],
+   "why": "The smell of every birthday cake comes from a climbing orchid.",
+   "url": "https://en.wikipedia.org/wiki/Vanilla"
+  },
+  {
+   "text": "Paddington Bear came to London from ____",
+   "truth": "Peru",
+   "form": "a country",
+   "accept": [
+    "darkest peru",
+    "deepest darkest peru"
+   ],
+   "lies": [
+    "Canada",
+    "Russia",
+    "Wales",
+    "Brazil",
+    "Narnia"
+   ],
+   "why": "Darkest Peru, to be precise, with a suitcase and a hat.",
+   "url": "https://en.wikipedia.org/wiki/Paddington_Bear"
+  },
+  {
+   "text": "Sherlock Holmes retired to the countryside to keep ____",
+   "truth": "bees",
+   "form": "one word",
+   "accept": [
+    "bee hives",
+    "beehives",
+    "honey bees"
+   ],
+   "lies": [
+    "secrets",
+    "goats",
+    "a diary of crimes",
+    "pigs",
+    "a pub"
+   ],
+   "why": "He even wrote a handbook about it, on a small farm in Sussex.",
+   "url": "https://en.wikipedia.org/wiki/Sherlock_Holmes"
+  }
+ ]
+}

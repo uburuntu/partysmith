@@ -1,0 +1,1314 @@
+{
+ "hero": {
+  "w": 1774,
+  "h": 887,
+  "webp": [
+   [
+    1000,
+    "hero-1000.4b444dc8.webp"
+   ],
+   [
+    1440,
+    "hero-1440.284c31b4.webp"
+   ],
+   [
+    1774,
+    "hero-1774.aadeef07.webp"
+   ]
+  ],
+  "avif": [
+   [
+    1000,
+    "hero-1000.17a3b9c6.avif"
+   ],
+   [
+    1440,
+    "hero-1440.54014aa9.avif"
+   ],
+   [
+    1774,
+    "hero-1774.b40d02ee.avif"
+   ]
+  ]
+ },
+ "tall": {
+  "w": 1080,
+  "h": 1209,
+  "webp": [
+   [
+    480,
+    "tall-480.95fdd9d9.webp"
+   ],
+   [
+    780,
+    "tall-780.1d9b8e2b.webp"
+   ],
+   [
+    1080,
+    "tall-1080.09e55bca.webp"
+   ]
+  ],
+  "avif": [
+   [
+    480,
+    "tall-480.73ccf47d.avif"
+   ],
+   [
+    780,
+    "tall-780.f82d3069.avif"
+   ],
+   [
+    1080,
+    "tall-1080.e3af1d73.avif"
+   ]
+  ]
+ },
+ "receipt": {
+  "w": 680,
+  "h": 1146,
+  "webp": [
+   [
+    340,
+    "receipt-340.590323b8.webp"
+   ],
+   [
+    680,
+    "receipt-680.5110629b.webp"
+   ]
+  ]
+ },
+ "smallprint": {
+  "w": 900,
+  "h": 907,
+  "webp": [
+   [
+    480,
+    "smallprint-480.80c78a19.webp"
+   ],
+   [
+    900,
+    "smallprint-900.a196492a.webp"
+   ]
+  ]
+ },
+ "interview": {
+  "w": 1160,
+  "h": 671,
+  "webp": [
+   [
+    480,
+    "interview-480.829185eb.webp"
+   ],
+   [
+    800,
+    "interview-800.0b218356.webp"
+   ],
+   [
+    1160,
+    "interview-1160.3b026c96.webp"
+   ]
+  ]
+ },
+ "cake": {
+  "w": 840,
+  "h": 1046,
+  "webp": [
+   [
+    420,
+    "cake-420.677b216c.webp"
+   ],
+   [
+    840,
+    "cake-840.fcb7f9c5.webp"
+   ]
+  ]
+ },
+ "sofa": {
+  "w": 1160,
+  "h": 660,
+  "webp": [
+   [
+    480,
+    "sofa-480.2af03ad7.webp"
+   ],
+   [
+    800,
+    "sofa-800.db9a63c0.webp"
+   ],
+   [
+    1160,
+    "sofa-1160.183dee97.webp"
+   ]
+  ]
+ },
+ "jokes": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "jokes-480.f753338b.webp"
+   ],
+   [
+    800,
+    "jokes-800.a672767f.webp"
+   ],
+   [
+    1100,
+    "jokes-1100.5292a4b5.webp"
+   ],
+   [
+    1560,
+    "jokes-1560.7231911b.webp"
+   ]
+  ]
+ },
+ "jokes-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "jokes-s-300.b3827c0b.webp"
+   ],
+   [
+    500,
+    "jokes-s-500.d6e41136.webp"
+   ]
+  ]
+ },
+ "jokes-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "jokes-1-480.6c07d5c6.webp"
+   ],
+   [
+    800,
+    "jokes-1-800.8b01b067.webp"
+   ],
+   [
+    1100,
+    "jokes-1-1100.fab9f14b.webp"
+   ],
+   [
+    1560,
+    "jokes-1-1560.544f2cfe.webp"
+   ]
+  ]
+ },
+ "jokes-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "jokes-2-480.951f40a7.webp"
+   ],
+   [
+    800,
+    "jokes-2-800.7b6cb22b.webp"
+   ],
+   [
+    1100,
+    "jokes-2-1100.4633ff6b.webp"
+   ],
+   [
+    1560,
+    "jokes-2-1560.376598ac.webp"
+   ]
+  ]
+ },
+ "gossip": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "gossip-480.0ef26acd.webp"
+   ],
+   [
+    800,
+    "gossip-800.a2f77c27.webp"
+   ],
+   [
+    1100,
+    "gossip-1100.0f67057c.webp"
+   ],
+   [
+    1560,
+    "gossip-1560.3228b309.webp"
+   ]
+  ]
+ },
+ "gossip-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "gossip-s-300.e0fa24f3.webp"
+   ],
+   [
+    500,
+    "gossip-s-500.37e27e7a.webp"
+   ]
+  ]
+ },
+ "gossip-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "gossip-1-480.7c2a3e4c.webp"
+   ],
+   [
+    800,
+    "gossip-1-800.a66be384.webp"
+   ],
+   [
+    1100,
+    "gossip-1-1100.f17414a8.webp"
+   ],
+   [
+    1560,
+    "gossip-1-1560.d4f58d56.webp"
+   ]
+  ]
+ },
+ "gossip-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "gossip-2-480.b616833a.webp"
+   ],
+   [
+    800,
+    "gossip-2-800.adc20a6e.webp"
+   ],
+   [
+    1100,
+    "gossip-2-1100.abfaec1a.webp"
+   ],
+   [
+    1560,
+    "gossip-2-1560.9ff78969.webp"
+   ]
+  ]
+ },
+ "croc": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "croc-480.2f104472.webp"
+   ],
+   [
+    800,
+    "croc-800.e76a9079.webp"
+   ],
+   [
+    1100,
+    "croc-1100.ed652130.webp"
+   ],
+   [
+    1560,
+    "croc-1560.f9ced139.webp"
+   ]
+  ]
+ },
+ "croc-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "croc-s-300.dbffba15.webp"
+   ],
+   [
+    500,
+    "croc-s-500.7d466057.webp"
+   ]
+  ]
+ },
+ "croc-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "croc-1-480.a17cc48e.webp"
+   ],
+   [
+    800,
+    "croc-1-800.9065f88a.webp"
+   ],
+   [
+    1100,
+    "croc-1-1100.4e9b9c2a.webp"
+   ],
+   [
+    1560,
+    "croc-1-1560.88e4459c.webp"
+   ]
+  ]
+ },
+ "croc-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "croc-2-480.ddb71804.webp"
+   ],
+   [
+    800,
+    "croc-2-800.bf549017.webp"
+   ],
+   [
+    1100,
+    "croc-2-1100.f4a39107.webp"
+   ],
+   [
+    1560,
+    "croc-2-1560.0c27bfb6.webp"
+   ]
+  ]
+ },
+ "doodles": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "doodles-480.798469c3.webp"
+   ],
+   [
+    800,
+    "doodles-800.d41ec41a.webp"
+   ],
+   [
+    1100,
+    "doodles-1100.3d5094b1.webp"
+   ],
+   [
+    1560,
+    "doodles-1560.43ef42bf.webp"
+   ]
+  ]
+ },
+ "doodles-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "doodles-s-300.168a9bc5.webp"
+   ],
+   [
+    500,
+    "doodles-s-500.4a302412.webp"
+   ]
+  ]
+ },
+ "doodles-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "doodles-1-480.cb3beb01.webp"
+   ],
+   [
+    800,
+    "doodles-1-800.d9859190.webp"
+   ],
+   [
+    1100,
+    "doodles-1-1100.ce1a4edc.webp"
+   ],
+   [
+    1560,
+    "doodles-1-1560.a6a5a7fb.webp"
+   ]
+  ]
+ },
+ "doodles-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "doodles-2-480.b7497f26.webp"
+   ],
+   [
+    800,
+    "doodles-2-800.1d6d901a.webp"
+   ],
+   [
+    1100,
+    "doodles-2-1100.92019d17.webp"
+   ],
+   [
+    1560,
+    "doodles-2-1560.f6e33492.webp"
+   ]
+  ]
+ },
+ "lies": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "lies-480.d13cdb2d.webp"
+   ],
+   [
+    800,
+    "lies-800.cad7d450.webp"
+   ],
+   [
+    1100,
+    "lies-1100.28d6df10.webp"
+   ],
+   [
+    1560,
+    "lies-1560.00313cf5.webp"
+   ]
+  ]
+ },
+ "lies-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "lies-s-300.8ce8898f.webp"
+   ],
+   [
+    500,
+    "lies-s-500.7d778096.webp"
+   ]
+  ]
+ },
+ "lies-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "lies-1-480.b8c71247.webp"
+   ],
+   [
+    800,
+    "lies-1-800.f3161457.webp"
+   ],
+   [
+    1100,
+    "lies-1-1100.18a57d84.webp"
+   ],
+   [
+    1560,
+    "lies-1-1560.0ccc331e.webp"
+   ]
+  ]
+ },
+ "lies-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "lies-2-480.3023489e.webp"
+   ],
+   [
+    800,
+    "lies-2-800.4a409b26.webp"
+   ],
+   [
+    1100,
+    "lies-2-1100.e48df6bf.webp"
+   ],
+   [
+    1560,
+    "lies-2-1560.78bac0fd.webp"
+   ]
+  ]
+ },
+ "top": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "top-480.9561d4c7.webp"
+   ],
+   [
+    800,
+    "top-800.4b622e99.webp"
+   ],
+   [
+    1100,
+    "top-1100.d393d2c0.webp"
+   ],
+   [
+    1560,
+    "top-1560.4b893969.webp"
+   ]
+  ]
+ },
+ "top-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "top-s-300.fc4751b2.webp"
+   ],
+   [
+    500,
+    "top-s-500.743d01ac.webp"
+   ]
+  ]
+ },
+ "top-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "top-1-480.ec9b15a8.webp"
+   ],
+   [
+    800,
+    "top-1-800.e3e6f398.webp"
+   ],
+   [
+    1100,
+    "top-1-1100.daacbda5.webp"
+   ],
+   [
+    1560,
+    "top-1-1560.06a47aac.webp"
+   ]
+  ]
+ },
+ "top-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "top-2-480.53e0747b.webp"
+   ],
+   [
+    800,
+    "top-2-800.c446a8aa.webp"
+   ],
+   [
+    1100,
+    "top-2-1100.9d953ab0.webp"
+   ],
+   [
+    1560,
+    "top-2-1560.fddcbeca.webp"
+   ]
+  ]
+ },
+ "who": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "who-480.2deb82cc.webp"
+   ],
+   [
+    800,
+    "who-800.0d5a6d88.webp"
+   ],
+   [
+    1100,
+    "who-1100.41bae829.webp"
+   ],
+   [
+    1560,
+    "who-1560.c2eedf53.webp"
+   ]
+  ]
+ },
+ "who-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "who-s-300.9da34f8a.webp"
+   ],
+   [
+    500,
+    "who-s-500.e9c1be22.webp"
+   ]
+  ]
+ },
+ "who-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "who-1-480.b8e4d405.webp"
+   ],
+   [
+    800,
+    "who-1-800.63a10ae5.webp"
+   ],
+   [
+    1100,
+    "who-1-1100.54da4b5e.webp"
+   ],
+   [
+    1560,
+    "who-1-1560.6648fe41.webp"
+   ]
+  ]
+ },
+ "who-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "who-2-480.5f9d59ba.webp"
+   ],
+   [
+    800,
+    "who-2-800.64a67749.webp"
+   ],
+   [
+    1100,
+    "who-2-1100.35acff7a.webp"
+   ],
+   [
+    1560,
+    "who-2-1560.63a00be2.webp"
+   ]
+  ]
+ },
+ "spy": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "spy-480.46034fb0.webp"
+   ],
+   [
+    800,
+    "spy-800.daf93317.webp"
+   ],
+   [
+    1100,
+    "spy-1100.1bd05f25.webp"
+   ],
+   [
+    1560,
+    "spy-1560.128a32df.webp"
+   ]
+  ]
+ },
+ "spy-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "spy-s-300.cb3f3bf5.webp"
+   ],
+   [
+    500,
+    "spy-s-500.18750e73.webp"
+   ]
+  ]
+ },
+ "spy-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "spy-1-480.1d850bd5.webp"
+   ],
+   [
+    800,
+    "spy-1-800.667b2378.webp"
+   ],
+   [
+    1100,
+    "spy-1-1100.bab299da.webp"
+   ],
+   [
+    1560,
+    "spy-1-1560.21e23aa3.webp"
+   ]
+  ]
+ },
+ "spy-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "spy-2-480.ed5b6607.webp"
+   ],
+   [
+    800,
+    "spy-2-800.b2e5ddda.webp"
+   ],
+   [
+    1100,
+    "spy-2-1100.f816221f.webp"
+   ],
+   [
+    1560,
+    "spy-2-1560.c0a97afc.webp"
+   ]
+  ]
+ },
+ "solo": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "solo-480.aef24e29.webp"
+   ],
+   [
+    800,
+    "solo-800.7003852b.webp"
+   ],
+   [
+    1100,
+    "solo-1100.ab9c8296.webp"
+   ],
+   [
+    1560,
+    "solo-1560.0082c44e.webp"
+   ]
+  ]
+ },
+ "solo-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "solo-s-300.b4c5ea40.webp"
+   ],
+   [
+    500,
+    "solo-s-500.83e185b3.webp"
+   ]
+  ]
+ },
+ "solo-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "solo-1-480.b15c2b5f.webp"
+   ],
+   [
+    800,
+    "solo-1-800.ef290e9f.webp"
+   ],
+   [
+    1100,
+    "solo-1-1100.750943f0.webp"
+   ],
+   [
+    1560,
+    "solo-1-1560.b7f1ba47.webp"
+   ]
+  ]
+ },
+ "solo-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "solo-2-480.beb64e35.webp"
+   ],
+   [
+    800,
+    "solo-2-800.6cb7ef94.webp"
+   ],
+   [
+    1100,
+    "solo-2-1100.7e28d91f.webp"
+   ],
+   [
+    1560,
+    "solo-2-1560.a717ce47.webp"
+   ]
+  ]
+ },
+ "wave": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "wave-480.685d1fd4.webp"
+   ],
+   [
+    800,
+    "wave-800.e42e44a0.webp"
+   ],
+   [
+    1100,
+    "wave-1100.205da514.webp"
+   ],
+   [
+    1560,
+    "wave-1560.26d9ded3.webp"
+   ]
+  ]
+ },
+ "wave-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "wave-s-300.d890de4a.webp"
+   ],
+   [
+    500,
+    "wave-s-500.65efb44f.webp"
+   ]
+  ]
+ },
+ "wave-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "wave-1-480.427759f8.webp"
+   ],
+   [
+    800,
+    "wave-1-800.046fbd9c.webp"
+   ],
+   [
+    1100,
+    "wave-1-1100.f2475cf3.webp"
+   ],
+   [
+    1560,
+    "wave-1-1560.d606c7cb.webp"
+   ]
+  ]
+ },
+ "wave-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "wave-2-480.9d07252e.webp"
+   ],
+   [
+    800,
+    "wave-2-800.43c349d7.webp"
+   ],
+   [
+    1100,
+    "wave-2-1100.bb7f453c.webp"
+   ],
+   [
+    1560,
+    "wave-2-1560.2589fe04.webp"
+   ]
+  ]
+ },
+ "clock": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "clock-480.fd37ae75.webp"
+   ],
+   [
+    800,
+    "clock-800.4fb578a0.webp"
+   ],
+   [
+    1100,
+    "clock-1100.b174f0b5.webp"
+   ],
+   [
+    1560,
+    "clock-1560.22d404bc.webp"
+   ]
+  ]
+ },
+ "clock-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "clock-s-300.250bf6d3.webp"
+   ],
+   [
+    500,
+    "clock-s-500.f4f257fb.webp"
+   ]
+  ]
+ },
+ "clock-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "clock-1-480.e6b70f9e.webp"
+   ],
+   [
+    800,
+    "clock-1-800.15f1f29d.webp"
+   ],
+   [
+    1100,
+    "clock-1-1100.b288beb3.webp"
+   ],
+   [
+    1560,
+    "clock-1-1560.53fe1e6b.webp"
+   ]
+  ]
+ },
+ "clock-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "clock-2-480.042b9698.webp"
+   ],
+   [
+    800,
+    "clock-2-800.99194222.webp"
+   ],
+   [
+    1100,
+    "clock-2-1100.40a36018.webp"
+   ],
+   [
+    1560,
+    "clock-2-1560.92efa4e8.webp"
+   ]
+  ]
+ },
+ "arcade": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "arcade-480.ab621225.webp"
+   ],
+   [
+    800,
+    "arcade-800.6035c2fe.webp"
+   ],
+   [
+    1100,
+    "arcade-1100.fb6b9e9e.webp"
+   ],
+   [
+    1560,
+    "arcade-1560.f8d86731.webp"
+   ]
+  ]
+ },
+ "arcade-s": {
+  "w": 500,
+  "h": 300,
+  "webp": [
+   [
+    300,
+    "arcade-s-300.9437e51b.webp"
+   ],
+   [
+    500,
+    "arcade-s-500.24844f6c.webp"
+   ]
+  ]
+ },
+ "arcade-1": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "arcade-1-480.3605e583.webp"
+   ],
+   [
+    800,
+    "arcade-1-800.3b47a735.webp"
+   ],
+   [
+    1100,
+    "arcade-1-1100.d0900939.webp"
+   ],
+   [
+    1560,
+    "arcade-1-1560.ca084f2e.webp"
+   ]
+  ]
+ },
+ "arcade-2": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "arcade-2-480.841678f5.webp"
+   ],
+   [
+    800,
+    "arcade-2-800.f0f694cd.webp"
+   ],
+   [
+    1100,
+    "arcade-2-1100.3172d1df.webp"
+   ],
+   [
+    1560,
+    "arcade-2-1560.57fc651e.webp"
+   ]
+  ]
+ },
+ "tv-join": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "tv-join-480.9911a6e5.webp"
+   ],
+   [
+    800,
+    "tv-join-800.196865dc.webp"
+   ],
+   [
+    1100,
+    "tv-join-1100.1ff0e554.webp"
+   ],
+   [
+    1560,
+    "tv-join-1560.72deb9f6.webp"
+   ]
+  ]
+ },
+ "tv-lie": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "tv-lie-480.02adf41b.webp"
+   ],
+   [
+    800,
+    "tv-lie-800.5d1a3e6a.webp"
+   ],
+   [
+    1100,
+    "tv-lie-1100.61cfb19b.webp"
+   ],
+   [
+    1560,
+    "tv-lie-1560.ab1c83a6.webp"
+   ]
+  ]
+ },
+ "tv-night": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "tv-night-480.ea9bf528.webp"
+   ],
+   [
+    800,
+    "tv-night-800.5dfd4828.webp"
+   ],
+   [
+    1100,
+    "tv-night-1100.97c51e55.webp"
+   ],
+   [
+    1560,
+    "tv-night-1560.3379e2a1.webp"
+   ]
+  ]
+ },
+ "phone-join": {
+  "w": 520,
+  "h": 1040,
+  "webp": [
+   [
+    260,
+    "phone-join-260.c31cf7ea.webp"
+   ],
+   [
+    520,
+    "phone-join-520.2a3dfd41.webp"
+   ]
+  ]
+ },
+ "phone-lie": {
+  "w": 520,
+  "h": 1040,
+  "webp": [
+   [
+    260,
+    "phone-lie-260.fc16be86.webp"
+   ],
+   [
+    520,
+    "phone-lie-520.27cebe8e.webp"
+   ]
+  ]
+ },
+ "phone-night": {
+  "w": 520,
+  "h": 1040,
+  "webp": [
+   [
+    260,
+    "phone-night-260.24861977.webp"
+   ],
+   [
+    520,
+    "phone-night-520.03f6c78d.webp"
+   ]
+  ]
+ },
+ "film-granny": {
+  "w": 720,
+  "h": 1280,
+  "webp": [
+   [
+    360,
+    "film-granny-360.d76ae317.webp"
+   ],
+   [
+    720,
+    "film-granny-720.63350ff6.webp"
+   ]
+  ]
+ },
+ "film-which": {
+  "w": 720,
+  "h": 1280,
+  "webp": [
+   [
+    360,
+    "film-which-360.ee5cb867.webp"
+   ],
+   [
+    720,
+    "film-which-720.cdbfedfa.webp"
+   ]
+  ]
+ },
+ "film-impostor": {
+  "w": 720,
+  "h": 1280,
+  "webp": [
+   [
+    360,
+    "film-impostor-360.9d686372.webp"
+   ],
+   [
+    720,
+    "film-impostor-720.fc7ea1d9.webp"
+   ]
+  ]
+ },
+ "r-heart": {
+  "w": 132,
+  "h": 132,
+  "webp": [
+   [
+    132,
+    "r-heart-132.dd6d754f.webp"
+   ]
+  ]
+ },
+ "r-laugh": {
+  "w": 132,
+  "h": 132,
+  "webp": [
+   [
+    132,
+    "r-laugh-132.47ff6733.webp"
+   ]
+  ]
+ },
+ "r-clap": {
+  "w": 132,
+  "h": 132,
+  "webp": [
+   [
+    132,
+    "r-clap-132.e5ea66c9.webp"
+   ]
+  ]
+ },
+ "r-fire": {
+  "w": 132,
+  "h": 132,
+  "webp": [
+   [
+    132,
+    "r-fire-132.75b3c7c8.webp"
+   ]
+  ]
+ },
+ "r-wow": {
+  "w": 132,
+  "h": 132,
+  "webp": [
+   [
+    132,
+    "r-wow-132.49171057.webp"
+   ]
+  ]
+ },
+ "r-party": {
+  "w": 132,
+  "h": 132,
+  "webp": [
+   [
+    132,
+    "r-party-132.088d00cd.webp"
+   ]
+  ]
+ }
+}
