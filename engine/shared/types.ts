@@ -179,6 +179,8 @@ export const COLORS = [
 ];
 export const AVATAR_COUNT = 27;
 export const MAX_NAME = 14;
+/** A guest's picture is a square of so many pixels. */
+export const PHOTO = 512;
 export const MAX_PLAYERS = 24;
 /** Each reaction has so many pictures: public/art/r/heart.1.webp and so on. A long press makes it up to MAX_REACTION times bigger. */
 export const REACTION_KINDS = 5, MAX_REACTION = 2.6;

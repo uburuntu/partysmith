@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import WebSocket from "ws";
+import { isPhoto, PHOTO_BYTES } from "../engine/server/photo.ts";
 import { Store } from "../engine/server/store.ts";
 import { Room } from "../engine/server/room.ts";
 import { BOTS } from "./bots.ts";
@@ -40,6 +41,15 @@ test("what goes over the wire equals the view", () => {
     for (const p of [null, id]) assert.deepEqual(JSON.parse(got.get(p)!), JSON.parse(JSON.stringify({ t: "state", s: r.view(p) })));
   } });
 });
+/** The header of a JPEG, which is all the server reads of it. */
+const jpeg = (w: number, h: number) => [0xff, 0xd8, 0xff, 0xe0, 0, 4, 1, 2, 0xff, 0xc2, 0, 11, 8, h >> 8, h & 255, w >> 8, w & 255, 1, 1, 0x11, 0];
+test("a guest's picture is a small JPEG and nothing else", () => {
+  const ok = (b: number[], pad = 0) => isPhoto(Uint8Array.from([...b, ...Array(pad).fill(0)]));
+  assert(ok(jpeg(512, 512))); assert(ok(jpeg(512, 512), 300_000)); assert(ok(jpeg(200, 100)));
+  assert(!ok(jpeg(513, 512))); assert(!ok(jpeg(512, 4000))); assert(!ok(jpeg(0, 0))); assert(!ok(jpeg(512, 512), PHOTO_BYTES));
+  assert(!ok([0xff, 0xd8, 0xff, 7])); assert(!ok([0xff, 0xd8, 0xff, 0xda, 0, 2, 0, 0, 0, 0, 0, 0])); assert(!ok([0x89, 0x50, 0x4e, 0x47])); assert(!ok([])); assert(!ok([0xff, 0xd8, ...Array(50).fill(0xff)]));
+});
+
 test("server: sockets find their room, a restart keeps rooms, seats and photos", async () => {
   const d = dir(), DIST_DIR = join(d, "dist"), port = 18000 + Math.floor(Math.random() * 20000), U = `http://127.0.0.1:${port}`, sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
   const up = async () => { const p = spawn(process.execPath, ["engine/server/index.ts"], { env: { ...process.env, PORT: String(port), DATA_DIR: d, DIST_DIR }, stdio: "ignore" }); for (let i = 0; i < 100; i++) { try { if ((await fetch(U + "/healthz")).ok) return p; } catch { /* not yet */ } await sleep(100); } throw new Error("did not start"); };
@@ -51,12 +61,12 @@ test("server: sockets find their room, a restart keeps rooms, seats and photos",
   try {
     const rooms = []; for (let i = 0; i < 6; i++) { const { code } = await post("/api/rooms"); rooms.push({ code, ...(await post(`/api/rooms/${code}/join`, { name: "Аня " + i, char: 1 })) }); }
     assert.equal(new Set(rooms.map((r) => r.code)).size, 6);
-    const { url } = await (await fetch(`${U}/api/rooms/${rooms[0].code}/photo`, { method: "POST", headers: { authorization: "Bearer " + rooms[0].token }, body: new Uint8Array([0xff, 0xd8, 0xff, 7]) })).json() as any;
+    const { url } = await (await fetch(`${U}/api/rooms/${rooms[0].code}/photo`, { method: "POST", headers: { authorization: "Bearer " + rooms[0].token }, body: new Uint8Array(jpeg(512, 512)) })).json() as any;
     for (const [i, r] of rooms.entries()) { const tv = await listen(`room=${r.code}&tv=1`), ph = await listen(`room=${r.code}&token=${r.token}`); assert.equal(ph.s.you, r.id); assert.equal(tv.s.players[0].name, "Аня " + i); ph.ws.send(JSON.stringify({ t: "cmd", id: "1", c: { c: "start", game: "twelve-strikes" } })); await sleep(300); assert.equal(tv.s.screen, "game"); tv.ws.close(); ph.ws.close(); }
     await down(p); p = await up();
     for (const [i, r] of rooms.entries()) assert.equal((await (await fetch(`${U}/api/rooms/${r.code}`)).json() as any).players[0].name, "Аня " + i);
     const back = await listen(`room=${rooms[3].code}&token=${rooms[3].token}`); assert.equal(back.s.game.id, "twelve-strikes"); back.ws.close();
-    assert.deepEqual([...new Uint8Array(await (await fetch(U + url)).arrayBuffer())], [0xff, 0xd8, 0xff, 7]);
+    assert.deepEqual([...new Uint8Array(await (await fetch(U + url)).arrayBuffer())], jpeg(512, 512));
   } finally { await down(p); rmSync(d, { recursive: true }); }
 });
 

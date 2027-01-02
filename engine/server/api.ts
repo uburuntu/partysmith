@@ -9,8 +9,8 @@ import { KEEP_DAYS } from "./event.ts";
 import { DEFS } from "./games.ts";
 import { erase, open, pageOf, room, save, store } from "./hall.ts";
 import { body, json, limited } from "./http.ts";
+import { isPhoto, PHOTO_BYTES } from "./photo.ts";
 
-const JPEG = [0xff, 0xd8, 0xff];
 /** Asked on this very computer, not through a proxy. */
 const local = (req: IncomingMessage) => /^(localhost|127\.|\[::1\])/.test(req.headers.host ?? "") && /^(::1|(::ffff:)?127\.)/.test(req.socket.remoteAddress ?? "") && !req.headers["x-forwarded-for"];
 /** Answers an /api/ or /photo/ address. Returns false if it isn't one. */
@@ -55,8 +55,8 @@ export async function api(req: IncomingMessage, res: ServerResponse, path: strin
       const p = r.byToken(String(req.headers.authorization ?? "").replace(/^Bearer /, ""));
       if (!p) return no(401, msg("Join the room first"));
       if (limited(req, "photo")) return no(429, msg("Too many photos. Wait a little"));
-      const img = await body(req, 800_000);
-      if (JPEG.some((x, i) => img[i] !== x)) return no(415, msg("Couldn't read that photo"));
+      const img = await body(req, PHOTO_BYTES);
+      if (!isPhoto(img)) return no(415, msg("Couldn't read that photo"));
       const name = `${code}-${randomBytes(9).toString("hex")}.jpg`;
       store.putPhoto(name, img);
       if (p.avatar.kind === "photo") store.dropPhoto(p.avatar.url.split("/").pop()!);

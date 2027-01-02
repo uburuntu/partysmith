@@ -2,6 +2,10 @@
 
 Before 1.0 anything may change between versions, so a party pins an exact one. Update on purpose, and never in the week of the party.
 
+## 0.1.4, 2 January 2027
+- The server takes only what the phone makes as a guest's picture: a JPEG of up to 512 by 512 pixels and 350 KB. Before, anything up to 800 KB was kept and could be opened by its address.
+- The link to your `PRIVACY_URL` is called "Rules, privacy, report", because it is also the way to report something. Say on that page how.
+
 ## 0.1.3, 2 January 2027
 - "Page of the night", opened in the first second after a game, said that the page is gone. It opens now.
 - For people who change Partysmith: `npm run e2e` plays every game in real browsers in about half a minute.

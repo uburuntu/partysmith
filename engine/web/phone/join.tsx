@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as PE } from "react";
 import { cut } from "../../shared/emoji.ts";
 import type { JoinInfo } from "../../shared/types.ts";
-import { AVATAR_COUNT, MAX_NAME } from "../../shared/types.ts";
+import { AVATAR_COUNT, MAX_NAME, PHOTO } from "../../shared/types.ts";
 import { api, API } from "../net.ts";
 import { Avatar, Icon, Specks, spaced } from "../ui/common.tsx";
 import { Btn, feel } from "./kit.tsx";
@@ -23,7 +23,7 @@ export function Cropper({ file, onDone, onClose }: { file: File; onDone: (b: Blo
   const [ok, setOk] = useState(false);
   const pos = useRef({ x: 0, y: 0 }), fingers = useRef(new Map<number, { x: number; y: number }>()), zoom = useRef(1);
   zoom.current = z;
-  const S = 512;
+  const S = PHOTO;
   const draw = () => {
     const i = img.current, g = ref.current?.getContext("2d");
     if (!i || !g) return;
@@ -118,7 +118,7 @@ export function JoinForm({ info, onIn, onOther }: { info: JoinInfo; onIn: (id: s
       <p className="join-or">{t("or pick a character")}</p>
       <AvatarGrid value={photo ? null : char} onPick={(n) => { setPhoto(null); setChar(n); }} />
       <div ref={bar} className="join-go"><Btn big disabled={busy} onClick={go}>{busy ? t("Coming in") : t("Join the game")}</Btn></div>
-      <p className="join-f">{t("Room {code}", { code: spaced(info.code) })}. <a href="#" onClick={(e) => { e.preventDefault(); onOther(); }}>{t("Another room")}</a>{setup.privacy && <>. <a href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules and privacy")}</a></>}</p>
+      <p className="join-f">{t("Room {code}", { code: spaced(info.code) })}. <a href="#" onClick={(e) => { e.preventDefault(); onOther(); }}>{t("Another room")}</a>{setup.privacy && <>. <a href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules, privacy, report")}</a></>}</p>
       {file && <Cropper file={file} onClose={() => setFile(null)} onDone={(b) => { setPhoto(b); setFile(null); }} />}
     </div>
   );

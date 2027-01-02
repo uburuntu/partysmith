@@ -22,7 +22,7 @@ export function Home({ onCode, err }: { onCode: (c: string) => void; err?: strin
       {err && <p className="join-e" role="alert">{err}</p>}
       <div className="home-tv"><p>{t("No screen yet? Open this on a TV or a laptop:")}</p><a href="/tv"><Icon n="play" s={22} /> {location.host}/tv</a></div>
       {setup.langs.length > 1 && <p className="langs">{setup.langs.map((l) => <button type="button" key={l} className={l === lang() ? "on" : ""} onClick={() => void setLang(l)}>{languageName(l)}</button>)}</p>}
-      {setup.privacy && <a className="badge" href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules and privacy")}</a>}
+      {setup.privacy && <a className="badge" href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules, privacy, report")}</a>}
       {setup.badge && <a className="badge" href="https://partysmith.app" target="_blank" rel="noreferrer">{t("Powered by Partysmith")}</a>}
     </div>
   );
