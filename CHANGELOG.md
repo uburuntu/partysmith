@@ -2,6 +2,9 @@
 
 Before 1.0 anything may change between versions, so a party pins an exact one. Update on purpose, and never in the week of the party.
 
+## Next
+- Names in Polish, Czech, Turkish, Kazakh, Kyrgyz and many other languages are written in one font. Before, letters such as `ү`, `ł` and `ş` came from a font of the device. A phone fetches the extra letters only when a name needs them. The headline faces Unbounded and Dela Gothic One have no Kazakh and Kyrgyz letters at all, so those still look foreign in a headline.
+
 ## 0.1.4, 2 January 2027
 - The server takes only what the phone makes as a guest's picture: a JPEG of up to 512 by 512 pixels and 350 KB. Before, anything up to 800 KB was kept and could be opened by its address.
 - The link to your `PRIVACY_URL` is called "Rules, privacy, report", because it is also the way to report something. Say on that page how.
