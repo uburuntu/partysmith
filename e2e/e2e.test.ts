@@ -79,7 +79,11 @@ async function play(p: Party, game: string) {
     const times = (phases.get(s.phase) ?? 0) + 1; phases.set(s.phase, times);
     if (times <= TIMES) {
       await p.seen(s.key);
-      if (s.waiting.length) await Promise.all(p.phones.map((x, i) => r.act(x, i)));
+      // A slow machine may not have the buttons or the drawing board ready at once, so the robots try again until the server has heard from somebody.
+      for (let k = 0, heard = !s.waiting.length; k < 4 && !heard; k++) {
+        await Promise.all(p.phones.map((x, i) => r.act(x, i)));
+        heard = await p.tv.waitForFunction(({ key, n }) => { const g = (window as any).party.state?.game; return !g || g.key !== key || (g.waiting ?? []).length < n; }, { key: s.key, n: s.waiting.length }, { timeout: 1000, polling: 30 }).then(() => true, () => false);
+      }
       if (times === 1) {
         // Things that fly in are fine, so only what stays wrong for three seconds counts: a build machine is slow.
         const all = async () => (await Promise.all([p.tv, ...p.phones.slice(0, 2)].map(async (x, i) => (await r.look(x, !i)).map((t: string) => `${s.phase}, ${i ? "phone" : "tv"}: ${t}`)))).flat() as string[];
