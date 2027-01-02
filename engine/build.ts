@@ -1,5 +1,5 @@
 // Builds the screens into DIST: one script, one stylesheet and one page shell each. The server writes the event into the shells at start.
-// The targets are old on purpose: webOS 22 TVs run Chromium 87, and iOS 14 phones still come to parties.
+// The targets are old on purpose: a TV keeps the browser it was sold with. LG sets of 2020 have Chromium 68, Samsung's have 69, and iOS 14 phones still come to parties.
 import * as esbuild from "esbuild";
 import type { Plugin } from "esbuild";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -43,6 +43,19 @@ const folders = (games: string[]): Plugin => ({
     });
   },
 });
+/** A browser that can't read the script leaves the page empty. Then this says so, in words that any browser knows. Nothing is drawn after 4 seconds only if the script has failed. */
+const TOO_OLD = `onload=function(){setTimeout(function(){var r=document.getElementById("root"),t=%OLD%,l=(navigator.language||"").slice(0,2),x;if(r.firstChild)return;t=t[l]||t["%LANG%"];r.innerHTML='<div style="box-sizing:border-box;min-height:100vh;padding:12vh 8vw;text-align:center;font-family:sans-serif;color:#fff8ea"><h1 style="font-size:7vmin"></h1><p style="font-size:4vmin;line-height:1.5"></p></div>';r.getElementsByTagName("h1")[0].textContent=t[0];r.getElementsByTagName("p")[0].textContent=t[1];x=new XMLHttpRequest();x.open("POST","/api/oops");x.send(JSON.stringify({where:"old browser",m:location.pathname,ua:navigator.userAgent}))},4000)}`;
+/** Old TVs don't know `red 0 8px` in a gradient. They get `red 0, red 8px`. esbuild does it only when a gradient is the whole background. */
+export function stops(css: string): string {
+  let out = "", at = 0;
+  for (const m of css.matchAll(/-gradient\(/g)) {
+    if (m.index < at) continue;
+    let end = m.index + m[0].length; for (let deep = 1; deep && end < css.length; end++) deep += css[end] === "(" ? 1 : css[end] === ")" ? -1 : 0;
+    out += css.slice(at, m.index) + css.slice(m.index, end).replace(/((?:#[\da-f]+|(?<![\w-])(?!at\s)[a-z]+|(?:rgba?|hsla?|var)\([^()]*\)))\s+(-?[\d.]+(?:px|em|%)?)\s+(-?[\d.]+(?:px|em|%))(?=\s*[,)])/gi, "$1 $2, $1 $3"); at = end;
+  }
+  return out + css.slice(at);
+}
+const styles: Plugin = { name: "styles", setup(b) { b.onLoad({ filter: /\.css$/ }, (a) => ({ contents: stops(readFileSync(a.path, "utf8")), loader: "css", resolveDir: dirname(a.path) })); } };
 const SHELL = `<!doctype html>
 <html lang="%LANG%">
 <head>
@@ -57,7 +70,7 @@ const SHELL = `<!doctype html>
 <link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png"><link rel="apple-touch-icon" href="/icon-180.png">
 %CSS%%FIRST%
 </head>
-<body><div id="root"></div><script>window.PARTY=%SETUP%</script><script src="/assets/%JS%"></script></body>
+<body><div id="root"></div><script>window.PARTY=%SETUP%</script><script src="/assets/%JS%"></script><script>${TOO_OLD}</script></body>
 </html>
 `;
 /** What a screen shows first: the browser fetches it together with the script, not after it. */
@@ -67,7 +80,7 @@ export async function build({ out = process.env.DIST_DIR ?? "dist", dev = false,
   mkdirSync(out, { recursive: true });
   const r = await esbuild.build({
     absWorkingDir: ROOT, entryPoints: Object.fromEntries(Object.entries(screens).map(([n, f]) => [n, find(f)!])), bundle: true, minify: !dev, sourcemap: dev ? "inline" : false,
-    outdir: join(process.cwd(), out.startsWith("/") ? relative(process.cwd(), out) : out, "assets"), entryNames: dev ? "[name]" : "[name]-[hash]", target: ["chrome87", "safari14"], supported: { destructuring: true }, format: "iife", jsx: "automatic", jsxImportSource: "partysmith/engine/web/jsx", metafile: true, plugins: [folders(games)],
+    outdir: join(process.cwd(), out.startsWith("/") ? relative(process.cwd(), out) : out, "assets"), entryNames: dev ? "[name]" : "[name]-[hash]", target: ["chrome68", "safari14"], supported: { destructuring: true }, format: "iife", jsx: "automatic", jsxImportSource: "partysmith/engine/web/jsx", metafile: true, plugins: [folders(games), styles], inject: [join(ROOT, "engine/web/old.ts")],
     nodePaths: [join(ROOT, "node_modules"), join(dirname(ROOT))], define: { "process.env.NODE_ENV": dev ? '"development"' : '"production"' }, external: ["/art/*", "/fonts/*", "/games/*", "/audio/*"], logLevel: "warning", logLimit: 8, legalComments: "none",
   });
   const files = Object.entries(r.metafile.outputs).map(([f, o]) => ({ name: basename(f), entry: o.entryPoint, kb: Math.round(o.bytes / 1024) }));

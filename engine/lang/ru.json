@@ -218,5 +218,9 @@
  "Doesn't open on a phone? Click the address for another one": "Не открывается на телефоне? Нажмите на адрес, покажем другой",
  "Phones can't open this address. Start the server with ADDRESS=http://<this computer's address>": "Телефоны не откроют этот адрес. Запустите сервер с ADDRESS=http://<адрес этого компьютера>",
  "Vibration is on": "Вибрация включена",
- "Vibration is off": "Вибрация выключена"
+ "Vibration is off": "Вибрация выключена",
+ "This browser is too old for the big screen": "Этот браузер слишком старый для большого экрана",
+ "Connect a laptop to the TV with a cable and open this page there": "Подключите к телевизору ноутбук кабелем и откройте эту страницу на нём",
+ "This browser is too old": "Этот браузер слишком старый",
+ "Update it, or open this page in another browser": "Обновите его или откройте эту страницу в другом браузере"
 }

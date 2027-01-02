@@ -16,11 +16,17 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const SHELLS: Record<string, string> = { "/": "phone", "/tv": "tv", "/evening": "evening", ...Object.fromEntries(PAGES.map((p) => [`/${p}`, p])) };
 const setup = JSON.stringify(setupOf(IDS.map((id) => GAMES[id]))).replaceAll("<", "\\u003c");
 const pages = new Map<string, string>();
+/** What a browser says that is too old for our script, in every language of the party: see TOO_OLD in engine/build.ts. */
+function tooOld(tv: boolean) {
+  const all: Record<string, string[]> = {};
+  for (const l of LANGS) { const have = l === "en" ? {} : texts(l), t = (x: string) => have[x] ?? x; all[l] = tv ? [t("This browser is too old for the big screen"), t("Connect a laptop to the TV with a cable and open this page there")] : [t("This browser is too old"), t("Update it, or open this page in another browser")]; }
+  return JSON.stringify(all).replaceAll("<", "\\u003c");
+}
 for (const [path, name] of Object.entries(SHELLS)) {
   const f = join(DIST, `${name}.html`);
   if (!existsSync(f)) throw new Error(`There is no ${f}. Build the screens first: npx partysmith build`);
   const about = EVENT.tagline || "Party games on one big screen, phones are the controllers";
-  pages.set(path, readFileSync(f, "utf8").replaceAll("%LANG%", EVENT.langs[0]).replaceAll("%NAME%", esc(EVENT.name)).replaceAll("%ABOUT%", esc(about)).replaceAll("%URL%", esc(EVENT.site + path)).replaceAll("%SITE%", esc(EVENT.site)).replace("%SETUP%", () => setup));
+  pages.set(path, readFileSync(f, "utf8").replaceAll("%LANG%", EVENT.langs[0]).replaceAll("%NAME%", esc(EVENT.name)).replaceAll("%ABOUT%", esc(about)).replaceAll("%URL%", esc(EVENT.site + path)).replaceAll("%SITE%", esc(EVENT.site)).replace("%SETUP%", () => setup).replace("%OLD%", () => tooOld(name === "tv")));
 }
 
 export function site(req: IncomingMessage, res: ServerResponse, path: string) {
