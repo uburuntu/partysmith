@@ -15,7 +15,7 @@ export async function oldTv(path: string, url: string, code: string, lang: strin
   let tab: { webSocketDebuggerUrl: string } | undefined; for (let i = 0; i < 50 && !tab; i++) { tab = ((await (await fetch(`http://127.0.0.1:${port}/json`)).json()) as any[]).find((x) => x.type === "page"); if (!tab) await sleep(100); }
   const ws = new WebSocket(tab!.webSocketDebuggerUrl); await new Promise((ok) => (ws.onopen = ok));
   let id = 0; const waiting = new Map<number, (x: any) => void>();
-  ws.onmessage = (m) => { const d = JSON.parse(String(m.data)); if (d.id) { waiting.get(d.id)?.(d.result ?? {}); waiting.delete(d.id); } else if (d.method === "Runtime.exceptionThrown") wrong.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text); };
+  ws.onmessage = (m) => { const d = JSON.parse(String(m.data)); const done = d.id && waiting.get(d.id); if (typeof done === "function") { waiting.delete(d.id); done(d.result ?? {}); } else if (d.method === "Runtime.exceptionThrown") wrong.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text); };
   ws.onclose = () => { for (const f of waiting.values()) f({}); waiting.clear(); };
   const send = (method: string, params: object = {}) => new Promise<any>((ok) => { if (ws.readyState !== 1) return ok({}); waiting.set(++id, ok); ws.send(JSON.stringify({ id, method, params })); });
   /** Like the one of Playwright. The function is translated first: the old browser can't read today's JavaScript. */

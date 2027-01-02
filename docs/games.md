@@ -41,7 +41,7 @@ Useful: `ctx.fresh(pool, list, n)` picks lines this room hasn't seen. `ctx.read(
 - Always 1920 x 1080, scaled as a whole. Smallest text 24 px, and that is for names.
 - `<Fit max={96} min={40}>` finds the text size. Every text written by a guest needs it.
 - `useStage([900, 2200], g.key, (i) => sfx("pop"))` opens a result step by step. The joke needs a pause before it.
-- Animate only `transform` and `opacity`. Many TVs are slow and run a browser from 2020: no `gap` problems, but no `:has()`, no nesting, no `aspect-ratio`.
+- Animate only `transform` and `opacity`. Many TVs are slow and run a browser from 2018: no `gap` in flex boxes (use margins), no `inset`, `min()` or `clamp()` without a plain line before it, no `:has()`, no nesting, no `aspect-ratio`. Phones are newer, `min()` and `clamp()` are fine there.
 - The bottom 180 px belong to the players.
 - Try it with 3, 8 and 24 people.
 

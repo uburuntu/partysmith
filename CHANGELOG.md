@@ -2,6 +2,13 @@
 
 Before 1.0 anything may change between versions, so a party pins an exact one. Update on purpose, and never in the week of the party.
 
+## Next
+- **TVs from 2020 work.** The big screen now runs in Chromium 68 and newer, which is what LG and Samsung sets of 2020 have. Before, sets from before 2022 could show an empty screen. Every game is played on that old engine before a release. We test the engine, not every TV: try yours a day before the party.
+- **A browser that is too old says so,** in English and Russian, and suggests a laptop with a cable.
+- **Easier to use with a screen reader, a keyboard or weak eyes.** The menu on the phone closes with Esc, keeps the focus and gives it back. Switches tell a screen reader which one is chosen, and messages are read out. Small letters have more contrast, for example how many characters are left and the points under your name.
+- Pictures can't be dragged off the page any more, and a quick double tap doesn't select the words on a button.
+- **If your own game has a big screen:** flex `gap` doesn't work on those old TVs, margins do. `docs/games.md` has the list.
+
 ## 0.1.6, 2 January 2027
 - **Headlines have a new font, Kuznya.** We drew it for Partysmith, and it replaces Unbounded in the lobby, on phones and in Charades. Names in Kazakh, Kyrgyz and Vietnamese are now in one font in headlines too, letters are larger in the same width, and a timer no longer jumps when a 1 comes up. It is one file of 16 KB instead of up to four with 100 KB. Anybody may use it: SIL Open Font License, source in `art/fonts/kuznya`.
 - **If your own game names `"Unbounded"` in its CSS:** it is no longer included. Put the font into your party's `public/fonts` with an `@font-face`, or write `"Kuznya"`.

@@ -71,7 +71,7 @@
 /* Phones */
 .phone.g-which-one-of-us { --bg: #19cfc4; --border: 3px solid #17101f; --card-shadow: 4px 4px 0 #17101f; --btn-shadow: 4px 4px 0 #17101f; --top: #ff4d9b; --h: 100vh; }
 @supports (height: 100dvh) { .phone.g-which-one-of-us { --h: 100dvh; } }
-.g-which-one-of-us .ph-top { border-bottom: 3px solid #17101f; } .g-which-one-of-us .ph-me em { opacity: 1; }
+.g-which-one-of-us .ph-top { border-bottom: 3px solid #17101f; }
 .g-which-one-of-us .ph-bg { background: radial-gradient(circle, rgba(255, 255, 255, .34) 0 3px, transparent 3.6px) 0 0 / 18px 18px, radial-gradient(circle, rgba(255, 255, 255, .34) 0 3px, transparent 3.6px) 9px 9px / 18px 18px, #19cfc4; }
 .g-which-one-of-us .ph-intro h1, .g-which-one-of-us .ph-score h1 { font-size: 30px; } .g-which-one-of-us .look h2 { font-size: 23px; line-height: 1.25; } .g-which-one-of-us .pod h1 { font-size: 28px; }
 .wp { width: 100%; }

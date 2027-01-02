@@ -6,13 +6,13 @@ import type { JoinInfo } from "../../shared/types.ts";
 import { AVATAR_COUNT, MAX_NAME, PHOTO } from "../../shared/types.ts";
 import { api, API } from "../net.ts";
 import { Avatar, Icon, Specks, spaced } from "../ui/common.tsx";
-import { Btn, feel } from "./kit.tsx";
+import { Btn, feel, Sheet } from "./kit.tsx";
 import { toast } from "./toast.ts";
 import { store } from "./store.ts";
 import { setup } from "../setup.ts";
 
 export function AvatarGrid({ value, onPick }: { value: number | null; onPick: (n: number) => void }) {
-  return <div className="avgrid">{Array.from({ length: AVATAR_COUNT }, (_, i) => <button type="button" key={i} aria-label={t("Character {n}", { n: i + 1 })} className={value === i ? "on" : ""} onClick={() => { feel("tick"); onPick(i); }}><img src={`/art/a${i}.webp`} alt="" loading="lazy" /></button>)}</div>;
+  return <div className="avgrid">{Array.from({ length: AVATAR_COUNT }, (_, i) => <button type="button" key={i} aria-label={t("Character {n}", { n: i + 1 })} aria-pressed={value === i} className={value === i ? "on" : ""} onClick={() => { feel("tick"); onPick(i); }}><img src={`/art/a${i}.webp`} alt="" loading="lazy" /></button>)}</div>;
 }
 
 /** Drag and zoom a photo into a square, then hand back a small JPEG. */
@@ -52,13 +52,13 @@ export function Cropper({ file, onDone, onClose }: { file: File; onDone: (b: Blo
   };
   const lift = (e: PE) => { fingers.current.delete(e.pointerId); };
   return (
-    <div className="sheet-bg"><div className="crop">
+    <Sheet kind="crop" name={t("Move your face into the circle")} onClose={onClose}>
       <h2>{t("Move your face into the circle")}</h2>
       <div className="crop-w"><canvas ref={ref} width={S} height={S} onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); fingers.current.set(e.pointerId, xy(e)); }} onPointerMove={move} onPointerUp={lift} onPointerCancel={lift} /><i /></div>
       <input type="range" min="1" max="4" step="0.01" value={z} aria-label={t("Zoom")} onChange={(e) => setZ(Number(e.target.value))} />
       <Btn big disabled={!ok} onClick={() => ref.current!.toBlob((b) => b && onDone(b), "image/jpeg", 0.86)}>{t("Done")}</Btn>
       <Btn kind="ghost" onClick={onClose}>{t("Cancel")}</Btn>
-    </div></div>
+    </Sheet>
   );
 }
 
@@ -102,25 +102,25 @@ export function JoinForm({ info, onIn, onOther }: { info: JoinInfo; onIn: (id: s
     } catch (e) { toast((e as Error).message); setBusy(false); }
   };
   if (!fresh) return (
-    <div className="join"><Specks n={18} />
+    <main className="join"><Specks n={18} />
       <h1 className="join-t">{t("Welcome back!")}</h1>
       <p className="join-s">{t("Played already? Pick yourself, your points are safe")}</p>
       <div className="back">{away.map((p) => <button type="button" key={p.id} disabled={busy} onClick={async () => { setBusy(true); try { const r = await post("reclaim", { id: p.id }); onIn(r.id, r.token); } catch (e) { toast((e as Error).message); setBusy(false); } }}><Avatar p={{ ...p, online: true }} size={84} /><b>{p.name}</b></button>)}</div>
       <Btn kind="soft" big onClick={() => setFresh(true)}>{t("I'm new here")}</Btn>
-    </div>
+    </main>
   );
   return (
-    <div className="join is-form"><Specks n={18} />
+    <main className="join is-form"><Specks n={18} />
       <h1 className="join-t">{t("Who are you?")}</h1>
       <div className="join-me"><span className="avatar" style={{ width: 128, height: 128, borderColor: "#ffd166", borderWidth: 6 }}><img src={url || `/art/a${char ?? 0}.webp`} alt="" /></span></div>
-      <input ref={field} className="name" value={name} placeholder={t("Your name")} autoComplete="off" autoCapitalize="words" enterKeyHint="done" onChange={(e) => setName(cut(e.target.value, MAX_NAME))} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLElement).blur(); }} />
+      <input ref={field} className="name" value={name} placeholder={t("Your name")} aria-label={t("Your name")} autoComplete="off" autoCapitalize="words" enterKeyHint="done" onChange={(e) => setName(cut(e.target.value, MAX_NAME))} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLElement).blur(); }} />
       <PhotoButton onFile={setFile}>{photo ? t("Another photo") : t("Add your photo")}</PhotoButton>
       <p className="join-or">{t("or pick a character")}</p>
       <AvatarGrid value={photo ? null : char} onPick={(n) => { setPhoto(null); setChar(n); }} />
       <div ref={bar} className="join-go"><Btn big disabled={busy} onClick={go}>{busy ? t("Coming in") : t("Join the game")}</Btn></div>
       <p className="join-f">{t("Room {code}", { code: spaced(info.code) })}. <a href="#" onClick={(e) => { e.preventDefault(); onOther(); }}>{t("Another room")}</a>{setup.privacy && <>. <a href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules, privacy, report")}</a></>}</p>
       {file && <Cropper file={file} onClose={() => setFile(null)} onDone={(b) => { setPhoto(b); setFile(null); }} />}
-    </div>
+    </main>
   );
 }
 export { API };

@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
 import { availableParallelism, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -132,6 +133,17 @@ test("guests", { concurrency: 3, skip: !!own }, async (t) => {
       // The browser takes the files with Ү and Ł because the names need them, and only those.
       for (const c of ["Ү", "Ł"]) await p.tv.waitForFunction((c) => [...document.fonts].some((f) => f.family.replace(/"/g, "") === "Nunito" && f.status === "loaded" && f.unicodeRange.split(",").some((r) => { const [a, b = a] = r.trim().slice(2).split("-").map((x) => parseInt(x, 16)); return a > 0x100 && a <= c.charCodeAt(0) && c.charCodeAt(0) <= b; })), c);
       assert(await p.tv.evaluate(async () => { await document.fonts.load("800 40px Kuznya"); return document.fonts.check("800 40px Kuznya"); }), "the font of headlines didn't come");
+    })),
+    t.test("phones work for people who can't see well or don't tap", party("a11y", "en", async (p) => {
+      const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8"), wrong: string[] = [];
+      const check = async (x: Page, where: string) => { await sleep(400); await x.evaluate(axe); wrong.push(...await x.evaluate(async (where) => (await (window as any).axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] })).violations.flatMap((v: any) => v.nodes.map((n: any) => `${where}: ${v.id} at ${n.target}, ${n.any[0]?.message ?? v.help}`)), where)); };
+      const x = await p.page(phones, "Ann", BIG, true); await x.goto(U); await x.locator(".code").waitFor(); await check(x, "start"); await x.context().close();
+      const a = await p.join("Ann"), b = await p.join("Bob"); await p.join("Cy"); await check(a, "lobby of the host"); await check(b, "lobby");
+      await b.locator(".ph-menu").focus(); await b.keyboard.press("Enter"); await b.getByRole("dialog").waitFor(); await check(b, "menu");
+      for (let i = 0; i < 12; i++) await b.keyboard.press("Tab"); assert(await b.evaluate(() => !!document.activeElement!.closest('[role="dialog"]')), "Tab leaves the menu");
+      await b.keyboard.press("Escape"); await b.getByRole("dialog").waitFor({ state: "detached" }); assert(await b.evaluate(() => document.activeElement!.classList.contains("ph-menu")), "the focus doesn't come back from the menu");
+      await p.start("broken-telephone"); await p.cmd({ c: "skip", key: (await p.state()).key }); await b.locator("textarea").waitFor(); await check(b, "writing"); await p.cmd({ c: "skip", key: (await p.state()).key }); await b.locator(".pad").waitFor(); await check(b, "drawing");
+      assert.deepEqual(wrong, []);
     })),
     t.test("a photo of a guest gets to the TV", party("photo", "en", async (p) => {
       const x = await p.join("Ann"); await x.locator(".ph-menu").click(); await x.getByText("Name and face").click();
