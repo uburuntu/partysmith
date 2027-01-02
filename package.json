@@ -1,6 +1,6 @@
 {
   "name": "partysmith",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Make party games about your own friends: one big screen, phones as controllers, one small server",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
