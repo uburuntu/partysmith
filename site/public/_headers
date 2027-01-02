@@ -8,6 +8,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /img/*.jpg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/films/hero-*.mp4
+  Cache-Control: public, max-age=31536000, immutable
 /*.md
   Content-Type: text/markdown; charset=utf-8
 /*

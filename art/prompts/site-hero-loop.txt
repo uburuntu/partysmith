@@ -1,0 +1,16 @@
+The hero loops on the site (site/public/films/hero-*.mp4), made 2 January 2027 with Muse Video 2
+from the finished hero pictures: art/raw/site-hero.png for the wide loop, art/raw/tall-room.png
+cropped as in site/images.py for the tall one. Six seconds, silent, first frame equals last.
+
+Prompt, in short: animate this exact frame, same plasticine guests in the same places, camera
+locked off straight on, no cuts. The television screen stays one flat empty yellow #ffd60a
+rectangle, nothing crosses it, no text or logos anywhere: the headline sits on that screen.
+Only the guests move, in stop-motion style: the granny pumps both fists, the cat waves over
+flickering candles, the goose flaps, the llama shakes with laughter, the potato jabs at its
+phone, the walrus peeks from behind his flippers, the pigeon points and bobs. Balloons and
+bunting sway a little. Nobody enters, leaves or crosses the screen.
+
+The wide loop is 21:9 (the model has no 2:1), the tall one 3:4; the site crops both to the
+picture's box with object-fit: cover. Encoded with ffmpeg, H.264, no audio, faststart:
+1680 wide at CRF 25, 1280 wide at CRF 28, tall 720 wide at CRF 26. The hash in each file
+name is the first 8 of its sha256, as with the pictures, so browsers may keep it for a year.

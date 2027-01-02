@@ -17,6 +17,7 @@ const films: [string, string, string][] = [["granny", "Granny was going to sit q
 <Page title="Partysmith: party games about your own friends, on your TV" about="Twelve party games for a TV with phones as controllers, and the questions are about the people in the room. Free for friends, works without internet." data={data}>
 <section class="hero">
   <picture><source media="(max-width: 720px)" type="image/avif" srcset={set("tall", "avif")} sizes="100vw"><source media="(max-width: 720px)" srcset={set("tall", "webp")} sizes="100vw"><source type="image/avif" srcset={set("hero", "avif")} sizes="100vw"><img src={`/img/${PICS.hero.webp[1][1]}`} srcset={set("hero", "webp")} sizes="100vw" alt="A clay walrus, a granny in curlers, a cat in a cake, a goose, a llama and a potato go wild around a huge TV" width="1774" height="887" fetchpriority="high"></picture>
+  <video class="hero-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="/films/hero-1680.b95af077.mp4" data-wide-small="/films/hero-1280.7b4f21fe.mp4" data-tall="/films/hero-tall-720.bec5d497.mp4"></video>
   <div class="glass">
     <h1>Party games about <span data-who>your friends</span></h1>
     <label class="ask">Who is the party for? <input data-name placeholder="Anna" autocomplete="off" autocapitalize="words" maxlength="32" enterkeyhint="done"></label>
@@ -66,6 +67,20 @@ const films: [string, string, string][] = [["granny", "Granny was going to sit q
   import { who } from "../lib/name.ts";
   import { LINES, ROUNDS } from "../data/duel.ts";
   const name = () => who() || "Anna", say = (s: string) => s.replaceAll("{who}", name()), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The room comes alive once the page has loaded: the still picture is the poster and stays
+  // for reduced motion, data saving and slow connections. Only the file for this screen is fetched.
+  const loop = document.querySelector<HTMLVideoElement>(".hero-loop")!, conn = (navigator as any).connection, narrow = matchMedia("(max-width: 720px)");
+  if (!still && !conn?.saveData && !/2g/.test(conn?.effectiveType || "")) {
+    const pick = () => narrow.matches ? loop.dataset.tall! : innerWidth * devicePixelRatio > 1400 ? loop.dataset.wide! : loop.dataset.wideSmall!;
+    let seen = true;
+    const play = () => { if (seen && !document.hidden && loop.src) loop.play().catch(() => {}); };
+    const load = () => { const src = pick(); if (loop.getAttribute("src") === src) return play(); loop.classList.remove("on"); loop.src = src; play(); };
+    loop.addEventListener("playing", () => loop.classList.add("on"));
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; seen ? play() : loop.pause(); }).observe(loop);
+    document.addEventListener("visibilitychange", () => document.hidden ? loop.pause() : play());
+    narrow.addEventListener("change", load);
+    addEventListener("load", () => "requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 300));
+  }
   // The line in the hero: one round through all of them, then it stays. It waits while somebody types or looks elsewhere.
   const live = document.getElementById("live")!, field = document.querySelector<HTMLInputElement>(".ask input")!; let n = 0;
   const turn = () => { live.textContent = say(LINES[n % LINES.length]); live.classList.remove("in2"); void live.offsetWidth; live.classList.add("in2"); };
