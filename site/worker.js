@@ -3,7 +3,7 @@ export default {
   async fetch(req, env) {
     const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? ""), ask = new Request(req.url, { method: "GET" }), res = await env.ASSETS.fetch(ask);
     if (!res.ok) return res;
-    const head = new Headers({ "content-type": res.headers.get("content-type") ?? "application/octet-stream", "cache-control": "public, max-age=86400, stale-while-revalidate=604800", "accept-ranges": "bytes", "x-content-type-options": "nosniff" }), tag = res.headers.get("etag");
+    const head = new Headers({ "content-type": res.headers.get("content-type") ?? "application/octet-stream", "cache-control": res.headers.get("cache-control")?.includes("immutable") ? res.headers.get("cache-control") : "public, max-age=86400, stale-while-revalidate=604800", "accept-ranges": "bytes", "x-content-type-options": "nosniff" }), tag = res.headers.get("etag");
     if (tag) head.set("etag", tag);
     if (tag && !range && req.headers.get("if-none-match")?.replace(/^W\//, "") === tag.replace(/^W\//, "")) return new Response(null, { status: 304, headers: head });
     const all = await res.arrayBuffer(), size = all.byteLength;

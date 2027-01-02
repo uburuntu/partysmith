@@ -16,6 +16,8 @@ h2 + ul, h2 + div:not(.beat) { margin-top: 28px; } h2 { font-family: "Dela", "De
 .btn { display: inline-block; border: 0; padding: 15px 30px; border-radius: 16px; background: var(--sun); color: var(--ink); font-weight: 900; font-size: 20px; text-decoration: none; box-shadow: 0 6px 0 #b58900; transition: transform .1s; } .btn:hover { transform: translateY(-2px); } .btn:active { transform: translateY(5px); } .btn.soft { background: var(--paper); box-shadow: 0 6px 0 #c7b28a; }
 /* The room: everything is measured in the width of the picture (cqw). The vw line is for browsers that don't know cqw. */
 .hero { container-type: inline-size; position: relative; background: var(--wall2); } .hero picture img { width: 100%; height: auto; }
+/* The living room: same box as the picture, fades in over it. The words stay on the yellow screen. */
+.hero-loop { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1774 / 887; object-fit: cover; opacity: 0; transition: opacity .6s; pointer-events: none; } .hero-loop.on { opacity: 1; }
 .glass, .live, .acts { position: absolute; left: 21.9%; width: 56.2%; text-align: center; }
 .glass { top: 3%; color: var(--ink); } .glass h1 { font: 400 4.6vw/1.06 "Dela", "DelaWait", sans-serif; font-size: 4.6cqw; } .glass h1 [data-who] { display: block; color: var(--jam); font-size: calc(1em * var(--k, 1)); line-height: calc(1.06em / var(--k, 1)); white-space: nowrap; }
 .ask { display: inline-flex; align-items: center; gap: 1vw; margin-top: .9vw; font-weight: 900; font-size: 15px; font-size: max(1.7cqw, 15px); } .ask input { width: 10em; min-width: 0; border: 0; border-bottom: 4px solid var(--ink); border-radius: 8px 8px 0 0; background: #fff8; padding: .15em .5em; font: 900 1.35em "Nunito", system-ui, sans-serif; color: var(--jam); } .ask input::placeholder { color: #2b1310a8; }
@@ -25,6 +27,7 @@ h2 + ul, h2 + div:not(.beat) { margin-top: 28px; } h2 { font-family: "Dela", "De
 .sub { padding: 34px 0 54px; text-align: center; background: var(--wall2); } .sub p { max-width: 860px; margin: 0 auto 16px; font-size: clamp(20px, 2.3vw, 28px); font-weight: 700; line-height: 1.4; } .sub small { display: block; opacity: .85; font-size: 16px; }
 @media (max-width: 720px) {
   .hero .btn { background: var(--sun); color: var(--ink); box-shadow: 0 6px 0 #b58900; }
+  .hero-loop { aspect-ratio: 1080 / 1209; }
   .glass { left: 4.4%; top: 3.7%; width: 91.4%; } .glass h1 { font-size: 9.6vw; } .ask { margin-top: 2.4vw; font-size: 15px; gap: 8px; } .ask input { font-size: 20px; width: 7.5em; padding: 2px 8px; }
   .live, .acts { position: static; width: auto; } .live { left: 0; margin: -22px 16px 0; position: relative; min-height: 66px; padding: 10px 16px; font-size: 18px; } .acts { padding: 18px 16px 0; } .acts .btn { padding: 13px 24px; font-size: 18px; flex: 1 1 auto; text-align: center; } .sub { padding-top: 24px; }
 }
