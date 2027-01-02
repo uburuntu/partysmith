@@ -4,7 +4,7 @@
   --accent: var(--event-accent, #ffd34e); --on-accent: #33210a; --accent2: #ef476f;
   --card: rgba(255, 255, 255, .11); --card-ink: #fff8ea; --line: rgba(255, 255, 255, .2);
   --field: #fff; --field-ink: #14201f;
-  --display: "Unbounded", sans-serif; --body: "Nunito", sans-serif;
+  --display: "Kuznya", sans-serif; --body: "Nunito", sans-serif;
   --radius: 22px; --btn-shadow: 0 5px 0 rgba(0, 0, 0, .28); --card-shadow: 0 10px 30px rgba(0, 0, 0, .3); --border: 0 solid transparent;
   --display-weight: 800; --display-case: none;
 }

@@ -2,7 +2,7 @@
 .g-charades {
   --bg: #ffca36; --ink: #432316; --dim: #633615; --accent: #186539; --on-accent: #fffbed; --accent2: #c32c23;
   --card: #fff6cf; --card-ink: #432316; --line: #ac641d; --field: #fff8df; --field-ink: #432316;
-  --display: "Unbounded", sans-serif; --display-weight: 900; --radius: 45px 39px 44px 36px / 38px 44px 35px 42px;
+  --display: "Kuznya", sans-serif; --display-weight: 900; --radius: 45px 39px 44px 36px / 38px 44px 35px 42px;
   --btn-shadow: inset 0 4px 0 #43944b, 0 5px 0 #0e4429, 0 9px 0 #ba771d;
   --card-shadow: inset 0 5px 0 #fffde8, inset 0 -5px 0 #f5d893, 0 7px 0 #b76e1e;
   --intro-veil: transparent; --intro-ink: var(--ink); --top: #ffdb66;

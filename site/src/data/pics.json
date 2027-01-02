@@ -343,19 +343,19 @@
   "webp": [
    [
     480,
-    "charades-1-480.a17cc48e.webp"
+    "charades-1-480.3c93f163.webp"
    ],
    [
     800,
-    "charades-1-800.9065f88a.webp"
+    "charades-1-800.7c50797f.webp"
    ],
    [
     1100,
-    "charades-1-1100.4e9b9c2a.webp"
+    "charades-1-1100.46c7bf53.webp"
    ],
    [
     1560,
-    "charades-1-1560.88e4459c.webp"
+    "charades-1-1560.d15a7e60.webp"
    ]
   ]
  },
@@ -365,19 +365,19 @@
   "webp": [
    [
     480,
-    "charades-2-480.ddb71804.webp"
+    "charades-2-480.7253aec2.webp"
    ],
    [
     800,
-    "charades-2-800.bf549017.webp"
+    "charades-2-800.0f62bb08.webp"
    ],
    [
     1100,
-    "charades-2-1100.f4a39107.webp"
+    "charades-2-1100.fd0da11f.webp"
    ],
    [
     1560,
-    "charades-2-1560.0c27bfb6.webp"
+    "charades-2-1560.c6a2bbdb.webp"
    ]
   ]
  },
@@ -1107,19 +1107,19 @@
   "webp": [
    [
     480,
-    "tv-join-480.9911a6e5.webp"
+    "tv-join-480.c3b0cbb8.webp"
    ],
    [
     800,
-    "tv-join-800.196865dc.webp"
+    "tv-join-800.51dbe189.webp"
    ],
    [
     1100,
-    "tv-join-1100.1ff0e554.webp"
+    "tv-join-1100.012d2a46.webp"
    ],
    [
     1560,
-    "tv-join-1560.72deb9f6.webp"
+    "tv-join-1560.0d7e8164.webp"
    ]
   ]
  },
@@ -1173,11 +1173,11 @@
   "webp": [
    [
     260,
-    "phone-join-260.c31cf7ea.webp"
+    "phone-join-260.84fda258.webp"
    ],
    [
     520,
-    "phone-join-520.2a3dfd41.webp"
+    "phone-join-520.c1aa4e7e.webp"
    ]
   ]
  },
@@ -1405,19 +1405,19 @@
   "webp": [
    [
     480,
-    "charades-1-ru-480.9936133e.webp"
+    "charades-1-ru-480.3bdafc02.webp"
    ],
    [
     800,
-    "charades-1-ru-800.bb896140.webp"
+    "charades-1-ru-800.53b7764c.webp"
    ],
    [
     1100,
-    "charades-1-ru-1100.482de0bd.webp"
+    "charades-1-ru-1100.52fe4434.webp"
    ],
    [
     1560,
-    "charades-1-ru-1560.c604f255.webp"
+    "charades-1-ru-1560.aa2e532c.webp"
    ]
   ]
  },
@@ -1427,19 +1427,19 @@
   "webp": [
    [
     480,
-    "charades-2-ru-480.a634e1e0.webp"
+    "charades-2-ru-480.c4238af1.webp"
    ],
    [
     800,
-    "charades-2-ru-800.f1e59ef9.webp"
+    "charades-2-ru-800.0303fb4d.webp"
    ],
    [
     1100,
-    "charades-2-ru-1100.688160b8.webp"
+    "charades-2-ru-1100.7235ca0e.webp"
    ],
    [
     1560,
-    "charades-2-ru-1560.a454de16.webp"
+    "charades-2-ru-1560.231c2549.webp"
    ]
   ]
  },
@@ -1845,19 +1845,19 @@
   "webp": [
    [
     480,
-    "tv-join-ru-480.85621600.webp"
+    "tv-join-ru-480.8be3ab50.webp"
    ],
    [
     800,
-    "tv-join-ru-800.6c858b25.webp"
+    "tv-join-ru-800.a4405656.webp"
    ],
    [
     1100,
-    "tv-join-ru-1100.7662a8bb.webp"
+    "tv-join-ru-1100.62b91c8b.webp"
    ],
    [
     1560,
-    "tv-join-ru-1560.e7dbb32f.webp"
+    "tv-join-ru-1560.8eba168e.webp"
    ]
   ]
  }

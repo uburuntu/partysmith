@@ -1,8 +1,6 @@
 /* Written by tools/letters.py */
 @font-face { font-family: 'Nunito'; font-weight: 400 900; font-display: swap; src: url(/fonts/Nunito-latin-more-400-900.woff2) format('woff2'); unicode-range: U+100-101, U+103-130, U+132, U+134-151, U+154-17E, U+218-21B, U+1E9E, U+20B4, U+20B8, U+20BA, U+20BD; }
 @font-face { font-family: 'Nunito'; font-weight: 400 900; font-display: swap; src: url(/fonts/Nunito-cyrillic-more-400-900.woff2) format('woff2'); unicode-range: U+462-463, U+46A-46B, U+472-475, U+48A-48F, U+492-4A5, U+4A8-4AF, U+4B2-4FF, U+20B4; }
-@font-face { font-family: 'Unbounded'; font-weight: 400 900; font-display: swap; src: url(/fonts/Unbounded-latin-more-400-900.woff2) format('woff2'); unicode-range: U+100-101, U+103-130, U+132-151, U+154-17F, U+218-21B, U+1E9E, U+20B4, U+20B8, U+20BA, U+20BD; }
-@font-face { font-family: 'Unbounded'; font-weight: 400 900; font-display: swap; src: url(/fonts/Unbounded-cyrillic-more-400-900.woff2) format('woff2'); unicode-range: U+20B4; }
 @font-face { font-family: 'Oswald'; font-weight: 400 700; font-display: swap; src: url(/fonts/Oswald-latin-more-400-700.woff2) format('woff2'); unicode-range: U+100-101, U+103-130, U+132-151, U+154-17F, U+218-21B, U+1E9E, U+20B4, U+20B8, U+20BA, U+20BD; }
 @font-face { font-family: 'Oswald'; font-weight: 400 700; font-display: swap; src: url(/fonts/Oswald-cyrillic-more-400-700.woff2) format('woff2'); unicode-range: U+462-463, U+46A-46B, U+472-475, U+48A-48F, U+492-4AF, U+4B2-4FF, U+20B4; }
 @font-face { font-family: 'Caveat'; font-weight: 500 700; font-display: swap; src: url(/fonts/Caveat-latin-more-500-700.woff2) format('woff2'); unicode-range: U+100-101, U+103-130, U+132-151, U+154-17E, U+218-21B, U+20B4, U+20B8, U+20BA, U+20BD; }

@@ -3,13 +3,14 @@
 Cuts them out of the original fonts into engine/public/fonts and writes the rules to engine/web/ui/fonts-more.css. A browser fetches a file only when a name needs it.
     npm pack @fontsource-variable/nunito …   (the list is in FAMILIES), unpack each into DIR/<package name without the @scope>
     python3 tools/letters.py DIR             needs fonttools and brotli
+Kuznya is not in the list: it is our own and has these letters already, see art/fonts/kuznya.
 """
 import glob, io, os, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
 FAMILIES = {  # package → name here, weights: one range in a variable font, or a file for each
-    "nunito": ("Nunito", ["400 900"]), "unbounded": ("Unbounded", ["400 900"]), "oswald": ("Oswald", ["400 700"]), "caveat": ("Caveat", ["500 700"]), "playfair-display": ("Playfair Display", ["500 900"]),
+    "nunito": ("Nunito", ["400 900"]), "oswald": ("Oswald", ["400 700"]), "caveat": ("Caveat", ["500 700"]), "playfair-display": ("Playfair Display", ["500 900"]),
     "pt-serif": ("PT Serif", ["400", "700"]), "balsamiq-sans": ("Balsamiq Sans", ["400", "700"]), "lobster": ("Lobster", ["400"]), "yeseva-one": ("Yeseva One", ["400"]), "rubik-mono-one": ("Rubik Mono One", ["400"]), "press-start-2p": ("Press Start 2P", ["400"]), "dela-gothic-one": ("Dela Gothic One", ["400"])}
 WANT = {*range(0x100, 0x180), *range(0x218, 0x21C), 0x1E9E, *range(0x400, 0x500), 0x20BD, 0x20B8, 0x20BA, 0x20B4}
 HERE = os.path.join(os.path.dirname(__file__), ".."); FONTS = os.path.join(HERE, "engine/public/fonts"); css = ["/* Written by tools/letters.py */"]

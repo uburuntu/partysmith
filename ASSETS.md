@@ -88,7 +88,9 @@ Made with OpenAI's image generation in Codex, one prompt per picture in `art/pro
 Small drawings in the games (snails, matches, the clock, the crocodile) are SVG and CSS in the code.
 
 ## Fonts
-SIL Open Font License 1.1, see `engine/public/fonts/LICENSE.txt`: Balsamiq Sans, Caveat, Dela Gothic One, Lobster, Nunito, Oswald, Playfair Display, Press Start 2P, PT Serif, Rubik Mono One, Unbounded, Yeseva One.
+SIL Open Font License 1.1, see `engine/public/fonts/LICENSE.txt`: Balsamiq Sans, Caveat, Dela Gothic One, Lobster, Nunito, Oswald, Playfair Display, Press Start 2P, PT Serif, Rubik Mono One, Yeseva One.
+
+Kuznya, the font of headlines, is our own and under the same license, not under the one of Partysmith: you may use and change it anywhere, also for paid work, but not sell it by itself. Every letter is drawn by a script, `art/fonts/kuznya`, with no other font as a base. Its OFL text is `art/fonts/kuznya/OFL.txt`.
 
 ## Others
 - Emoji: `engine/emoji/noto.pack`, Google's Noto Emoji as small pictures. Copyright Google LLC, SIL Open Font License 1.1 (fonts) and Apache License 2.0 (pictures), flags in the public domain, https://github.com/googlefonts/noto-emoji. Packed by `tools/emoji.py`. An event replaces one with `public/emoji/<code points>.webp`.

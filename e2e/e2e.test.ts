@@ -124,6 +124,7 @@ test("guests", { concurrency: 3, skip: !!own }, async (t) => {
       for (const n of ["Айгүл", "Łukasz"]) await p.join(n);
       // The browser takes the files with Ү and Ł because the names need them, and only those.
       for (const c of ["Ү", "Ł"]) await p.tv.waitForFunction((c) => [...document.fonts].some((f) => f.family.replace(/"/g, "") === "Nunito" && f.status === "loaded" && f.unicodeRange.split(",").some((r) => { const [a, b = a] = r.trim().slice(2).split("-").map((x) => parseInt(x, 16)); return a > 0x100 && a <= c.charCodeAt(0) && c.charCodeAt(0) <= b; })), c);
+      assert(await p.tv.evaluate(async () => { await document.fonts.load("800 40px Kuznya"); return document.fonts.check("800 40px Kuznya"); }), "the font of headlines didn't come");
     })),
     t.test("a photo of a guest gets to the TV", party("photo", "en", async (p) => {
       const x = await p.join("Ann"); await x.locator(".ph-menu").click(); await x.getByText("Name and face").click();

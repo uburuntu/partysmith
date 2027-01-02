@@ -2,6 +2,10 @@
 
 Before 1.0 anything may change between versions, so a party pins an exact one. Update on purpose, and never in the week of the party.
 
+## Next
+- **Headlines have a new font, Kuznya.** We drew it for Partysmith, and it replaces Unbounded in the lobby, on phones and in Charades. Names in Kazakh, Kyrgyz and Vietnamese are now in one font in headlines too, letters are larger in the same width, and a timer no longer jumps when a 1 comes up. It is one file of 16 KB instead of up to four with 100 KB. Anybody may use it: SIL Open Font License, source in `art/fonts/kuznya`.
+- **If your own game names `"Unbounded"` in its CSS:** it is no longer included. Put the font into your party's `public/fonts` with an `@font-face`, or write `"Kuznya"`.
+
 ## 0.1.5, 2 January 2027
 - Names in Polish, Czech, Turkish, Kazakh, Kyrgyz and many other languages are written in one font. Before, letters such as `ү`, `ł` and `ş` came from a font of the device. A phone fetches the extra letters only when a name needs them. The headline faces Unbounded and Dela Gothic One have no Kazakh and Kyrgyz letters at all, so those still look foreign in a headline.
 

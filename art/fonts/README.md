@@ -1,4 +1,8 @@
-# Fonts that are people
+# Our own fonts
+
+[Kuznya](kuznya/) is the font of headlines in the lobby, on phones and in Charades. The four below are toys for big words.
+
+## Fonts that are people
 
 Every letter is the person. Capitals, digits and basic punctuation, English and Russian. For big words only: under about 40 px the faces turn into dots.
 
