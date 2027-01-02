@@ -24,3 +24,4 @@
 .sp-grid { display: flex; flex-wrap: wrap; justify-content: center; } .sp-grid button { width: calc(50% - 10px); height: 60px; margin: 5px; padding: 4px 8px; background: #f6e7c8; color: #14170f; box-shadow: 3px 4px 0 #14170f; } .sp-grid .is-on { background: #d8382a; color: #fff3da; } .sp-grid .fit { width: 100%; height: 100%; font: 600 19px/1.1 var(--display); text-align: center; }
 .g-impostor .answer textarea { height: 78px; } .g-impostor .answer-c { top: 54px; }
 .sy-clues.is-crowd > div { height: 86px; margin-bottom: 9px; padding: 6px 12px; border-left-width: 8px; } .sy-clues.is-crowd p { font-size: 20px; } .sy-clues.is-crowd p .avatar { margin-right: 8px; } .sy-clues.is-crowd .fit { height: 38px; margin-top: 2px; } .sy > .sy-clues.is-crowd { width: 1720px; }
+.g-impostor .choice.is-on { background: #c62f22; }

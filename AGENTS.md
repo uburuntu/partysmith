@@ -33,7 +33,7 @@ It would be an explicit mode, not a room that grows. Today every phone receives 
 
 ## Rules for the work
 - `npm run check` and `npm run e2e` before a commit. When a screen or its timing changed, also `node tools/play.mjs <game> --n 8`, and with `--n 24` and `--emoji` when a screen changed. Look at the pictures in `tmp/shots/`.
-- TVs are slow and run browsers from 2020. Animate only `transform` and `opacity`; measure before calling something smooth.
+- TVs are slow, and the oldest we support (LG, 2020) has a browser from 2018. Animate only `transform` and `opacity`; measure before calling something smooth.
 - All games share one stylesheet: every class starts with the game's prefix. `check` finds the others.
 - Texts: short, warm, plain. No slogans, filler or exclamation marks for energy. In Russian no gendered past tense.
 - Say what was not tested.

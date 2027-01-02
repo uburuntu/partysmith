@@ -1,7 +1,7 @@
 // Building blocks for the phone half of a game.
 import { t } from "../i18n.ts";
 import { useEffect, useRef, useState } from "react";
-import type { PointerEvent as PE, ReactNode } from "react";
+import type { KeyboardEvent as KE, PointerEvent as PE, ReactNode } from "react";
 import { cut, sizeOf } from "../../shared/emoji.ts";
 import type { GameFrame, RoomView } from "../../shared/types.ts";
 import { net } from "../net.ts";
@@ -21,6 +21,22 @@ export async function send(a: any): Promise<boolean> {
 
 export function Btn({ children, onClick, kind = "main", disabled, big, className = "" }: { children: ReactNode; onClick: () => void; kind?: "main" | "soft" | "ghost" | "danger"; disabled?: boolean; big?: boolean; className?: string }) {
   return <button type="button" className={`btn b-${kind} ${big ? "is-big" : ""} ${className}`} disabled={disabled} onClick={() => { feel("tap"); onClick(); }}>{children}</button>;
+}
+
+/** A panel over the page. It takes the focus and keeps it, Esc or a tap outside closes it, and then the focus goes back where it was. */
+export function Sheet({ name, at = "", kind = "sheet", onClose, children }: { name: string; /** Another page of the same panel */ at?: string; kind?: "sheet" | "crop"; onClose: () => void; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { const was = document.activeElement as HTMLElement | null; return () => was?.focus({ preventScroll: true }); }, []);
+  useEffect(() => box.current!.focus({ preventScroll: true }), [at]);
+  const key = (e: KE) => {
+    if (e.key === "Escape") { e.stopPropagation(); onClose(); }
+    if (e.key !== "Tab") return;
+    // By hand, because Safari leaves links out and would walk out of the panel behind the last button.
+    const all = [...box.current!.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], input")].filter((x) => x.offsetParent), on = all.indexOf(document.activeElement as HTMLElement);
+    e.preventDefault(); all[e.shiftKey ? (on < 1 ? all.length : on) - 1 : (on + 1) % all.length]?.focus();
+    e.stopPropagation();
+  };
+  return <div className="sheet-bg" onKeyDown={key} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}><div ref={box} className={kind} role="dialog" aria-modal="true" aria-label={name} tabIndex={-1}>{children}</div></div>;
 }
 
 /** Big friendly "look at the TV" state. */
@@ -143,9 +159,9 @@ export function DrawPad({ k, value, onDraft, onSend, busyLabel = t("Done") }: { 
   return (
     <div className="pad">
       <canvas ref={ref} className="pad-c" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
-      <div className="pad-inks">{INKS.map((c) => <button type="button" key={c} aria-label={t("Colour")} className={c === ink ? "on" : ""} style={{ background: c }} onClick={() => { setInk(c); feel("tick"); }} />)}</div>
+      <div className="pad-inks">{INKS.map((c) => <button type="button" key={c} aria-label={t("Colour")} aria-pressed={c === ink} className={c === ink ? "on" : ""} style={{ background: c }} onClick={() => { setInk(c); feel("tick"); }} />)}</div>
       <div className="pad-tools">
-        {[8, 16, 34, 70].map((x) => <button type="button" key={x} aria-label={t("Thickness")} className={x === w && !fill ? "on" : ""} onClick={() => { setW(x); setFill(false); }}><i style={{ width: 5 + x * 0.36, height: 5 + x * 0.36, background: ink === "#ffffff" ? "#bbb" : ink }} /></button>)}
+        {[8, 16, 34, 70].map((x) => <button type="button" key={x} aria-label={t("Thickness")} aria-pressed={x === w && !fill} className={x === w && !fill ? "on" : ""} onClick={() => { setW(x); setFill(false); }}><i style={{ width: 5 + x * 0.36, height: 5 + x * 0.36, background: ink === "#ffffff" ? "#bbb" : ink }} /></button>)}
         <button type="button" aria-label={t("Fill")} aria-pressed={fill} className={`pad-fill ${fill ? "on" : ""}`} onClick={() => { setFill(!fill); feel("tick"); }}><Icon n="bucket" s={26} /><i style={{ background: ink }} /></button>
         <button type="button" aria-label={t("Undo")} disabled={!n} onClick={() => { strokes.current = strokes.current.slice(0, -1); redraw(); commit(); }}><Icon n="undo" s={24} /></button>
         <button type="button" aria-label={t("Erase everything")} className={sure ? "sure" : ""} disabled={!n} onClick={() => { if (!sure) { setSure(true); return; } strokes.current = []; redraw(); commit(); }}>{sure ? t("Erase?") : <Icon n="trash" s={24} />}</button>

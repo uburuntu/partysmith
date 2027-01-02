@@ -49,6 +49,26 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: "pictures-${{ matrix.phones }}", path: tmp/e2e, retention-days: 7, if-no-files-found: ignore }
 
+  old-tv: # a TV keeps the browser it was sold with. This is the one of LG's sets of 2020, in every game next to a browser of today
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium && sudo apt-get install -y --no-install-recommends libgtk-3-0t64 libxss1 libxtst6
+      - name: Chromium 68
+        run: |
+          curl -fsS --retry 5 -o /tmp/old.zip https://commondatastorage.googleapis.com/chromium-browser-snapshots/Linux_x64/555668/chrome-linux.zip
+          echo "4cc31551f7c2d0e6fb37c4678448d2f62fbbf8bd2134f06128f54e21466d4b3c  /tmp/old.zip" | sha256sum -c
+          unzip -q /tmp/old.zip -d /tmp; ! ldd /tmp/chrome-linux/chrome | grep "not found"
+      - run: npm run e2e -- --test-name-pattern=games
+        env: { OLD_TV: /tmp/chrome-linux/chrome }
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: old-tv, path: tmp/old-tv, retention-days: 7, if-no-files-found: ignore }
+
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 10

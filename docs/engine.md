@@ -10,7 +10,7 @@ phone  ──act──▶  room (rules, JSON state)  ──whole view──▶  
 
 - **One process, one database.** Node 24, `engine/server/index.ts`. No Redis, no queue, no build step on the server.
 - **The server decides everything.** Screens only draw the last view they received. Every message is a full snapshot, so a lost one never matters. Actions are numbered and repeated after a reconnect, and the server ignores repeats.
-- **Three screens** in `engine/web/`: `tv`, `phone`, `evening`. Built by `engine/build.ts` with esbuild for Chromium 87 and Safari 14.
+- **Three screens** in `engine/web/`: `tv`, `phone`, `evening`. Built by `engine/build.ts` with esbuild for Chromium 68 (LG TVs of 2020) and Safari 14. An older browser gets a page that says so instead of an empty one. The `old-tv` job plays every game on Chromium 68.
 
 | Where | What |
 |---|---|

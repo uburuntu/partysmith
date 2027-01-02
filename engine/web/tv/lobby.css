@@ -18,11 +18,12 @@
 .lob-empty { font-size: 36px; font-weight: 800; padding: 54px 80px; border-radius: 34px; background: rgba(8, 32, 32, .6); }
 /* Two shelves of boxes, the cover on top, the name under it. What each game is about is shown on the phones. */
 .lob-games { position: absolute; left: 30px; right: 30px; bottom: 22px; display: flex; flex-wrap: wrap; justify-content: center; }
-.card { width: 296px; height: 190px; margin: 7px; border-radius: 20px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--body); display: flex; flex-direction: column; border: 4px solid transparent; box-shadow: 0 8px 0 rgba(20, 10, 6, .5); transition: transform .25s; }
+.card { width: 296px; height: 190px; margin: 7px; border-radius: 20px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--body); display: block; border: 4px solid transparent; box-shadow: 0 8px 0 rgba(20, 10, 6, .5); transition: transform .25s; }
 .card:hover, .card:focus-visible { transform: translateY(-8px); border-color: var(--accent); outline: 0; } .card.is-hot { border-color: #ffd34e; } .card.is-shut { opacity: .55; }
-.card-i { position: relative; display: block; flex: none; width: 100%; height: 118px; } .card-i .thumb { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-position: 50% 35%; }
+.card-i { position: relative; display: block; width: 100%; height: 118px; } .card-i .thumb { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-position: 50% 35%; }
 .card-i em { position: absolute; left: 8px; bottom: 7px; padding: 2px 10px; border-radius: 8px; background: rgba(8, 10, 18, .84); color: #fff; font: 800 18px/1.3 "Nunito", sans-serif; } .card-w { position: absolute; right: 8px; bottom: 6px; } .card-w .avatar { margin-left: -16px; }
-.card-t { flex: 1; min-height: 0; padding: 0 12px 4px; font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); } .card-t .fit { width: 100%; height: 100%; }
+/* No flex: in TVs before 2021 a button can't be a flexible box. */
+.card-t { display: block; height: 64px; padding: 0 12px 4px; font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); } .card-t .fit { width: 100%; height: 100%; }
 /* The big moment. */
 .mo { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff3da; background: var(--event-bg, #0f3d3e); animation: fade .6s; }
 .mo p { font-size: 58px; font-weight: 800; } .mo b { font: 400 480px/1.05 "Dela Gothic One", sans-serif; color: var(--event-accent, #ffd34e); text-shadow: 0 18px 0 #b8481b; animation: pop .45s; } .mo h1 { max-width: 1700px; font: 400 200px/1.05 "Dela Gothic One", sans-serif; color: var(--event-accent, #ffd34e); text-shadow: 0 12px 0 #b8481b; animation: pop .6s; }

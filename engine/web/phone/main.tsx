@@ -14,7 +14,7 @@ import { gameOf, setup } from "../setup.ts";
 import { api, net, useNet } from "../net.ts";
 import { Avatar, Confetti, find, Icon, pts, Specks, spaced, useLeft } from "../ui/common.tsx";
 import { PHONE } from "virtual:phone";
-import { Btn, feel, LookUp } from "./kit.tsx";
+import { Btn, feel, LookUp, Sheet } from "./kit.tsx";
 import { AvatarGrid, Cropper, JoinForm, PhotoButton, uploadPhoto } from "./join.tsx";
 import { Home, languageName } from "./home.tsx";
 import { onToast, toast, toastText } from "./toast.ts";
@@ -39,7 +39,7 @@ function Toast() {
   const [, b] = useState(0);
   useEffect(() => onToast(() => b((x) => x + 1)), []);
   const text = toastText();
-  return text ? <div className="toast" role="status">{text}</div> : null;
+  return <div role="status">{text && <div className="toast">{text}</div>}</div>; // always there: a screen reader only notices what changes inside
 }
 
 function Left({ room }: { room: RoomView }) {
@@ -66,26 +66,26 @@ function Lobby({ room, boss }: { room: RoomView; boss: boolean }) {
   const paces: [Pace, string][] = [["calm", t("Relaxed")], ["normal", t("Normal")], ["fast", t("Fast")]];
   return (
     <div className="lob">
-      <h2>{boss ? t("Pick a game") : t("What shall we play?")}</h2>
+      <h1>{boss ? t("Pick a game") : t("What shall we play?")}</h1>
       <p className="lob-p">{boss ? t("Tap a game to start it") : t("Put a heart on what you fancy. {name} starts the game", { name: find(room, room.hostId)?.name ?? t("the host") })}</p>
       <div className="glist">
         {setup.games.map((m) => {
           const id = m.id, w = room.wishes[id] ?? [], on = w.includes(room.you!), open = sel === id;
           return (
             <div key={id} className={`gcard g-${id} ${open ? "is-open" : ""}`}>
-              <button type="button" className="gcard-b" onClick={() => setSel(open ? null : id)} >
+              <button type="button" className="gcard-b" aria-expanded={open} onClick={() => setSel(open ? null : id)}>
                 <Thumb id={id} />
                 <b style={long(t(m.title))}>{t(m.title)}</b><span>{t(m.tagline)}</span>
                 {w.length > 0 && <span className="gcard-w">{w.slice(0, 8).map((x) => <Avatar key={x} p={find(room, x)} size={30} />)}</span>}
               </button>
-              <button type="button" className={`wish ${on ? "on" : ""}`} aria-label={t("I want this game")} onClick={() => { feel("tap"); void cmd({ c: "wish", game: id }); }}><Icon n="heart" s={28} /></button>
+              <button type="button" className={`wish ${on ? "on" : ""}`} aria-label={t("I want this game")} aria-pressed={on} onClick={() => { feel("tap"); void cmd({ c: "wish", game: id }); }}><Icon n="heart" s={28} /></button>
               {open && <div className="gcard-d"><p>{t("{a}–{b} minutes", { a: m.minutes[0], b: m.minutes[1] })}. {m.min > 1 ? t("From {n} {n|player|players}", { n: m.min }) : t("Works alone too")}</p>{boss && <Btn big disabled={n < m.min} onClick={() => void cmd({ c: "start", game: id })}>{n < m.min ? t("{n} more {n|person|people} needed", { n: m.min - n }) : t("Start the game")}</Btn>}</div>}
             </div>
           );
         })}
       </div>
-      {boss && <div className="pace"><p>{t("Pace")}</p><div>{paces.map(([p, name]) => <button type="button" key={p} className={room.pace === p ? "on" : ""} onClick={() => void cmd({ c: "pace", pace: p })}>{name}</button>)}</div></div>}
-      {boss && setup.langs.length > 1 && <div className="pace"><p>{t("Language of the games")}</p><div>{setup.langs.map((l) => <button type="button" key={l} className={room.lang === l ? "on" : ""} onClick={() => void cmd({ c: "lang", lang: l })}>{languageName(l)}</button>)}</div></div>}
+      {boss && <div className="pace"><p>{t("Pace")}</p><div>{paces.map(([p, name]) => <button type="button" key={p} aria-pressed={room.pace === p} className={room.pace === p ? "on" : ""} onClick={() => void cmd({ c: "pace", pace: p })}>{name}</button>)}</div></div>}
+      {boss && setup.langs.length > 1 && <div className="pace"><p>{t("Language of the games")}</p><div>{setup.langs.map((l) => <button type="button" key={l} lang={l} aria-pressed={room.lang === l} className={room.lang === l ? "on" : ""} onClick={() => void cmd({ c: "lang", lang: l })}>{languageName(l)}</button>)}</div></div>}
       {boss && room.players.length > 1 && <Pass room={room} />}
       {boss && room.history.length > 0 && <Btn kind="soft" onClick={() => void cmd({ c: "finale" })}><Icon n="star" s={22} /> {t("Group photo and results")}</Btn>}
       {screens.Corner && <screens.Corner tv={false} />}
@@ -125,7 +125,7 @@ function Menu({ room, boss, onClose, onLeft }: { room: RoomView; boss: boolean; 
   if (tab === "me") body = <>
     <h2>{t("Name and face")}</h2>
     <div className="join-me"><Avatar p={me} size={110} /></div>
-    <input className="name" value={name} onChange={(e) => setName(cut(e.target.value, MAX_NAME))} />
+    <input className="name" value={name} aria-label={t("Your name")} onChange={(e) => setName(cut(e.target.value, MAX_NAME))} />
     {name.trim() !== me.name && <Btn disabled={!name.trim()} onClick={async () => { if (await cmd({ c: "profile", name })) toast(t("Name saved")); }}>{t("Save the name")}</Btn>}
     <PhotoButton onFile={setFile}>{t("Use a photo")}</PhotoButton>
     <AvatarGrid value={me.avatar.kind === "char" ? me.avatar.id : null} onPick={(n) => void cmd({ c: "profile", char: n })} />
@@ -151,9 +151,9 @@ function Menu({ room, boss, onClose, onLeft }: { room: RoomView; boss: boolean; 
     <p className="dim">{t("You can simply close the page: your seat and points are kept.")}</p>
     {setup.privacy && <p className="dim"><a href={setup.privacy} target="_blank" rel="noreferrer">{t("Rules, privacy, report")}</a></p>}
   </>;
-  return <div className="sheet-bg" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}><div className="sheet"><button type="button" className="sheet-x" aria-label={t("Close")} onClick={onClose}><Icon n="close" /></button>{body}</div>
+  return <><Sheet name={t("Menu")} at={tab} onClose={onClose}><button type="button" className="sheet-x" aria-label={t("Close")} onClick={onClose}><Icon n="close" /></button>{body}</Sheet>
     {file && <Cropper file={file} onClose={() => setFile(null)} onDone={async (b) => { setFile(null); try { await uploadPhoto(room.code, store.seat(room.code)!.token, b); toast(t("Photo is in")); } catch (e) { toast((e as Error).message); } }} />}
-  </div>;
+  </>;
 }
 
 /** Between rounds: what the round brought, the place, and who is next to catch. */
@@ -213,7 +213,7 @@ function Room({ room, status, onLeft }: { room: RoomView; status: string; onLeft
       {!busy && g?.v?.input !== true && g?.phase !== "intro" && <Reacts />}
       {room.paused && g && <div className="ph-veil"><h1>{t(PAUSED[room.paused][0])}</h1><p>{t(PAUSED[room.paused][1])}</p>{boss && room.paused !== "tv" && <Btn big onClick={() => void cmd({ c: "resume" })}>{t("Carry on")}</Btn>}{boss && room.paused === "tv" && <Btn kind="ghost" onClick={() => void cmd({ c: "quit" })}>{t("End the game")}</Btn>}</div>}
       {!g && !room.tvOnline && <div className="ph-note">{t("The TV isn't connected. Open {url} on it", { url: `${location.host}/tv` })}</div>}
-      {status !== "on" && <div className="ph-lost"><Icon n="wifi" s={20} /> {t("Reconnecting")}</div>}
+      {status !== "on" && <div className="ph-lost" role="status"><Icon n="wifi" s={20} /> {t("Reconnecting")}</div>}
       {menu && <Menu room={room} boss={boss} onClose={() => setMenu(false)} onLeft={onLeft} />}
     </div>
   );
@@ -261,11 +261,11 @@ function App() {
   }, []);
 
   let body: ReactNode;
-  if (status === "gone" && net.why === "replaced") body = <div className="join"><h1 className="join-t">{t("The game is open in another window")}</h1><p className="join-s">{t("You can only play in one")}</p><Btn big onClick={() => { const s = store.seat(code); if (s) net.open({ room: code, token: s.token }); }}>{t("Play here")}</Btn></div>;
+  if (status === "gone" && net.why === "replaced") body = <main className="join"><h1 className="join-t">{t("The game is open in another window")}</h1><p className="join-s">{t("You can only play in one")}</p><Btn big onClick={() => { const s = store.seat(code); if (s) net.open({ room: code, token: s.token }); }}>{t("Play here")}</Btn></main>;
   else if (!code) body = <Home err={err} onCode={(c) => { setErr(""); setCode(c); }} />;
   else if (room && status !== "gone") body = <Room room={room} status={status} onLeft={() => {}} />;
   else if (info) body = <JoinForm info={info} onOther={() => { setInfo(null); setCode(""); history.replaceState(null, "", "/"); }} onIn={(id, token) => { store.setSeat(code, id, token); net.open({ room: code, token }); }} />;
-  else body = <div className="join"><Specks n={18} /><h1 className="join-t">{setup.name}</h1><p className="join-s">{err || t("Coming in")}</p></div>;
+  else body = <main className="join"><Specks n={18} /><h1 className="join-t">{setup.name}</h1><p className="join-s">{err || t("Coming in")}</p></main>;
   return <>{body}<Toast /></>;
 }
 

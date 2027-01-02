@@ -1,5 +1,8 @@
 // Finding emoji in what guests typed. One emoji may be several characters: a family is three people and two invisible joiners.
-const ONE = String.raw`\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?`;
+/** For Chromium 68, in LG's TVs of 2020, which doesn't know the name of this group yet. */
+export const PICTURES = String.raw`[\u00A9\u00AE\u203C\u2049\u2122\u2139\u2194-\u21AA\u231A-\u23FF\u24C2\u25AA-\u25FE\u2600-\u2775\u2794-\u27BF\u2934\u2935\u2B05-\u2B55\u3030\u303D\u3297\u3299\u{1F000}-\u{1F1E5}\u{1F200}-\u{1F3FA}\u{1F400}-\u{1FAFF}]`;
+const PICTURE = (() => { const name = String.raw`\p{Extended_Pictographic}`; try { new RegExp(name, "u"); return name; } catch { return PICTURES; } })();
+const ONE = String.raw`${PICTURE}(?:\uFE0F|\p{Emoji_Modifier})?`;
 const ALL = new RegExp(String.raw`\p{Regional_Indicator}{2}|[0-9#*]\uFE0F?\u20E3|${ONE}(?:[\u{E0020}-\u{E007F}]+|(?:\u200D${ONE})+)?`, "gu");
 /** ©, ™ or ↔ are letters unless the phone asked for a picture. */
 const drawn = (e: string) => e.length > 1 || /\p{Emoji_Presentation}/u.test(e);

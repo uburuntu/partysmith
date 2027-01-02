@@ -24,5 +24,6 @@ class Guard extends Component<{ where: string; children: ReactNode }, { bad: boo
 export function guard(where: string, root: () => { render(n: ReactNode): void }, app: ReactNode) {
   addEventListener("error", (e) => { if (e.error) report(where, e.error); });
   addEventListener("unhandledrejection", (e) => report(where, e.reason));
+  addEventListener("dragstart", (e) => { if (e.target instanceof HTMLImageElement) e.preventDefault(); }); // a picture that comes off the page looks broken
   root().render(<Guard where={where}>{app}</Guard>);
 }

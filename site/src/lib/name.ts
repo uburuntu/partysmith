@@ -22,6 +22,8 @@ export function boot() {
   for (const i of inputs) { i.addEventListener("input", () => set(i.value, i)); i.addEventListener("keydown", (e) => { if (e.key === "Enter") i.blur(); }); }
   addEventListener("hashchange", () => /[#&]for=/.test(location.hash) && set(who()));
   const n = who(); if (n) set(n);
+  // A picture or a button that comes off the page looks broken. Links in a text can still be dragged to another tab.
+  addEventListener("dragstart", (e) => { if ((e.target as Element).closest?.("img, .card, .btn")) e.preventDefault(); });
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     const t = b.dataset.copy === "link" ? `${location.origin}/#for=${encodeURIComponent(who() || "Anna")}` : b.dataset.copy === "near" ? b.parentElement!.querySelector("code")!.textContent! : b.dataset.copy!;
     const was = (b.dataset.was ??= b.textContent!); try { await navigator.clipboard.writeText(t); b.textContent = ru ? "Скопировано" : "Copied"; } catch { prompt(ru ? "Скопируйте" : "Copy this", t); } setTimeout(() => (b.textContent = was), 1600);

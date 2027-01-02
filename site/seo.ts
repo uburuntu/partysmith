@@ -19,6 +19,7 @@ for (const p of shown) {
   const say = (s: string) => bad.push(`${p.path}: ${s}`);
   if (p.title.length < 15 || p.title.length > 75) say(`title of ${p.title.length} letters`);
   if (p.about.length < 70 || p.about.length > 170) say(`description of ${p.about.length} letters`);
+  const raw = plain(p.html.replace(/<pre[\s\S]*?<\/pre>/g, " ")).match(/.{0,30}\{(who|name)\}.{0,20}/); if (raw) say(`a name is still in braces: ${raw[0]}`);
   if (p.h1 !== 1) say(`${p.h1} main headings`);
   if (p.canonical !== url(p.path) && p.canonical !== SITE + p.path) say(`canonical address is ${p.canonical}`);
   if (!files.has(p.image.replace(SITE, ""))) say(`no preview picture ${p.image}`);
