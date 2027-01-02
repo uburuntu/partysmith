@@ -8,7 +8,7 @@ const near = TEXTS[lang].OCCASIONS.filter((x) => x.group === o.group && x !== o)
 <Page title={o.title} about={o.about} plain image={`/img/og-${o.plan[0][1]}.jpg`} twin={LANGS.every((l) => TEXTS[l].OCCASIONS.some((x) => x.slug === o.slug))}>
 <article class="text"><Crumbs lang={lang} trail={[[t.nav.for, "/for"]]} here={o.name} /><h1>{o.title}</h1><p class="lede"><Who text={o.lede} who={o.who} /></p>
 <div class="whobar"><label for="w">{o.ask ?? t.for.about}</label><input id="w" data-name placeholder={o.who} autocomplete="off" maxlength="32"></div>
-<h2>{t.for.plan}</h2><div><table>{o.plan.map(([when, slug, why]) => { const g = game(lang, slug); return <tr><td><b>{when}</b></td><td><a href={href(lang, `/games/${slug}`)}>{g.name}</a><br>{t.minutes(...g.minutes)}</td><td><Who text={why} who={o.who} /></td></tr>; })}</table></div>
+<h2>{t.for.plan}</h2><div><table><tr>{t.for.th.map((x) => <th>{x}</th>)}</tr>{o.plan.map(([when, slug, why]) => { const g = game(lang, slug); return <tr><td><b>{when}</b></td><td><a href={href(lang, `/games/${slug}`)}>{g.name}</a><br>{t.minutes(...g.minutes)}</td><td><Who text={why} who={o.who} /></td></tr>; })}</table></div>
 <h2>{t.for.lines}</h2><ul class="lines">{o.lines.map((l) => <li><Who text={l} who={o.who} /></li>)}</ul>
 <p set:html={t.for.into(file)} /><Copy lang={lang} text={JSON.stringify({ add: true, prompts: o.lines.slice(0, 3) }, null, 2)} who={o.who} /><p>{t.for.agent}</p><Copy lang={lang} text={sayTo("{who}", lang)} who={o.who} />
 {o.moment && <><h2>{t.for.moment}</h2><p>{o.moment}</p></>}
