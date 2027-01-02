@@ -120,6 +120,11 @@ test("guests", { concurrency: 3, skip: !!own }, async (t) => {
       const me = (await p.state(b)).you; await b.reload(); await b.locator(".phone").waitFor(); assert.equal((await p.state(b)).you, me);
       await p.cmd({ c: "kick", pid: me }, a); await b.locator(".name, .back").first().waitFor(); await p.tv.waitForFunction(() => (window as any).party.state.players.filter((x: any) => x.online).length === 2);
     })),
+    t.test("a name in any alphabet is in one font", party("letters", "en", async (p) => {
+      for (const n of ["Айгүл", "Łukasz"]) await p.join(n);
+      // The browser takes the files with Ү and Ł because the names need them, and only those.
+      for (const c of ["Ү", "Ł"]) await p.tv.waitForFunction((c) => [...document.fonts].some((f) => f.family.replace(/"/g, "") === "Nunito" && f.status === "loaded" && f.unicodeRange.split(",").some((r) => { const [a, b = a] = r.trim().slice(2).split("-").map((x) => parseInt(x, 16)); return a > 0x100 && a <= c.charCodeAt(0) && c.charCodeAt(0) <= b; })), c);
+    })),
     t.test("a photo of a guest gets to the TV", party("photo", "en", async (p) => {
       const x = await p.join("Ann"); await x.locator(".ph-menu").click(); await x.getByText("Name and face").click();
       await x.locator('input[type="file"]').setInputFiles(join(import.meta.dirname, "../engine/public/icon-180.png")); await x.locator(".crop").getByText("Done").click();
