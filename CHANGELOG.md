@@ -2,7 +2,7 @@
 
 Before 1.0 anything may change between versions, so a party pins an exact one. Update on purpose, and never in the week of the party.
 
-## Next
+## 0.1.7, 2 January 2027
 - **TVs from 2020 work.** The big screen now runs in Chromium 68 and newer, which is what LG and Samsung sets of 2020 have. Before, sets from before 2022 could show an empty screen. Every game is played on that old engine before a release. We test the engine, not every TV: try yours a day before the party.
 - **A browser that is too old says so,** in English and Russian, and suggests a laptop with a cable.
 - **Easier to use with a screen reader, a keyboard or weak eyes.** The menu on the phone closes with Esc, keeps the focus and gives it back. Switches tell a screen reader which one is chosen, and messages are read out. Small letters have more contrast, for example how many characters are left and the points under your name.

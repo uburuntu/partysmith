@@ -1,5 +1,5 @@
 # The ready image: twelve games, settings as environment variables, a party's folder at /event.
-#   docker run -p 8787:8787 -v party:/data ghcr.io/uburuntu/partysmith:0.1.6
+#   docker run -p 8787:8787 -v party:/data ghcr.io/uburuntu/partysmith:0.1.7
 FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
