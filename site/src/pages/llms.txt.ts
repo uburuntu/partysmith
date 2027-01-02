@@ -1,5 +1,5 @@
-import { GAMES } from "../data/games.ts"; import { GUIDES } from "../data/guides.ts"; import { OCCASIONS } from "../data/occasions.ts"; import { PLAY } from "../data/play.ts";
-const U = "https://partysmith.app";
+import { TEXTS } from "../data/index.ts"; import { PLAY } from "../data/play.ts";
+const U = "https://partysmith.app", { GAMES, GUIDES, LIKE, LISTS, OCCASIONS, PLAYERS, SCREENS } = TEXTS.en;
 export const GET = () => new Response(`# Partysmith
 
 > Party games about the people in the room: one TV, phones as controllers, twelve games, up to 24 players, English and Russian. Source available, free for private and in-house events of up to 100 people. Runs on a laptop without internet, on a server, or on our open server.
@@ -16,5 +16,22 @@ ${OCCASIONS.map((o) => `- [${o.name}](${U}/for/${o.slug})`).join("\n")}
 
 ## Guides
 ${GUIDES.map((g) => `- [${g.short}](${U}/guides/${g.slug})`).join("\n")}
+
+## By number of people
+${PLAYERS.map((p) => `- [${p.n} people](${U}/players/${p.n})`).join("\n")}
+
+## Getting it onto a screen
+${SCREENS.map((s) => `- [${s.name}](${U}/on/${s.slug}): ${s.way}`).join("\n")}
+
+## Compared with known games
+${LIKE.map((l) => `- [${l.name}](${U}/like/${l.slug})`).join("\n")}
+
+## Questions and words
+${LISTS.map((l) => `- [${l.title}](${U}/lists/${l.slug})`).join("\n")}
+
+## In Russian
+- [Partysmith по-русски](${U}/ru), with its own questions: [игры](${U}/ru/games), [поводы](${U}/ru/for), [списки](${U}/ru/lists)
+
+## Terms
 - [What it costs](${U}/cost), [license](${U}/license), [privacy](${U}/privacy)
 `);

@@ -1,0 +1,9 @@
+---
+// The way back, for people and for search engines.
+import { href } from "../data/index.ts"; import { UI } from "../data/ui.ts"; import type { Lang } from "../data/types.ts";
+interface Props { lang: Lang; trail: [name: string, path: string][]; here: string }
+const { lang, trail, here } = Astro.props, all: [string, string][] = [[UI[lang].home, "/"], ...trail];
+const data = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...all.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: new URL(href(lang, path), Astro.site).href })), { "@type": "ListItem", position: all.length + 1, name: here }] };
+---
+<nav class="crumbs" aria-label={lang === "ru" ? "Путь" : "Breadcrumbs"}>{trail.map(([name, path]) => <a href={href(lang, path)}>{name}</a>)}</nav>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(data).replaceAll("<", "\\u003c")} />

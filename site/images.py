@@ -1,13 +1,14 @@
 """Makes the pictures and fonts of the site from art/, games/ and the staged screenshots (tmp/site, made by site/shots/play.mjs).
-  uv run --with pillow,numpy,scipy,fonttools,brotli python site/images.py
+  uv run --with pillow,numpy,scipy,fonttools,brotli python site/images.py        everything, from tmp/site and tmp/site-ru
+  uv run --with pillow,numpy,scipy,fonttools,brotli python site/images.py ru     only the Russian screens, from tmp/site-ru
 Every picture comes in several widths, and its name contains a hash of what is in it, so browsers may keep it for a year.
 src/data/pics.json tells components/Pic.astro what there is. Only the pictures for link previews (img/og*.jpg) keep plain names."""
-import hashlib, io, json, shutil
+import hashlib, io, json, shutil, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-R = Path(__file__).parent.parent; out = R / "site/public/img"; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
-GAMES = "punchline broken-telephone charades bad-art fib top-answers which-one-of-us impostor great-minds same-wavelength twelve-strikes thumb-olympics".split(); PICS = {}
+R = Path(__file__).parent.parent; out = R / "site/public/img"
+GAMES = "punchline broken-telephone charades bad-art fib top-answers which-one-of-us impostor great-minds same-wavelength twelve-strikes thumb-olympics".split(); PICS = {}; LIST = R / "site/src/data/pics.json"; ONLY_RU = sys.argv[1:] == ["ru"]
 def fit(im, w, h=None):
     if not h: return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     k = min(im.width / w, im.height / h); a, b = w * k, h * k
@@ -26,7 +27,16 @@ def green(name):
     alpha = np.clip(1 - (g - np.maximum(r, b) - 14) / 70, 0, 1); a[..., 1] = np.minimum(g, np.maximum(r, b) + np.where(alpha < 1, 0, 14))
     im = Image.fromarray(np.dstack([a, alpha * 255]).astype("uint8"), "RGBA"); return im.crop(im.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox())
 raw = lambda n: Image.open(R / f"art/raw/{n}.png").convert("RGB")
-shot = lambda n: Image.open(R / f"tmp/site/{n}.png").convert("RGB")
+shot = lambda n, to="site": Image.open(R / f"tmp/{to}/{n}.png").convert("RGB")
+def russian():
+    for g in GAMES:
+        for i in (1, 2): put(f"{g}-{i}-ru", shot(f"{g}/{i}", "site-ru"), (480, 800, 1100, 1560))
+    put("tv-join-ru", shot("lobby/1", "site-ru"), (480, 800, 1100, 1560))
+if ONLY_RU:
+    PICS = {n: p for n, p in json.loads(LIST.read_text()).items() if not n.endswith("-ru")}
+    for f in out.glob("*-ru-*.webp"): f.unlink()
+    russian(); LIST.write_text(json.dumps(PICS, indent=1) + "\n"); sys.exit()
+shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); russian()
 put("hero", raw("site-hero"), (1000, 1440, 1774), 78, 58)
 tall = raw("tall-room"); put("tall", tall.crop((0, 0, tall.width, round(tall.width * 1.12))), (480, 780, 1080), 76, 55)
 fit(raw("site-hero"), 1200, 630).save(out / "og.jpg", quality=80, progressive=True)
@@ -42,10 +52,10 @@ for f in ("granny", "which", "impostor"): put(f"film-{f}", Image.open(R / f"film
 r = out / "r1"; r.mkdir(exist_ok=True)
 for f in (R / "engine/public/art/r").glob("*.webp"): shutil.copy(f, r)
 for n in ("heart", "laugh", "clap", "fire", "wow", "party"): put(f"r-{n}", Image.open(R / f"engine/public/art/r/{n}.1.webp").convert("RGBA"), (132,))
-(R / "site/src/data/pics.json").write_text(json.dumps(PICS, indent=1) + "\n")
+LIST.write_text(json.dumps(PICS, indent=1) + "\n")
 fonts = R / "site/public/fonts"; shutil.rmtree(fonts, ignore_errors=True); fonts.mkdir()
 from fontTools.ttLib import TTFont
 f = TTFont(R / "art/fonts/CousinFizz.ttf"); f["name"].setName("Copyright 2027 Ramzan Bekbulatov, https://partysmith.app", 0, 3, 1, 0x409); f.flavor = "woff2"; f.save(fonts / "fizz.1.woff2")
 # The number goes up when a font changes: browsers keep the old file for a year.
-for n, to in (("Nunito-latin-400-900", "nunito.1"), ("DelaGothicOne-latin-400", "dela.1")): shutil.copy(R / f"engine/public/fonts/{n}.woff2", fonts / f"{to}.woff2")
+for n, to in (("Nunito-latin-400-900", "nunito.1"), ("DelaGothicOne-latin-400", "dela.1"), ("Nunito-cyrillic-400-900", "nunito-cyr.1"), ("DelaGothicOne-cyrillic-400", "dela-cyr.1")): shutil.copy(R / f"engine/public/fonts/{n}.woff2", fonts / f"{to}.woff2")
 print(sum(f.stat().st_size for f in out.rglob("*") if f.is_file()) // 1024, "KB")

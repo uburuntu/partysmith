@@ -1,0 +1,24 @@
+---
+import Page from "../../layouts/Page.astro"; import Card from "../../components/Card.astro"; import Copy from "../../components/Copy.astro"; import Faq from "../../components/Faq.astro"; import Pic from "../../components/Pic.astro"; import Who from "../../components/Who.astro"; import { TEXTS, href } from "../../data/index.ts"; import { PLAY, PLAY_HOST, sayTo } from "../../data/play.ts";
+const { GAMES, LISTS, OCCASIONS } = TEXTS.ru;
+const faq: [string, string][] = [
+  ["Гостям нужно приложение или регистрация?", "Нет. Они наводят камеру на код на телевизоре, пишут имя и выбирают рожицу. Это веб-страница."],
+  ["Сколько человек может играть?", "До 24 в одной комнате, и все играют, а не смотрят. Часть игр идёт и вдвоём."],
+  ["Работает ли без интернета?", "Да. Сервером служит ноутбук, телефонам нужна только общая с ним сеть Wi-Fi. Свой роутер проверьте заранее."],
+  ["Это правда бесплатно?", "Для домашних, дружеских и внутренних праздников, где играет до ста человек, да, со всем, что внутри. Если продавать игру или проводить чужие праздники за деньги, нужна лицензия."],
+  ["Нужно ли уметь программировать?", "Для наших вопросов нет: откройте страницу на телевизоре и играйте. Для своих расскажите о гостях ИИ-агенту или поправьте текстовый файл."],
+  ["Что будет с нашими фотографиями и шутками?", "Они хранятся на компьютере, где идёт игра, вашем или нашем, и удаляются через три дня после последней игры. До этого каждый может сохранить страницу вечера."],
+];
+const data = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Partysmith", applicationCategory: "GameApplication", operatingSystem: "Any with a web browser", inLanguage: "ru", description: "Игры для компании про ваших друзей: один телевизор, телефоны вместо пультов, двенадцать игр.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: "https://partysmith.app/ru" }];
+---
+<Page plain twin title="Игры для компании на телевизоре: телефоны вместо пультов" about="Двенадцать игр для компании до 24 человек: крокодил, шпион, викторина, шутки, рисование. Телевизор, у каждого свой телефон, вопросы про ваших друзей. Бесплатно." data={data}>
+<article class="text"><h1>Игры про тех, кто в комнате</h1><p class="lede">Один телевизор, у каждого свой телефон, двенадцать игр. Вопросы могут быть про ваших друзей, а не про абстрактного именинника.</p>
+<div class="stage"><Pic class="big" name="hero" alt="Пластилиновые морж, бабушка в бигуди, кот в торте, гусь и лама в гостиной у телевизора" sizes="(max-width: 780px) 94vw, 780px" eager /><p aria-hidden="true">Что <span data-who>Аня</span> прячет в самом дальнем ящике?</p></div>
+<p class="row">{PLAY && <a class="btn" href="/ru/play">Играть сегодня</a>}<a class:list={["btn", { soft: PLAY }]} href="/ru/start">Сделать свою</a></p>
+<h2>Как это устроено</h2><ol class="big-steps"><li><b>На телевизоре открывают страницу</b><small>{PLAY ? `${PLAY_HOST}/tv, или ноутбук с кабелем, если браузера нет.` : "Или подключают ноутбук кабелем."} <a href="/ru/on">Какой у вас экран?</a></small></li><li><b>Гости наводят камеру на код</b><small>Имя, рожица, готово. Ничего не устанавливают.</small></li><li><b>Шутят, врут и рисуют на телефоне</b><small>А на телевизоре всё это выходит наружу.</small></li><li><b>Утром остаются доказательства</b><small>Страница вечера со всеми рисунками и шутками, на три дня.</small></li></ol>
+<h2>Двенадцать игр</h2><div class="wall">{GAMES.map((g) => <Card g={g} lang="ru" />)}</div>
+<h2>Фразы, которые уже внутри</h2><div class="whobar"><label for="w">Чей праздник?</label><input id="w" data-name placeholder="Аня" autocomplete="off" maxlength="32"></div><ul class="lines">{OCCASIONS[0].lines.slice(0, 5).map((l) => <li><Who text={l} who="Аня" /></li>)}</ul>
+<h2>Про ваших друзей</h2><p>ИИ-агент, например Claude Code, Codex или Cursor, расспросит вас о гостях и напишет вопросы. Скажите ему:</p><Copy lang="ru" text={sayTo("{who}", "ru")} /><p><a href="/ru/start">Все способы, в том числе руками и без интернета</a></p>
+<h2>К какому поводу</h2><p>{OCCASIONS.map((o, i) => <>{i > 0 && ", "}<a href={href("ru", `/for/${o.slug}`)}>{o.name}</a></>)}</p>
+<h2>Нужны только слова и вопросы?</h2><ul>{LISTS.slice(0, 8).map((l) => <li><a href={href("ru", `/lists/${l.slug}`)}>{l.title}</a></li>)}<li><a href="/ru/lists">Все списки</a></li></ul>
+<Faq title="Коротко" faq={faq} /></article></Page>

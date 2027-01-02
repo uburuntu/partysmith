@@ -1,0 +1,8 @@
+---
+import Page from "../../../layouts/Page.astro"; import Next from "../../../components/Next.astro"; import { TEXTS, both, href, link } from "../../../data/index.ts"; import { HUBS } from "../../../data/hubs.ts";
+export const getStaticPaths = both;
+const { lang } = Astro.props, h = HUBS[lang].on;
+---
+<Page title={h.title} about={h.about} plain twin>
+<div class="text"><h1>{h.h1}</h1><p class="lede">{h.lede}</p><div class="scroll"><table><tr>{h.th.map((x) => <th>{x}</th>)}</tr>{TEXTS[lang].SCREENS.map((s) => <tr><td><a href={href(lang, `/on/${s.slug}`)}>{s.name}</a></td><td>{s.way}</td></tr>)}</table></div><Fragment set:html={h.html} /><p>{["phones-and-tv", "without-internet"].map((s) => link(lang, s)).map((l, i) => <>{i > 0 && <br />}<a href={l.href}>{l.name}</a></>)}</p><Next lang={lang} /></div>
+</Page>

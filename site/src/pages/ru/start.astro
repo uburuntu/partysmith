@@ -1,0 +1,20 @@
+---
+import Page from "../../layouts/Page.astro"; import Copy from "../../components/Copy.astro"; import { PLAY, PLAY_HOST, sayTo } from "../../data/play.ts";
+---
+<Page plain twin title="Своя игра для вечеринки: с ИИ-агентом, на ноутбуке, на сервере" about="Три способа сделать игру про своих друзей: с ИИ-агентом, на ноутбуке или на сервере с Docker. Команды, которые можно скопировать, и что проверить до гостей.">
+<article class="text"><h1>Сделать свою</h1><p class="lede">Ваши вопросы, ваши имена, ваша музыка. Нужен ноутбук с <a href="https://nodejs.org">Node 24</a> или новее, телевизор и телефоны, которые у гостей и так есть.</p>
+{PLAY && <p>Хватит и наших вопросов? Тогда настраивать нечего: откройте <a href={`${PLAY}/tv`}>{PLAY_HOST}/tv</a> на телевизоре. <a href="/ru/play">Как это работает</a></p>}
+<h2>С ИИ-агентом</h2><p>В пустой папке скажите Claude Code, Codex, Cursor или чем вы пользуетесь:</p><Copy lang="ru" text={sayTo("{who}", "ru")} /><p>Сначала он спросит про гостей и только потом про технику. Дальше сам установит, напишет вопросы и прогонит вечер с роботами.</p>
+<h2>На ноутбуке</h2><pre tabindex="0"><code>npx partysmith new party --name "Ане 40" --lang ru
+cd party
+npm install
+npm run dev</code></pre><p>Откройте <code>http://localhost:8787/tv</code> на большом экране и наведите телефон на код. Вечеринка уже работает. В папке лежит только то, что отличает вашу от остальных:</p>
+<div class="scroll"><table><tr><th>Файл</th><th>Что там меняют</th></tr><tr><td><code>event.json</code></td><td>Название, цвета, набор игр, минуту торта</td></tr><tr><td><code>games/punchline/content/ru.json</code></td><td>Ваши фразы для «Шутников». Так же и у других игр</td></tr><tr><td><code>games/charades/public/key.webp</code></td><td>Ваша картинка для «Крокодила». Так можно заменить любой наш файл</td></tr></table></div>
+<pre tabindex="0"><code>npm run check                 # найдёт ошибки и объяснит их словами
+npx partysmith clips ru       # голос ведущего в записи
+npx partysmith ready          # всё ли готово к вечеру
+npm start                     # вечеринка</code></pre>
+<h2>На сервере</h2><pre tabindex="0"><code>docker run -d --restart unless-stopped -p 8787:8787 -v party:/data \
+  -e PARTY_NAME="Ане 40" -e LANGS=ru \
+  ghcr.io/uburuntu/partysmith</code></pre><p>Со своей папкой добавьте <code>-v "$PWD:/event:ro"</code>. Памяти нужно около 100 МБ. Nginx, systemd и сертификат без домена описаны <a href="https://github.com/uburuntu/partysmith/blob/main/docs/hosting.md">в документации</a>, она на английском.</p>
+<h2>Пока гостей нет</h2><ul><li>Проверьте на том самом телевизоре, со звуком.</li><li>Подключите к своему Wi-Fi один айфон и один Android.</li><li>Сыграйте одну игру вдвоём.</li><li>И больше ничего не меняйте.</li></ul><p>Ещё: <a href="/ru/guides/phones-and-tv">телефоны и телевизор</a>, <a href="/ru/guides/without-internet">без интернета</a>, <a href="/ru/guides/running-order">какую игру когда</a>.</p></article></Page>

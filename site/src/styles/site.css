@@ -1,7 +1,9 @@
 @font-face { font-family: "Fizz"; src: url(/fonts/fizz.1.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Dela"; src: url(/fonts/dela.1.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Dela"; src: url(/fonts/dela-cyr.1.woff2) format("woff2"); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 /* optional: on a slow first visit the text stays in the system's font instead of jumping */
 @font-face { font-family: "Nunito"; src: url(/fonts/nunito.1.woff2) format("woff2"); font-weight: 400 900; font-display: optional; }
+@font-face { font-family: "Nunito"; src: url(/fonts/nunito-cyr.1.woff2) format("woff2"); font-weight: 400 900; font-display: optional; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 /* As wide as Dela, so that titles don't move when it arrives */
 @font-face { font-family: "DelaWait"; src: local("Arial Black"), local("Arial-Black"), local("Roboto Black"), local("Arial Bold"); size-adjust: 98%; }
 :root { --wall: #5a0f16; --wall2: #43090f; --paper: #fff3da; --ink: #2b1310; --sun: #ffd60a; --pink: #ff5d8f; --teal: #1c7c7d; --jam: #c8102e; }
@@ -63,4 +65,10 @@ footer { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 30px; pad
 @media (max-width: 560px) { table, tbody, tr, td { display: block; } tr { padding: 12px 0; border-bottom: 2px dashed #0003; } td { border: 0; padding: 3px 0; } tr:has(th) { position: absolute; left: -9999px; } td[data-h]::before { content: attr(data-h) ": "; font-weight: 900; } td:empty { display: none; } }
 @media (max-width: 560px) { section.band { padding: 64px 0; } .audience > img { margin-bottom: -64px; } .two .badger { margin-bottom: -64px; } .top { flex-wrap: nowrap; padding: 10px 14px; gap: 10px; } .brand { font-size: 21px; } .top .go { padding: 6px 14px; } .top nav { flex-wrap: nowrap; gap: 14px; } .top nav .more { display: none; } .wall { grid-template-columns: 1fr 1fr; gap: 14px; } .card div { padding: 10px 12px 14px; } .card b { font-size: 19px; } .card span { font-size: 15px; } .card small { font-size: 13px; } }
 .big-steps { padding: 0 !important; list-style: none; counter-reset: s; margin: 30px 0; } .big-steps li { position: relative; counter-increment: s; margin: 0 0 26px !important; padding-left: 74px; } .big-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--jam); color: #fff; font: 400 26px/52px "Dela", "DelaWait", sans-serif; text-align: center; } .big-steps b { display: block; font-size: 22px; line-height: 1.3; } .big-steps small { display: block; font-size: 17px; } .address { display: inline-block; margin: 10px 0; padding: 10px 20px; border-radius: 14px; background: var(--sun); font: 400 clamp(20px, 4.4vw, 36px)/1.2 "Dela", "DelaWait", sans-serif; text-decoration: none; overflow-wrap: anywhere; }
-.text .wall { grid-template-columns: repeat(3, 1fr); } .address { white-space: nowrap; } @media (max-width: 560px) { .address { font-size: 5.2vw; padding: 10px 14px; } .text .wall { grid-template-columns: 1fr 1fr; } .text .wall .card:last-child:nth-child(odd) { grid-column: span 2; } }
+.text .wall { grid-template-columns: repeat(3, 1fr); } .address { white-space: nowrap; } @media (max-width: 560px) { .address { font-size: 4.6vw; padding: 10px 14px; } .text .wall { grid-template-columns: 1fr 1fr; } .text .wall .card:last-child:nth-child(odd) { grid-column: span 2; } }
+.crumbs { margin-bottom: 14px; font-weight: 800; } .crumbs a::after { content: " /"; opacity: .5; } .crumbs a + a { margin-left: 8px; }
+.scroll { overflow-x: auto; }
+.cols { columns: 2 220px; column-gap: 40px; } .cols li { break-inside: avoid; margin: 0; padding: 4px 0; }
+/* A line on the TV in the picture */
+.stage { position: relative; container-type: inline-size; } .stage > p { position: absolute; left: 23%; width: 54%; top: 4%; height: 53%; margin: 0; display: grid; place-content: center; text-align: center; font: 400 4.6vw/1.12 "Dela", "DelaWait", sans-serif; font-size: 5cqw; } .stage [data-who] { color: var(--jam); }
+p code, li code, td code { overflow-wrap: anywhere; }

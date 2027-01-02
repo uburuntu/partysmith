@@ -1,7 +1,7 @@
 ---
-import Page from "../layouts/Page.astro"; import Card from "../components/Card.astro"; import Copy from "../components/Copy.astro"; import Pic from "../components/Pic.astro"; import Reacts from "../components/Reacts.astro"; import PICS from "../data/pics.json"; import { GAMES } from "../data/games.ts"; import { LINES, ROUNDS } from "../data/duel.ts";
+import Page from "../layouts/Page.astro"; import Card from "../components/Card.astro"; import Copy from "../components/Copy.astro"; import Pic from "../components/Pic.astro"; import Reacts from "../components/Reacts.astro"; import PICS from "../data/pics.json"; import { TEXTS } from "../data/index.ts"; import { LINES, ROUNDS } from "../data/duel.ts";
 import { PLAY, PLAY_HOST, sayTo } from "../data/play.ts";
-const faq: [string, string][] = [
+const { GAMES } = TEXTS.en, faq: [string, string][] = [
   ["Do guests need an app or an account?", "No. They point the camera at a code on the TV, type a name and pick a face. It's a web page."],
   ["Do I need to program?", "Not for our questions: open the page on the TV and go. For your own you tell an AI agent about your guests, or edit a text file. Programming begins when you want a game that doesn't exist yet."],
   ["How many people can play?", "Up to 24 in a room, all of them playing, not watching. Some games work from two."],
@@ -14,7 +14,7 @@ const data = [{ "@context": "https://schema.org", "@type": "SoftwareApplication"
 const set = (n: "hero" | "tall", kind: "webp" | "avif") => (PICS[n][kind] as [number, string][]).map(([w, f]) => `/img/${f} ${w}w`).join(", "), first = ROUNDS[0], anna = (t: string) => t.split("{who}");
 const films: [string, string, string][] = [["granny", "Granny was going to sit quietly", "Granny at Punchline"], ["which", "The walrus has a lawyer now", "A walrus at Which One of Us?"], ["impostor", "Nobody told the egg", "An egg at Impostor"]];
 ---
-<Page title="Partysmith: party games about your own friends, on your TV" about="Twelve party games for a TV with phones as controllers, and the questions are about the people in the room. Free for friends, works without internet." data={data}>
+<Page title="Partysmith: party games about your own friends, on your TV" about="Twelve party games for a TV with phones as controllers, and the questions are about the people in the room. Free for friends, works without internet." data={data} twin>
 <section class="hero">
   <picture><source media="(max-width: 720px)" type="image/avif" srcset={set("tall", "avif")} sizes="100vw"><source media="(max-width: 720px)" srcset={set("tall", "webp")} sizes="100vw"><source type="image/avif" srcset={set("hero", "avif")} sizes="100vw"><img src={`/img/${PICS.hero.webp[1][1]}`} srcset={set("hero", "webp")} sizes="100vw" alt="A clay walrus, a granny in curlers, a cat in a cake, a goose, a llama and a potato go wild around a huge TV" width="1774" height="887" fetchpriority="high"></picture>
   <video class="hero-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="/films/hero-1680.b95af077.mp4" data-wide-small="/films/hero-1280.7b4f21fe.mp4" data-tall="/films/hero-tall-720.564fdbdd.mp4"></video>

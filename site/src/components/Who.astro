@@ -1,0 +1,6 @@
+---
+// A text in which {who} follows the name the visitor typed.
+interface Props { text: string; who: string }
+const { text, who } = Astro.props;
+---
+{text.split("{who}").map((p, i) => <>{i > 0 && <span data-who>{who}</span>}{p}</>)}

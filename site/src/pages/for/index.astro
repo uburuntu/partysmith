@@ -1,6 +1,0 @@
----
-import Page from "../../layouts/Page.astro"; import Next from "../../components/Next.astro"; import { OCCASIONS } from "../../data/occasions.ts";
----
-<Page title="Party games by occasion: birthday, wedding, team, family" about="Which party games fit a birthday, a wedding, a team party or a family evening: a plan for each, lines to copy, and what to leave out." plain>
-<div class="text"><h1>What are we celebrating?</h1><p class="lede">Every occasion has its own plan, its own lines to copy and its own way to go wrong.</p>{OCCASIONS.map((o) => <section><h2><a href={`/for/${o.slug}`}>{o.name}</a></h2><p>{o.lede.replaceAll("{who}", o.who)}</p></section>)}<Next /></div>
-</Page>

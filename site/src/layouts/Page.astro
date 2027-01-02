@@ -1,34 +1,37 @@
 ---
 import "../styles/site.css";
-import { PLAY } from "../data/play.ts"; import { MAIL } from "../data/contact.ts";
-interface Props { title: string; about: string; image?: string; data?: object[]; plain?: boolean; noindex?: boolean }
-const { title, about, image = "/img/og.jpg", data = [], plain = false, noindex = false } = Astro.props;
-const url = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site).href.replace(/(?<=app)\/$/, ""), here = Astro.url.pathname.split("/")[1]?.replace(/\.html$/, "");
-const site = { "@context": "https://schema.org", "@type": "WebSite", name: "Partysmith", url: "https://partysmith.app" };
-const nav: [string, string, string?][] = [["games", "Games"], ["for", "Occasions", "more"], ["guides", "Guides", "more"], ["cost", "Cost", "more"], ["start", "Make your own", PLAY ? "more" : "go"]];
+import { href } from "../data/index.ts"; import { PLAY } from "../data/play.ts"; import { MAIL } from "../data/contact.ts"; import { UI } from "../data/ui.ts"; import type { Lang } from "../data/types.ts";
+interface Props { title: string; about: string; image?: string; imageAlt?: string; data?: object[]; plain?: boolean; noindex?: boolean; /** The same page exists in the other language */ twin?: boolean; /** og:type */ type?: "website" | "article" }
+const { title, about, image = "/img/og.jpg", imageAlt = "", data = [], plain = false, noindex = false, twin = false, type = "website" } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/(.)\/$/, "$1") || "/", lang: Lang = /^\/ru(\/|$)/.test(path) ? "ru" : "en", other: Lang = lang === "ru" ? "en" : "ru", bare = lang === "ru" ? path.slice(3) || "/" : path;
+const t = UI[lang], abs = (p: string) => new URL(p, Astro.site).href, url = abs(path), here = bare.split("/")[1], to = (p: string) => href(lang, p);
+const site = { "@context": "https://schema.org", "@type": "WebSite", "@id": "https://partysmith.app/#site", name: "Partysmith", url: "https://partysmith.app/", inLanguage: ["en", "ru"], publisher: { "@type": "Person", "@id": "https://partysmith.app/#maker", name: "Ramzan Bekbulatov", url: "https://github.com/uburuntu" } };
+const nav: [string, string, string?][] = [["/games", t.nav.games], ["/for", t.nav.for, "more"], ["/guides", t.nav.guides, "more"], ["/cost", t.nav.cost, "more"], ["/start", t.own, PLAY ? "more" : "go"]];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content={about}>
-{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+{noindex ? <meta name="robots" content="noindex"> : <><link rel="canonical" href={url}><meta name="robots" content="max-image-preview:large"></>}
+{twin && !noindex && <><link rel="alternate" hreflang={lang} href={url}><link rel="alternate" hreflang={other} href={abs(href(other, bare))}><link rel="alternate" hreflang="x-default" href={abs(bare)}></>}
+{lang === "ru" && <><link rel="preload" href="/fonts/dela-cyr.1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/nunito-cyr.1.woff2" as="font" type="font/woff2" crossorigin></>}
 <link rel="preload" href="/fonts/dela.1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/nunito.1.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:type" content="website"><meta property="og:site_name" content="Partysmith"><meta property="og:title" content={title}><meta property="og:description" content={about}><meta property="og:url" content={url}>
-<meta property="og:image" content={new URL(image, Astro.site).href}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content={type}><meta property="og:site_name" content="Partysmith"><meta property="og:locale" content={lang === "ru" ? "ru_RU" : "en_GB"}>{twin && <meta property="og:locale:alternate" content={lang === "ru" ? "en_GB" : "ru_RU"}>}<meta property="og:title" content={title}><meta property="og:description" content={about}><meta property="og:url" content={url}>
+<meta property="og:image" content={abs(image)}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{imageAlt && <meta property="og:image:alt" content={imageAlt}>}<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon-64.png" sizes="64x64"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#43090f">
 <noscript><style>.js-only { display: none !important; }</style></noscript>
 {[site, ...data].map((d) => <script type="application/ld+json" is:inline set:html={JSON.stringify(d).replaceAll("<", "\\u003c")} />)}
 </head>
 <body class={plain ? "plain" : "home"}>
-<a class="skip" href="#main">To the content</a>
-<header class="top"><a class="brand" href="/">Partysmith</a><nav aria-label="Main">{nav.map(([to, name, c]) => <a class={c} href={`/${to}`} aria-current={here === to ? "page" : undefined}>{name}</a>)}{PLAY && <a class="go" href="/play">Play now</a>}</nav></header>
+<a class="skip" href="#main">{t.skip}</a>
+<header class="top"><a class="brand" href={to("/")}>Partysmith</a><nav aria-label={t.main}>{nav.map(([p, name, c]) => <a class={c} href={to(p)} aria-current={`/${here}` === p ? "page" : undefined}>{name}</a>)}{PLAY && <a class="go" href={to("/play")}>{t.play}</a>}</nav></header>
 <main id="main"><slot /></main>
 <footer>
-  <div><b>Partysmith</b><p>Party games about the people in the room. Made by Ramzan, who needed something for New Year's Eve.</p></div>
-  <nav aria-label="Games"><b>Games</b><a href="/games/charades">Charades</a><a href="/games/punchline">Punchline</a><a href="/games/broken-telephone">Broken Telephone</a><a href="/games/impostor">Impostor</a><a href="/games">All twelve</a><a href="/lists">Questions to take</a></nav>
-  <nav aria-label="Occasions"><b>For</b><a href="/for/birthday">Birthday</a><a href="/for/wedding">Wedding</a><a href="/for/team-party">Team party</a><a href="/for/family-evening">Family evening</a><a href="/for">All occasions</a></nav>
-  <nav aria-label="More"><b>More</b>{PLAY && <a href="/play">Play now</a>}<a href="/start">Make your own</a><a href="/guides">Guides</a><a href="/cost">What it costs</a><a href="/license">License</a><a href="/privacy">Privacy</a>{PLAY && <a href="/rules">Rules and reports</a>}<a href={`mailto:${MAIL}`}>Write to me</a><a href="https://github.com/uburuntu/partysmith">GitHub</a></nav>
+  <div><b>Partysmith</b><p>{t.foot.about}</p><p><a href={twin ? href(other, bare) : href(other, "/")} lang={other} hreflang={other}>{t.other}</a></p></div>
+  <nav aria-label={t.foot.games}><b>{t.foot.games}</b><a href={to("/games/charades")}>{lang === "ru" ? "Крокодил" : "Charades"}</a><a href={to("/games/punchline")}>{lang === "ru" ? "Шутники" : "Punchline"}</a><a href={to("/games/impostor")}>{lang === "ru" ? "Шпион" : "Impostor"}</a><a href={to("/games")}>{t.foot.all}</a><a href={to("/lists")}>{t.foot.lists}</a><a href={to("/like")}>{t.like}</a></nav>
+  <nav aria-label={t.foot.for}><b>{t.foot.for}</b><a href={to("/for/birthday")}>{lang === "ru" ? "День рождения" : "Birthday"}</a><a href={to("/for/wedding")}>{lang === "ru" ? "Свадьба" : "Wedding"}</a><a href={to("/for/team-party")}>{lang === "ru" ? "Корпоратив" : "Team party"}</a><a href={to("/for")}>{t.foot.allFor}</a><a href={to("/players")}>{t.players}</a><a href={to("/on")}>{t.on}</a></nav>
+  <nav aria-label={t.foot.more}><b>{t.foot.more}</b>{PLAY && <a href={to("/play")}>{t.play}</a>}<a href={to("/start")}>{t.own}</a><a href={to("/guides")}>{t.nav.guides}</a><a href={to("/cost")}>{t.foot.cost}</a><a href="/license">{t.foot.license}</a><a href="/privacy">{t.foot.privacy}</a>{PLAY && <a href={lang === "ru" ? "/rules#ru" : "/rules"}>{t.foot.rules}</a>}<a href={`mailto:${MAIL}`}>{t.foot.write}</a><a href="https://github.com/uburuntu/partysmith">GitHub</a></nav>
 </footer>
 <script>
   import { boot } from "../lib/name.ts";

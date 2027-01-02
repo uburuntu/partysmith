@@ -1,6 +1,6 @@
 // Who the party is for. Everything on a page marked data-who shows that name instead of the word it had.
 // The name stays in this browser and after the # of a link, which browsers never send to a server.
-const KEY = "for", MOST = 32;
+const KEY = "for", MOST = 32, ru = document.documentElement.lang === "ru";
 const clean = (s: string) => s.replace(/[<>\u0000-\u001f]/g, "").replace(/\s+/g, " ").trimStart().slice(0, MOST);
 export function who(): string {
   const m = /[#&]for=([^&]*)/.exec(location.hash);
@@ -24,6 +24,6 @@ export function boot() {
   const n = who(); if (n) set(n);
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     const t = b.dataset.copy === "link" ? `${location.origin}/#for=${encodeURIComponent(who() || "Anna")}` : b.dataset.copy === "near" ? b.parentElement!.querySelector("code")!.textContent! : b.dataset.copy!;
-    const was = (b.dataset.was ??= b.textContent!); try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { prompt("Copy this", t); } setTimeout(() => (b.textContent = was), 1600);
+    const was = (b.dataset.was ??= b.textContent!); try { await navigator.clipboard.writeText(t); b.textContent = ru ? "Скопировано" : "Copied"; } catch { prompt(ru ? "Скопируйте" : "Copy this", t); } setTimeout(() => (b.textContent = was), 1600);
   }));
 }

@@ -1,0 +1,8 @@
+---
+import Page from "../../../layouts/Page.astro"; import Next from "../../../components/Next.astro"; import { TEXTS, both, game, href } from "../../../data/index.ts"; import { HUBS } from "../../../data/hubs.ts";
+export const getStaticPaths = both;
+const { lang } = Astro.props, h = HUBS[lang].like;
+---
+<Page title={h.title} about={h.about} plain twin>
+<div class="text"><h1>{h.h1}</h1><p class="lede">{h.lede}</p><div class="scroll"><table><tr>{h.th.map((x) => <th>{x}</th>)}</tr>{TEXTS[lang].LIKE.map((l) => <tr><td><a href={href(lang, `/like/${l.slug}`)}>{l.name}</a></td><td>{l.game ? <a href={href(lang, `/games/${l.game}`)}>{game(lang, l.game).name}</a> : "Partysmith"}</td><td>{l.game ? game(lang, l.game).line : h.all}</td></tr>)}</table></div><p>{h.text}</p><Next lang={lang} /></div>
+</Page>

@@ -1,6 +1,6 @@
 ---
-import { PLAY } from "../data/play.ts";
-interface Props { title?: string }
-const { title = "Try it with your own people" } = Astro.props;
+import { href } from "../data/index.ts"; import { PLAY } from "../data/play.ts"; import type { Lang } from "../data/types.ts"; import { UI } from "../data/ui.ts";
+interface Props { title?: string; lang?: Lang }
+const { lang = "en", title = UI[lang].next } = Astro.props, t = UI[lang];
 ---
-<section class="next"><h2>{title}</h2><p>A TV and the phones your guests have anyway. Free for friends.</p><p class="row">{PLAY && <a class="btn" href="/play">Play tonight</a>}<a class:list={["btn", { soft: PLAY }]} href="/start">Make your own</a></p></section>
+<section class="next"><h2>{title}</h2><p>{t.nextText}</p><p class="row">{PLAY && <a class="btn" href={href(lang, "/play")}>{t.tonight}</a>}<a class:list={["btn", { soft: PLAY }]} href={href(lang, "/start")}>{t.own}</a></p></section>

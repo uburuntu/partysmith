@@ -1310,5 +1310,555 @@
     "r-party-132.088d00cd.webp"
    ]
   ]
+ },
+ "punchline-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "punchline-1-ru-480.9eb8cabc.webp"
+   ],
+   [
+    800,
+    "punchline-1-ru-800.a53c7bb2.webp"
+   ],
+   [
+    1100,
+    "punchline-1-ru-1100.a10c35fe.webp"
+   ],
+   [
+    1560,
+    "punchline-1-ru-1560.8ecd4b75.webp"
+   ]
+  ]
+ },
+ "punchline-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "punchline-2-ru-480.759313da.webp"
+   ],
+   [
+    800,
+    "punchline-2-ru-800.ae311c65.webp"
+   ],
+   [
+    1100,
+    "punchline-2-ru-1100.96bf3c32.webp"
+   ],
+   [
+    1560,
+    "punchline-2-ru-1560.9548b339.webp"
+   ]
+  ]
+ },
+ "broken-telephone-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "broken-telephone-1-ru-480.a0937fbf.webp"
+   ],
+   [
+    800,
+    "broken-telephone-1-ru-800.c64e82c5.webp"
+   ],
+   [
+    1100,
+    "broken-telephone-1-ru-1100.add81555.webp"
+   ],
+   [
+    1560,
+    "broken-telephone-1-ru-1560.9f9ff071.webp"
+   ]
+  ]
+ },
+ "broken-telephone-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "broken-telephone-2-ru-480.58aaa829.webp"
+   ],
+   [
+    800,
+    "broken-telephone-2-ru-800.533529d0.webp"
+   ],
+   [
+    1100,
+    "broken-telephone-2-ru-1100.5a189ec9.webp"
+   ],
+   [
+    1560,
+    "broken-telephone-2-ru-1560.a6b1d9ad.webp"
+   ]
+  ]
+ },
+ "charades-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "charades-1-ru-480.9936133e.webp"
+   ],
+   [
+    800,
+    "charades-1-ru-800.bb896140.webp"
+   ],
+   [
+    1100,
+    "charades-1-ru-1100.482de0bd.webp"
+   ],
+   [
+    1560,
+    "charades-1-ru-1560.c604f255.webp"
+   ]
+  ]
+ },
+ "charades-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "charades-2-ru-480.a634e1e0.webp"
+   ],
+   [
+    800,
+    "charades-2-ru-800.f1e59ef9.webp"
+   ],
+   [
+    1100,
+    "charades-2-ru-1100.688160b8.webp"
+   ],
+   [
+    1560,
+    "charades-2-ru-1560.a454de16.webp"
+   ]
+  ]
+ },
+ "bad-art-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "bad-art-1-ru-480.4bf81b79.webp"
+   ],
+   [
+    800,
+    "bad-art-1-ru-800.5fd865e9.webp"
+   ],
+   [
+    1100,
+    "bad-art-1-ru-1100.56036775.webp"
+   ],
+   [
+    1560,
+    "bad-art-1-ru-1560.df41daa4.webp"
+   ]
+  ]
+ },
+ "bad-art-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "bad-art-2-ru-480.99dda541.webp"
+   ],
+   [
+    800,
+    "bad-art-2-ru-800.aeaaa630.webp"
+   ],
+   [
+    1100,
+    "bad-art-2-ru-1100.9de4cd57.webp"
+   ],
+   [
+    1560,
+    "bad-art-2-ru-1560.80c49269.webp"
+   ]
+  ]
+ },
+ "fib-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "fib-1-ru-480.943155d2.webp"
+   ],
+   [
+    800,
+    "fib-1-ru-800.a19f3e5e.webp"
+   ],
+   [
+    1100,
+    "fib-1-ru-1100.d7c8b639.webp"
+   ],
+   [
+    1560,
+    "fib-1-ru-1560.51d8e81c.webp"
+   ]
+  ]
+ },
+ "fib-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "fib-2-ru-480.cf09de24.webp"
+   ],
+   [
+    800,
+    "fib-2-ru-800.58f877b0.webp"
+   ],
+   [
+    1100,
+    "fib-2-ru-1100.0e4bac9f.webp"
+   ],
+   [
+    1560,
+    "fib-2-ru-1560.7d13ef1a.webp"
+   ]
+  ]
+ },
+ "top-answers-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "top-answers-1-ru-480.1252b2a5.webp"
+   ],
+   [
+    800,
+    "top-answers-1-ru-800.d14f2dda.webp"
+   ],
+   [
+    1100,
+    "top-answers-1-ru-1100.4307d263.webp"
+   ],
+   [
+    1560,
+    "top-answers-1-ru-1560.bc0a8f8e.webp"
+   ]
+  ]
+ },
+ "top-answers-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "top-answers-2-ru-480.2aa071af.webp"
+   ],
+   [
+    800,
+    "top-answers-2-ru-800.413e73f7.webp"
+   ],
+   [
+    1100,
+    "top-answers-2-ru-1100.643952c0.webp"
+   ],
+   [
+    1560,
+    "top-answers-2-ru-1560.9beabb39.webp"
+   ]
+  ]
+ },
+ "which-one-of-us-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "which-one-of-us-1-ru-480.b4720801.webp"
+   ],
+   [
+    800,
+    "which-one-of-us-1-ru-800.bbebd2b3.webp"
+   ],
+   [
+    1100,
+    "which-one-of-us-1-ru-1100.0dd3e024.webp"
+   ],
+   [
+    1560,
+    "which-one-of-us-1-ru-1560.50f890fa.webp"
+   ]
+  ]
+ },
+ "which-one-of-us-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "which-one-of-us-2-ru-480.5b06573c.webp"
+   ],
+   [
+    800,
+    "which-one-of-us-2-ru-800.a802ad08.webp"
+   ],
+   [
+    1100,
+    "which-one-of-us-2-ru-1100.7d7ced8c.webp"
+   ],
+   [
+    1560,
+    "which-one-of-us-2-ru-1560.858acb6f.webp"
+   ]
+  ]
+ },
+ "impostor-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "impostor-1-ru-480.ef0315a7.webp"
+   ],
+   [
+    800,
+    "impostor-1-ru-800.0aaaf8cf.webp"
+   ],
+   [
+    1100,
+    "impostor-1-ru-1100.31a1ce94.webp"
+   ],
+   [
+    1560,
+    "impostor-1-ru-1560.d1067568.webp"
+   ]
+  ]
+ },
+ "impostor-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "impostor-2-ru-480.91265ebc.webp"
+   ],
+   [
+    800,
+    "impostor-2-ru-800.1d485e83.webp"
+   ],
+   [
+    1100,
+    "impostor-2-ru-1100.31b3eb9d.webp"
+   ],
+   [
+    1560,
+    "impostor-2-ru-1560.a5ea870e.webp"
+   ]
+  ]
+ },
+ "great-minds-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "great-minds-1-ru-480.09ab266b.webp"
+   ],
+   [
+    800,
+    "great-minds-1-ru-800.8696e7a8.webp"
+   ],
+   [
+    1100,
+    "great-minds-1-ru-1100.a5ccb409.webp"
+   ],
+   [
+    1560,
+    "great-minds-1-ru-1560.3388b566.webp"
+   ]
+  ]
+ },
+ "great-minds-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "great-minds-2-ru-480.26400c8a.webp"
+   ],
+   [
+    800,
+    "great-minds-2-ru-800.90a6ae82.webp"
+   ],
+   [
+    1100,
+    "great-minds-2-ru-1100.8fb7ef0a.webp"
+   ],
+   [
+    1560,
+    "great-minds-2-ru-1560.3067bfc2.webp"
+   ]
+  ]
+ },
+ "same-wavelength-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "same-wavelength-1-ru-480.091f134d.webp"
+   ],
+   [
+    800,
+    "same-wavelength-1-ru-800.badad385.webp"
+   ],
+   [
+    1100,
+    "same-wavelength-1-ru-1100.73ca7038.webp"
+   ],
+   [
+    1560,
+    "same-wavelength-1-ru-1560.003e55df.webp"
+   ]
+  ]
+ },
+ "same-wavelength-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "same-wavelength-2-ru-480.cc9f0cde.webp"
+   ],
+   [
+    800,
+    "same-wavelength-2-ru-800.c5e4c5b0.webp"
+   ],
+   [
+    1100,
+    "same-wavelength-2-ru-1100.280f92ba.webp"
+   ],
+   [
+    1560,
+    "same-wavelength-2-ru-1560.155e81c7.webp"
+   ]
+  ]
+ },
+ "twelve-strikes-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "twelve-strikes-1-ru-480.d62150c6.webp"
+   ],
+   [
+    800,
+    "twelve-strikes-1-ru-800.42d97fd7.webp"
+   ],
+   [
+    1100,
+    "twelve-strikes-1-ru-1100.5192494d.webp"
+   ],
+   [
+    1560,
+    "twelve-strikes-1-ru-1560.feb0076b.webp"
+   ]
+  ]
+ },
+ "twelve-strikes-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "twelve-strikes-2-ru-480.2797fcc5.webp"
+   ],
+   [
+    800,
+    "twelve-strikes-2-ru-800.2617b441.webp"
+   ],
+   [
+    1100,
+    "twelve-strikes-2-ru-1100.4bd77f4b.webp"
+   ],
+   [
+    1560,
+    "twelve-strikes-2-ru-1560.6cb00967.webp"
+   ]
+  ]
+ },
+ "thumb-olympics-1-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "thumb-olympics-1-ru-480.69fa6b21.webp"
+   ],
+   [
+    800,
+    "thumb-olympics-1-ru-800.263cfcf1.webp"
+   ],
+   [
+    1100,
+    "thumb-olympics-1-ru-1100.087e729b.webp"
+   ],
+   [
+    1560,
+    "thumb-olympics-1-ru-1560.3ad8f415.webp"
+   ]
+  ]
+ },
+ "thumb-olympics-2-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "thumb-olympics-2-ru-480.441c0307.webp"
+   ],
+   [
+    800,
+    "thumb-olympics-2-ru-800.0a3060f6.webp"
+   ],
+   [
+    1100,
+    "thumb-olympics-2-ru-1100.d76d9670.webp"
+   ],
+   [
+    1560,
+    "thumb-olympics-2-ru-1560.0e1c28a8.webp"
+   ]
+  ]
+ },
+ "tv-join-ru": {
+  "w": 1560,
+  "h": 878,
+  "webp": [
+   [
+    480,
+    "tv-join-ru-480.85621600.webp"
+   ],
+   [
+    800,
+    "tv-join-ru-800.6c858b25.webp"
+   ],
+   [
+    1100,
+    "tv-join-ru-1100.7662a8bb.webp"
+   ],
+   [
+    1560,
+    "tv-join-ru-1560.e7dbb32f.webp"
+   ]
+  ]
  }
 }

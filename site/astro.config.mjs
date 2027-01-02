@@ -1,7 +1,6 @@
 import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
 export default defineConfig({
-  site: "https://partysmith.app", trailingSlash: "never", devToolbar: { enabled: false }, integrations: [sitemap()],
+  site: "https://partysmith.app", trailingSlash: "never", devToolbar: { enabled: false },
   build: { format: "file", inlineStylesheets: "always" },
   // The next page is fetched while the finger is still on its way.
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },

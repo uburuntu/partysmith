@@ -1,0 +1,8 @@
+---
+import Page from "../../../layouts/Page.astro"; import Next from "../../../components/Next.astro"; import { TEXTS, both, href } from "../../../data/index.ts"; import { HUBS } from "../../../data/hubs.ts";
+export const getStaticPaths = both;
+const { lang } = Astro.props, h = HUBS[lang].for, { OCCASIONS, GROUPS } = TEXTS[lang];
+---
+<Page title={h.title} about={h.about} plain twin>
+<div class="text"><h1>{h.h1}</h1><p class="lede">{h.lede}</p>{GROUPS.map(([id, name]) => <section><h2>{name}</h2><ul class="index">{OCCASIONS.filter((o) => o.group === id).map((o) => <li><a href={href(lang, `/for/${o.slug}`)}><b>{o.name}</b></a><br>{o.lede.replaceAll("{who}", o.who)}</li>)}</ul></section>)}<Next lang={lang} /></div>
+</Page>

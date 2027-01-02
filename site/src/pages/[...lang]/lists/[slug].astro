@@ -1,0 +1,13 @@
+---
+import Page from "../../../layouts/Page.astro"; import Crumbs from "../../../components/Crumbs.astro"; import Next from "../../../components/Next.astro"; import { LANGS, TEXTS, game, href, paths } from "../../../data/index.ts"; import { UI } from "../../../data/ui.ts"; import { dates } from "../../../lib/dates.ts";
+export const getStaticPaths = () => paths((t) => t.LISTS, (l) => l.slug);
+const { lang, x: l } = Astro.props, t = UI[lang], g = game(lang, l.game), id = (s: string) => s.toLowerCase().replace(/[^\p{L}\d]+/gu, "-"), short = l.parts.length > 12 && l.parts[0].lines.every((x) => !x.more && x.text.length < 30), path = href(lang, `/lists/${l.slug}`);
+const data = { "@context": "https://schema.org", "@type": "Article", headline: l.title, description: l.about, image: `https://partysmith.app/img/og-${g.slug}.jpg`, inLanguage: lang, author: { "@id": "https://partysmith.app/#maker" }, ...dates(path), mainEntityOfPage: new URL(path, Astro.site).href };
+const [before, after] = t.list.onTv("|").split("|");
+---
+<Page title={l.title} about={l.about} plain type="article" image={`/img/og-${g.slug}.jpg`} data={[data]} twin={LANGS.every((k) => TEXTS[k].LISTS.some((x) => x.slug === l.slug))}><article class="text"><Crumbs lang={lang} trail={[[t.lists, "/lists"]]} here={l.title} /><h1>{l.title}</h1><p class="lede">{l.lede}</p><p>{l.use}</p>
+<p>{before}<a href={href(lang, `/games/${g.slug}`)}>{g.name}</a>{after}</p>
+{l.parts.length > 2 && <p>{l.parts.map((p, i) => <>{i > 0 && ", "}<a href={`#${id(p.name!)}`}>{p.name}</a></>)}</p>}
+{l.parts.map((p) => <section>{p.name && <h2 id={id(p.name)}>{p.name}</h2>}{short ? <p>{p.lines.map((x) => x.text).join(", ")}</p> : <ol class:list={{ cols: p.lines.every((x) => !x.more && x.text.length < 44) }}>{p.lines.map((x) => <li>{x.text.replaceAll("{name}", "...")}{x.more && <><br><small>{x.more}{x.url && <> <a href={x.url} rel="nofollow noopener">{t.list.source}</a></>}</small></>}</li>)}</ol>}</section>)}
+<h2>{t.list.may}</h2><p>{t.list.mayText}</p>
+<h2>{t.list.more}</h2><ul>{TEXTS[lang].LISTS.filter((x) => x !== l).map((x) => <li><a href={href(lang, `/lists/${x.slug}`)}>{x.title}</a></li>)}</ul><Next lang={lang} title={t.nextList} /></article></Page>

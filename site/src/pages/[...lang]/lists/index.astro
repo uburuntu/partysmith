@@ -1,0 +1,8 @@
+---
+import Page from "../../../layouts/Page.astro"; import { TEXTS, both, href } from "../../../data/index.ts"; import { HUBS } from "../../../data/hubs.ts";
+export const getStaticPaths = both;
+const { lang } = Astro.props, h = HUBS[lang].lists;
+---
+<Page title={h.title} about={h.about} plain twin>
+<div class="text"><h1>{h.h1}</h1><p class="lede">{h.lede}</p><ul class="index">{TEXTS[lang].LISTS.map((l) => <li><a href={href(lang, `/lists/${l.slug}`)}><b>{l.title}</b></a><br>{l.about}</li>)}</ul></div>
+</Page>

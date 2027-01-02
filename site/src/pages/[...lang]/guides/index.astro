@@ -1,0 +1,12 @@
+---
+import Page from "../../../layouts/Page.astro"; import { TEXTS, both, href } from "../../../data/index.ts"; import { HUBS } from "../../../data/hubs.ts"; import { UI } from "../../../data/ui.ts";
+export const getStaticPaths = both;
+const { lang } = Astro.props, h = HUBS[lang].guides, t = UI[lang], { GUIDES, SCREENS, LIKE, PLAYERS } = TEXTS[lang];
+---
+<Page title={h.title} about={h.about} plain twin>
+<div class="text"><h1>{h.h1}</h1><p class="lede">{h.lede}</p><ul class="index">{GUIDES.map((g) => <li><a href={href(lang, `/guides/${g.slug}`)}><b>{g.short}</b></a><br>{g.about}</li>)}</ul>
+<h2><a href={href(lang, "/on")}>{t.on}</a></h2><ul>{SCREENS.map((s) => <li><a href={href(lang, `/on/${s.slug}`)}>{s.title}</a></li>)}</ul>
+<h2><a href={href(lang, "/players")}>{t.players}</a></h2><p>{PLAYERS.map((p, i) => <>{i > 0 && ", "}<a href={href(lang, `/players/${p.n}`)}>{t.number.of(p.n)}</a></>)}</p>
+<h2><a href={href(lang, "/like")}>{t.like}</a></h2><ul>{LIKE.map((l) => <li><a href={href(lang, `/like/${l.slug}`)}>{l.title}</a></li>)}</ul>
+<h2><a href={href(lang, "/lists")}>{t.lists}</a></h2><p>{h.lists}</p></div>
+</Page>

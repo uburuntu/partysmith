@@ -1,6 +1,6 @@
 ---
-import type { Game } from "../data/games.ts"; import Pic from "./Pic.astro";
-interface Props { g: Game; wide?: boolean }
-const { g, wide = false } = Astro.props;
+import type { Game, Lang } from "../data/types.ts"; import { href } from "../data/index.ts"; import { UI } from "../data/ui.ts"; import Pic from "./Pic.astro";
+interface Props { g: Game; wide?: boolean; lang?: Lang }
+const { g, wide = false, lang = "en" } = Astro.props, t = UI[lang];
 ---
-<a class:list={["card", { wide }]} href={`/games/${g.slug}`} style={`--b:${g.bg};--i:${g.ink}`}>{wide ? <Pic name={`${g.slug}-2`} alt="" sizes="(max-width: 860px) 100vw, 560px" /> : <Pic name={`${g.slug}-s`} alt="" sizes="(max-width: 560px) 50vw, 300px" />}<div><b>{g.name}</b><span>{g.joke}</span><small>{g.min === g.max ? g.min : `${g.min} to ${g.max}`} people, {g.minutes[0]} to {g.minutes[1]} minutes</small></div></a>
+<a class:list={["card", { wide }]} href={href(lang, `/games/${g.slug}`)} style={`--b:${g.bg};--i:${g.ink}`}>{wide ? <Pic name={`${g.slug}-2`} alt="" sizes="(max-width: 860px) 100vw, 560px" /> : <Pic name={`${g.slug}-s`} alt="" sizes="(max-width: 560px) 50vw, 300px" />}<div><b>{g.name}</b><span>{g.joke}</span><small>{t.people(g.min, g.max)}, {t.minutes(...g.minutes)}</small></div></a>

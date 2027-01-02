@@ -1,7 +1,7 @@
 ---
 import Page from "../layouts/Page.astro"; import Copy from "../components/Copy.astro"; import { PLAY, PLAY_HOST, sayTo } from "../data/play.ts";
 ---
-<Page plain title="Make your own party game: with an agent, on a laptop, on a server" about="Three ways to make your own party: with an AI agent, on a laptop, or on a server with Docker. Commands to copy, what you need, and what to do on the day of the party.">
+<Page plain twin title="Make your own party game: with an agent, on a laptop, on a server" about="Three ways to make your own party: with an AI agent, on a laptop, or on a server with Docker. Commands to copy, what you need, and what to do on the day of the party.">
 <article class="text"><h1>Make your own</h1><p class="lede">Your questions, your names, your music. You need a laptop with <a href="https://nodejs.org">Node 24</a> or newer, a TV, and the phones your guests have anyway.</p>
 {PLAY && <p>Our questions are enough for tonight? Then there is nothing to set up: open <a href={`${PLAY}/tv`}>{PLAY_HOST}/tv</a> on the TV. <a href="/play">How that works</a></p>}
 <h2>With an AI agent</h2><p>In an empty folder, to Claude Code, Codex, Cursor or whichever you use:</p><Copy text={sayTo("{who}")} /><p>It asks about the guests before it asks about anything technical. Then it installs, writes, and lets robots play the evening. <a href="/guides/with-an-ai-agent">What to expect, and what it costs</a></p>

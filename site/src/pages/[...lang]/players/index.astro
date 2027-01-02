@@ -1,0 +1,9 @@
+---
+import Page from "../../../layouts/Page.astro"; import Next from "../../../components/Next.astro"; import { TEXTS, both, href } from "../../../data/index.ts"; import { HUBS } from "../../../data/hubs.ts"; import { UI } from "../../../data/ui.ts";
+export const getStaticPaths = both;
+const { lang } = Astro.props, h = HUBS[lang].players, t = UI[lang], { GAMES, PLAYERS } = TEXTS[lang];
+---
+<Page title={h.title} about={h.about} plain twin>
+<div class="text"><h1>{h.h1}</h1><p class="lede">{h.lede}</p><ul class="index">{PLAYERS.map((p) => <li><a href={href(lang, `/players/${p.n}`)}><b>{t.number.of(p.n)}</b></a><br>{p.lede}</li>)}</ul>
+<h2>{h.table}</h2><div class="scroll"><table>{GAMES.map((g) => <tr><td><a href={href(lang, `/games/${g.slug}`)}>{g.name}</a></td><td>{t.people(g.min, g.max)}</td><td>{g.many}</td></tr>)}</table></div><Next lang={lang} /></div>
+</Page>

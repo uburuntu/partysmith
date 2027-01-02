@@ -2,6 +2,7 @@
 export const GUESTS = [["Kate", 1], ["Tom", 5], ["Aunt Vera", 9], ["Grandpa", 13], ["Mia", 17], ["Ben", 21]];
 export const TITLES = ["Aunt Vera in Mallorca", "The last photo before the sunburn", "Our new estate agent", "Grandpa without his glasses", "He said it was a business trip", "Uncle Keith has retired"];
 export const ANSWERS = {
+  word: "Moon", bluff: "Delicious", guess: "hedgehog",
   punchline: {
     "What is really in the box nobody unpacked after the move?": ["The previous box", "Dave"],
     "Tom's autobiography is out. What is it called?": ["I Was About To", "Five More Minutes"],

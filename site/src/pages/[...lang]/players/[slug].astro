@@ -1,0 +1,11 @@
+---
+import Page from "../../../layouts/Page.astro"; import Crumbs from "../../../components/Crumbs.astro"; import Faq from "../../../components/Faq.astro"; import Card from "../../../components/Card.astro"; import Next from "../../../components/Next.astro"; import { LANGS, TEXTS, game, href, paths } from "../../../data/index.ts"; import { UI } from "../../../data/ui.ts";
+export const getStaticPaths = () => paths((t) => t.PLAYERS, (p) => String(p.n));
+const { lang, x: p } = Astro.props, t = UI[lang], w = t.number, { GAMES, PLAYERS } = TEXTS[lang];
+---
+<Page title={p.title} about={p.about} plain image={`/img/og-${p.best[0][0]}.jpg`} twin={LANGS.every((l) => TEXTS[l].PLAYERS.some((x) => x.n === p.n))}><article class="text"><Crumbs lang={lang} trail={[[t.players, "/players"]]} here={w.of(p.n)} /><h1>{p.title}</h1><p class="lede">{p.lede}</p>
+<h2>{w.best}</h2><div class="wall">{p.best.slice(0, 3).map(([s]) => <Card g={game(lang, s)} lang={lang} />)}</div><ul>{p.best.map(([s, why]) => <li><a href={href(lang, `/games/${s}`)}>{game(lang, s).name}</a>. {why}</li>)}</ul>
+<h2>{w.changes}</h2><p>{p.changes}</p><h2>{w.evening}</h2><p>{p.evening}</p><h2>{w.avoid}</h2><p>{p.avoid}</p>
+<h2>{w.all}</h2><div class="scroll"><table><tr>{w.th.map((x) => <th>{x}</th>)}</tr>{GAMES.map((g) => <tr><td><a href={href(lang, `/games/${g.slug}`)}>{g.name}</a></td><td data-h={w.th[1]}>{p.n < g.min ? w.no(g.min) : p.n > g.max ? w.pairs : w.yes}</td><td data-h={w.th[2]}>{t.minutes(...g.minutes)}</td></tr>)}</table></div>
+{p.faq && <Faq title={t.short} faq={p.faq} />}
+<h2>{w.others}</h2><p>{PLAYERS.filter((x) => x !== p).map((x, i) => <>{i > 0 && ", "}<a href={href(lang, `/players/${x.n}`)}>{w.of(x.n)}</a></>)}</p><Next lang={lang} /></article></Page>

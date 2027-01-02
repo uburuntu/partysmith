@@ -1,0 +1,13 @@
+---
+import Page from "../../../layouts/Page.astro"; import Crumbs from "../../../components/Crumbs.astro"; import Card from "../../../components/Card.astro"; import Next from "../../../components/Next.astro"; import { LANGS, TEXTS, game, href, paths } from "../../../data/index.ts"; import { UI } from "../../../data/ui.ts"; import { dates } from "../../../lib/dates.ts";
+export const getStaticPaths = () => paths((t) => t.LIKE, (l) => l.slug);
+const { lang, x: l } = Astro.props, t = UI[lang], w = t.likeIt, g = l.game ? game(lang, l.game) : undefined, path = href(lang, `/like/${l.slug}`);
+const data = { "@context": "https://schema.org", "@type": "Article", headline: l.title, description: l.about, inLanguage: lang, image: `https://partysmith.app/img/og${g ? `-${g.slug}` : ""}.jpg`, author: { "@id": "https://partysmith.app/#maker" }, ...dates(path), mainEntityOfPage: new URL(path, Astro.site).href };
+---
+<Page title={l.title} about={l.about} plain type="article" data={[data]} image={`/img/og${g ? `-${g.slug}` : ""}.jpg`} twin={LANGS.every((k) => TEXTS[k].LIKE.some((x) => x.slug === l.slug))}><article class="text"><Crumbs lang={lang} trail={[[t.like, "/like"]]} here={l.name} /><h1>{l.title}</h1><p class="lede">{l.lede}</p>
+<h2>{w.diff}</h2><div class="scroll"><table><tr><th></th><th>{l.name}</th><th>{g?.name ?? "Partysmith"}</th></tr>{l.rows.map(([what, theirs, ours]) => <tr><td><b>{what}</b></td><td data-h={l.name}>{theirs}</td><td data-h={g?.name ?? "Partysmith"}>{ours}</td></tr>)}</table></div>
+<p>{l.more}</p>
+<h2>{w.take(l.name)}</h2><ul>{l.theirs.map((x) => <li>{x}</li>)}</ul><h2>{w.ours}</h2><ul>{l.ours.map((x) => <li>{x}</li>)}</ul>
+{g && <><h2>{w.same}</h2><div class="wall"><Card g={g} lang={lang} /></div></>}
+<p><small>{w.checked} {l.maker}</small></p>
+<h2>{w.others}</h2><ul>{TEXTS[lang].LIKE.filter((x) => x !== l).map((x) => <li><a href={href(lang, `/like/${x.slug}`)}>{x.title}</a></li>)}</ul><Next lang={lang} /></article></Page>

@@ -1,0 +1,27 @@
+---
+import PICS from "../../../data/pics.json"; import Pic from "../../../components/Pic.astro"; import Copy from "../../../components/Copy.astro"; import Crumbs from "../../../components/Crumbs.astro"; import Page from "../../../layouts/Page.astro"; import Card from "../../../components/Card.astro"; import Next from "../../../components/Next.astro";
+import { TEXTS, href, paths } from "../../../data/index.ts"; import { UI } from "../../../data/ui.ts";
+export const getStaticPaths = () => paths((t) => t.GAMES, (g) => g.slug);
+const { lang, x: g } = Astro.props, t = UI[lang], w = t.game, { GAMES, LISTS, LIKE, OCCASIONS } = TEXTS[lang], anna = lang === "ru" ? "Аня" : "Anna";
+const shots = [1, 2].map((i) => [`${g.slug}-${i}${lang === "en" ? "" : `-${lang}`}`]).flat().filter((n) => n in PICS), list = LISTS.filter((l) => l.game === g.slug), fit = OCCASIONS.filter((o) => o.plan.some((p) => p[1] === g.slug)).slice(0, 8), like = LIKE.find((l) => l.game === g.slug);
+const near = GAMES.filter((x) => x.kind === g.kind && x !== g).concat(GAMES.filter((x) => x.kind !== g.kind)).slice(0, 3), url = new URL(href(lang, `/games/${g.slug}`), Astro.site).href;
+const fill = (s: string) => s.replaceAll("{name}", anna).split(anna), thumbs = g.slug === "thumb-olympics";
+const data = { "@context": "https://schema.org", "@type": "VideoGame", name: g.name, description: g.meta, image: `https://partysmith.app/img/og-${g.slug}.jpg`, url, inLanguage: lang, genre: "Party game", playMode: "MultiPlayer", gamePlatform: "Web browser", applicationCategory: "Game", operatingSystem: "Any with a web browser", numberOfPlayers: { "@type": "QuantitativeValue", minValue: g.min, maxValue: g.max }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" }, isPartOf: { "@id": "https://partysmith.app/#site" } };
+---
+<Page plain twin title={g.title} about={g.meta} image={`/img/og-${g.slug}.jpg`} imageAlt={w.key(g.name)} data={[data]}>
+<article class="text"><Crumbs lang={lang} trail={[[t.nav.games, "/games"]]} here={g.name} /><h1>{g.name}</h1><p class="lede">{g.about}</p>
+<ul class="facts"><li>{t.people(g.min, g.max)}</li><li>{t.minutes(...g.minutes)}</li><li>{w.one}</li></ul>
+<Pic class="big" name={g.slug} alt={w.key(g.name)} sizes="(max-width: 780px) 94vw, 780px" eager />
+<h2>{w.how}</h2><ol>{g.how.map((x) => <li>{x}</li>)}</ol>
+{shots.map((n) => <Pic class="big" name={n} alt={w.tv(g.name)} sizes="(max-width: 780px) 94vw, 780px" />)}
+{shots.length > 0 && <p><small>{w.staged}</small></p>}
+<h2>{g.samples.some((s) => s.includes("{name}")) ? w.lines : g.samplesAre}</h2>
+{g.samples.some((s) => s.includes("{name}")) && <div class="whobar"><label for="w">{w.whoFor}</label><input id="w" data-name placeholder={anna} autocomplete="off" maxlength="32"></div>}
+<ul class="lines">{g.samples.map((s) => <li>{fill(s).map((part, i) => <>{i > 0 && <span data-who>{anna}</span>}{part}</>)}</li>)}</ul>
+{list.map((l) => <p><a href={href(lang, `/lists/${l.slug}`)}>{l.title}</a></p>)}
+<h2>{w.fit}</h2><p><b>{w.best}:</b> {g.best}</p><p><b>{w.not}:</b> {g.notFor}</p><p><b>{w.many}:</b> {g.many}</p><p><b>{w.tip}:</b> {g.tip}</p>
+<h2>{w.yours}</h2><p set:html={thumbs ? w.none : w.put(g.change.file)} /><Copy lang={lang} text={g.change.text.replaceAll(anna, "{who}")} /><p set:html={w.check} />
+{fit.length > 0 && <><h2>{w.where}</h2><ul>{fit.map((o) => <li><a href={href(lang, `/for/${o.slug}`)}>{o.name}</a>: {((s) => s[0].toLowerCase() + s.slice(1))(o.plan.find((p) => p[1] === g.slug)![0])}</li>)}</ul></>}
+{like ? <p><a href={href(lang, `/like/${like.slug}`)}>{w.compare(like.name)}</a></p> : g.like && <p><small>{w.know(g.like)}</small></p>}
+<h2>{w.next}</h2><div class="wall">{near.map((x) => <Card g={x} lang={lang} />)}</div><Next lang={lang} /></article>
+</Page>
