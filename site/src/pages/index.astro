@@ -1,6 +1,6 @@
 ---
 import Page from "../layouts/Page.astro"; import Card from "../components/Card.astro"; import Copy from "../components/Copy.astro"; import Pic from "../components/Pic.astro"; import Reacts from "../components/Reacts.astro"; import PICS from "../data/pics.json"; import { TEXTS } from "../data/index.ts"; import { LINES, ROUNDS } from "../data/duel.ts";
-import { PLAY, PLAY_HOST, sayTo } from "../data/play.ts";
+import { FILMS, poster, video } from "../data/films.ts"; import { PLAY, PLAY_HOST, sayTo } from "../data/play.ts";
 const { GAMES } = TEXTS.en, faq: [string, string][] = [
   ["Do guests need an app or an account?", "No. They point the camera at a code on the TV, type a name and pick a face. It's a web page."],
   ["Do I need to program?", "Not for our questions: open the page on the TV and go. For your own you tell an AI agent about your guests, or edit a text file. Programming begins when you want a game that doesn't exist yet."],
@@ -10,9 +10,8 @@ const { GAMES } = TEXTS.en, faq: [string, string][] = [
   ["What happens to our photos and jokes?", "They stay on the computer that runs the party, yours or our open server, and are deleted three days after the last game. Before that everybody can save a page with the whole evening. Who sees what is on the privacy page."],
   ["Which languages?", "English and Russian, with questions written for each language and a recorded host in both. Others can be added as text files."],
 ];
-const data = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Partysmith", applicationCategory: "GameApplication", operatingSystem: "Any with a web browser", description: "Party games about your own friends: one TV, phones as controllers. Twelve games you can change.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: "https://partysmith.app" }];
+const data = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Partysmith", applicationCategory: "GameApplication", operatingSystem: "Any with a web browser", description: "Party games about your own friends: one TV, phones as controllers. Twelve games you can change.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: "https://partysmith.app" }, ...FILMS.map(video)];
 const set = (n: "hero" | "tall", kind: "webp" | "avif") => (PICS[n][kind] as [number, string][]).map(([w, f]) => `/img/${f} ${w}w`).join(", "), first = ROUNDS[0], anna = (t: string) => t.split("{who}");
-const films: [string, string, string][] = [["granny", "Granny was going to sit quietly", "Granny at Punchline"], ["which", "The walrus has a lawyer now", "A walrus at Which One of Us?"], ["impostor", "Nobody told the egg", "An egg at Impostor"]];
 ---
 <Page title="Partysmith: party games about your own friends, on your TV" about="Twelve party games for a TV with phones as controllers, and the questions are about the people in the room. Free for friends, works without internet." data={data} twin>
 <section class="hero">
@@ -31,7 +30,7 @@ const films: [string, string, string][] = [["granny", "Granny was going to sit q
 <div class="duel" id="duel"><h3>{anna(first.q).map((t, i) => <>{i > 0 && "Anna"}{t}</>)}</h3><div class="cards">{first.a.map((x) => <button type="button"><span>{x.text}</span><small></small></button>)}</div><p aria-live="polite">Tap one</p><button class="btn" id="next" type="button" hidden>Next</button></div>
 <div class="audience"><p class="js-only"><small>Or just throw things. Hold one and it grows.</small></p><Reacts /><Pic name="sofa" alt="A granny with a wicked grin, a secretive potato and a laughing llama on a sofa, all three on their phones" sizes="(max-width: 860px) 92vw, 760px" /></div></div></section>
 
-<section class="band rose"><div class="in"><h2>Three parties that got out of hand</h2><p class="lead">About 25 seconds each. The guests are plasticine, the games are real. Sound on.</p><div class="films" tabindex="0" role="region" aria-label="Films">{films.map(([f, name, label]) => <figure><video controls preload="none" playsinline width="1080" height="1920" aria-label={label} data-poster={`/img/${(PICS as any)[`film-${f}`].webp.at(-1)[1]}`}><source src={`/films/${f}.mp4`} type="video/mp4"><track kind="captions" srclang="en" label="English" src={`/films/${f}.vtt`}></video><figcaption>{name}</figcaption></figure>)}</div></div></section>
+<section class="band rose"><div class="in"><h2>Three parties that got out of hand</h2><p class="lead">About 25 seconds each. The guests are plasticine, the games are real. Sound on.</p><div class="films" tabindex="0" role="region" aria-label="Films">{FILMS.map((f) => <figure><video controls preload="none" playsinline width="1080" height="1920" aria-label={f.label} data-poster={poster(f)}><source src={`/films/${f.file}.mp4`} type="video/mp4"><track kind="captions" srclang="en" label="English" src={`/films/${f.file}.vtt`}></video><figcaption>{f.name}</figcaption></figure>)}</div></div></section>
 
 <section class="band teal"><div class="in"><h2>What happens to <span data-who>your friends</span></h2>
 <div class="beat"><div class="set"><Pic class="tv" name="tv-join" alt="The lobby on the TV: a code to scan and six guests" sizes="(max-width: 860px) 92vw, 680px" /><Pic class="ph" name="phone-join" alt="A phone: Aunt Vera has picked an avocado with a bow tie" sizes="(max-width: 860px) 27vw, 190px" /></div><div><h3>Everybody scans the code</h3><p>A name, a silly face, done. Aunt Vera needs eleven seconds.</p></div></div>

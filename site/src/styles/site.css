@@ -72,3 +72,4 @@ footer { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 30px; pad
 /* A line on the TV in the picture */
 .stage { position: relative; container-type: inline-size; } .stage > p { position: absolute; left: 23%; width: 54%; top: 4%; height: 53%; margin: 0; display: grid; place-content: center; text-align: center; font: 400 4.6vw/1.12 "Dela", "DelaWait", sans-serif; font-size: 5cqw; } .stage [data-who] { color: var(--jam); }
 p code, li code, td code { overflow-wrap: anywhere; }
+.film { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 26px; align-items: end; margin: 30px 0; } .film video { width: 100%; height: auto; border-radius: 20px; } @media (max-width: 560px) { .film { grid-template-columns: 1fr; } }
